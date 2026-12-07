@@ -133,7 +133,7 @@ footer{padding:20px 0 56px;color:var(--mute);font-size:.92rem;display:flex;justi
 .rv.in{opacity:1;transform:none}
 
 @media (max-width:900px){
-  .nav nav{display:none}.nav{padding-left:18px}
+  
   .hero{grid-template-columns:1fr;padding-top:120px;gap:36px}
   .case{margin:0 auto}.hint{text-align:center;margin:14px auto 0}
   .stats{grid-template-columns:1fr 1fr}
@@ -146,21 +146,108 @@ footer{padding:20px 0 56px;color:var(--mute);font-size:.92rem;display:flex;justi
   .contact{padding:52px 26px;border-radius:30px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+/* Pictures and icon ribbon */
+.nav nav a,.pill{display:inline-flex;align-items:center;gap:8px}
+.nav svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.who{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.who .avail{margin:0}
+.avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid var(--card);box-shadow:0 0 0 1.5px var(--ink)}
+.aboutgrid{display:grid;grid-template-columns:1fr 250px;gap:44px;align-items:start}
+.aboutgrid.nophoto{grid-template-columns:1fr}
+.mount{margin:0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:12px 12px 14px;box-shadow:0 18px 40px rgba(16,32,26,.13);transform:rotate(2deg)}
+.mount img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.mount figcaption{font-size:.85rem;color:var(--mute);margin-top:10px;line-height:1.35}
+.tile{position:relative;overflow:hidden;min-height:170px}
+.tile::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(0,0,0,0) 25%,rgba(0,0,0,.62))}
+.tile img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.tile b,.tile small{position:relative;z-index:2}
+#labBody{margin-top:40px}
+.galwrap{margin-bottom:34px}
+.galwrap h3{font-size:1.05rem;margin:0 0 14px}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;transition:transform .3s cubic-bezier(.2,.9,.2,1),box-shadow .3s}
+.gal figure:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(16,32,26,.14)}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;cursor:zoom-in;display:block}
+.gal figcaption{font-size:.85rem;color:var(--mute);padding:8px 4px 2px;line-height:1.35}
+dialog{border:0;padding:18px;border-radius:26px;background:var(--card);max-width:min(92vw,1000px)}
+dialog::backdrop{background:rgba(16,32,26,.78)}
+dialog img{max-width:100%;max-height:76vh;border-radius:14px;display:block;margin:0 auto}
+dialog p{margin:12px 4px 0;color:var(--mute)}
+dialog .x{position:absolute;top:12px;right:12px;padding:8px 16px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:600 .9rem var(--b);cursor:pointer;z-index:2}
+@media (max-width:900px){
+  .aboutgrid{grid-template-columns:1fr}.mount{max-width:260px;transform:rotate(1.5deg)}
+  .gal{grid-template-columns:1fr 1fr}
+  .nav nav span,.pill span{display:none}
+  .nav nav a,.pill{padding:10px 12px}
+  .nav nav{display:flex}.nav{padding-left:12px}.brand{margin-right:4px}
+}
+@media (max-width:520px){.brand{display:none}.nav{padding-left:8px}}
+
+/* 3D farm, loader and depth */
+body.loading{overflow:hidden}
+#loader{position:fixed;inset:0;z-index:200;display:grid;place-content:center;justify-items:center;gap:14px;background:linear-gradient(rgba(16,32,26,.045) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(16,32,26,.045) 1px,transparent 1px) 0 0/36px 36px,var(--paper);transition:opacity .7s ease,visibility .7s,transform .7s}
+#loader.done{opacity:0;visibility:hidden;transform:scale(1.04)}
+#lc{width:280px;height:280px}
+.lp{margin:0;font:700 1.1rem var(--d);letter-spacing:-.01em}
+.ldb{width:180px;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
+.ldb i{display:block;height:100%;background:var(--teal);transform-origin:0 50%;animation:fill 1.9s ease-out forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bee2d{font-size:5rem;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-12px)}}
+.farm{position:relative;aspect-ratio:16/10;border-radius:32px;overflow:hidden;background:linear-gradient(#B9DFEE 0%,#E3F1E7 100%);border:1px solid var(--line);box-shadow:0 30px 60px rgba(16,32,26,.2);touch-action:pan-y;cursor:grab}
+.farm canvas{width:100%;height:100%;display:block}
+#labs .lab{position:absolute;left:0;top:0;padding:5px 12px 5px 10px;border-radius:999px;background:rgba(251,251,246,.94);border:1px solid var(--line);font-size:.78rem;font-weight:600;white-space:nowrap;pointer-events:none;box-shadow:0 6px 14px rgba(16,32,26,.14);display:flex;align-items:center;gap:7px;will-change:transform}
+#labs .lab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.farmlegend{margin-top:18px}
+.card{box-shadow:inset 0 1px 0 #fff,0 10px 24px rgba(16,32,26,.07)}
+.mount{transition:transform .25s ease-out}
+.gal figure,.card{will-change:transform}
+@media (max-width:900px){.farm{aspect-ratio:4/5}}
+
+/* Entomological touch */
+.nav nav a{padding:8px 12px;font-size:.92rem}
+.drawer{position:relative;display:grid;grid-template-columns:repeat(3,1fr);border:14px solid #1B2B24;border-radius:30px;overflow:hidden;background:linear-gradient(rgba(16,32,26,.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(16,32,26,.07) 1px,transparent 1px) 0 0/28px 28px,#EEF0E3;box-shadow:inset 0 0 40px rgba(16,32,26,.2),0 30px 60px rgba(16,32,26,.2)}
+.drawer::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.38),rgba(255,255,255,0) 40%,rgba(255,255,255,0) 65%,rgba(255,255,255,.16))}
+.cell{display:flex;flex-direction:column;align-items:center;padding:26px 14px 18px;outline:1px dashed rgba(16,32,26,.2)}
+.cell svg{width:104px;height:122px;overflow:visible;filter:drop-shadow(6px 9px 4px rgba(16,32,26,.28));transition:transform .4s cubic-bezier(.2,.9,.2,1)}
+.cell:hover svg{transform:translateY(-5px) rotate(-4deg)}
+.cell:hover .wl{animation:flL .07s linear infinite alternate}
+.cell:hover .wr{animation:flR .07s linear infinite alternate}
+.lbl{margin-top:14px;width:100%;padding:8px 10px;background:#FFFEF7;border:1px solid #1B2B24;font-size:.74rem;line-height:1.35;color:#10201A;box-shadow:2px 3px 0 rgba(16,32,26,.18)}
+.lbl em{display:block;font-weight:600;font-size:.84rem}
+.lbl small{display:block;color:#41544C;font-size:.72rem}
+footer{position:relative}
+.lady{position:absolute;left:0;top:-4px;width:30px;animation:crawl 26s linear infinite}
+.lady svg{display:block;overflow:visible}
+@keyframes crawl{0%{left:0;transform:scaleX(1)}49%{left:calc(100% - 30px);transform:scaleX(1)}50%{left:calc(100% - 30px);transform:scaleX(-1)}99%{left:0;transform:scaleX(-1)}100%{left:0;transform:scaleX(1)}}
+@media (max-width:900px){.drawer{grid-template-columns:1fr 1fr}.drawer{border-width:10px}}
+
+/* Roaming beneficial insects */
+#crawl{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.ins{position:absolute;left:0;top:0;pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform}
+.ins svg{display:block;overflow:visible;filter:drop-shadow(3px 5px 3px rgba(16,32,26,.3));transition:transform .2s,filter .2s}
+.ins.drag{cursor:grabbing;z-index:2}
+.ins.drag svg{transform:scale(1.35);filter:drop-shadow(9px 15px 8px rgba(16,32,26,.35))}
+.ins.fly .wl,.ins.drag .wl{animation:flL .06s linear infinite alternate}
+.ins.fly .wr,.ins.drag .wr{animation:flR .06s linear infinite alternate}
 </style>
 </head>
-<body>
+<body class="loading">
+<noscript><style>#loader{display:none}body.loading{overflow:auto}</style></noscript>
+<div id="loader" role="status" aria-label="Loading"><canvas id="lc" width="560" height="560"></canvas><p class="lp">Mounting the specimens…</p><div class="ldb"><i></i></div></div>
 <header class="nav">
   <a class="brand" href="#top">Abdullah</a>
   <nav aria-label="Sections">
-    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certificates">Certificates</a>
+    <a href="#farm" aria-label="Smart farm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 2 6 7 6z"/><path d="M12 14c0-3 2-5 7-5 0 4-2 6-7 6z"/></svg><span>Farm</span></a><a href="#about" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>About</span></a><a href="#collection" aria-label="Collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7V6a3 3 0 0 1 6 0v1"/><path d="M12 21a6 6 0 0 1-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3a6 6 0 0 1-6 6z"/><path d="M12 21v-10M6 13H2M18 13h4M3 21c0-2 1.6-3.8 3.6-4M21 21c0-2-1.6-3.8-3.6-4M6 8H3.5M18 8h2.5"/></svg><span>Collection</span></a><a href="#experience" aria-label="Experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Experience</span></a><a href="#projects" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9"/></svg><span>Projects</span></a><a href="#education" aria-label="Education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><span>Education</span></a><a href="#certificates" aria-label="Certificates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span>Certificates</span></a>
   </nav>
-  <a class="pill" href="#contact">Contact</a>
+  <a class="pill" href="#contact" aria-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Contact</span></a>
 </header>
 
 <main class="wrap" id="top">
   <section class="hero">
     <div>
-      <p class="avail"><i></i>Open to research collaborations</p>
+      <div class="who"><img class="avatar" src="images/photo.jpg" alt="Portrait of Abdullah" width="56" height="56" onerror="this.remove()"><p class="avail"><i></i>Open to research collaborations</p></div>
       <h1>Abdullah</h1>
       <p class="lead">Entomologist turning insects into answers for sustainable farming.</p>
       <p class="sub">Agriculture graduate from Bahauddin Zakariya University, with research at national institutes on waste-to-protein bioconversion and honeybee venom, and a project manager’s toolkit.</p>
@@ -207,18 +294,29 @@ footer{padding:20px 0 56px;color:var(--mute);font-size:.92rem;display:flex;justi
             <ellipse cx="105" cy="52" rx="7" ry="9" fill="#4b361a"/><ellipse cx="135" cy="52" rx="7" ry="9" fill="#4b361a"/>
             <circle cx="120" cy="94" r="8" fill="url(#pin)" stroke="#4e585a" stroke-width=".8"/><circle cx="117" cy="91" r="2" fill="#fff"/>
           </svg>
-          <div class="tag"><em>Hermetia illucens (L.)</em>Stratiomyidae · reared at the Insect Ecology Lab, BZU, Multan<br><em style="margin-top:6px">Apis mellifera L.</em>Honeybee Research Institute, NARC, Islamabad</div>
+          <div class="tag"><em>Hermetia illucens (L.)</em>Stratiomyidae · reared at the Insect Ecology Lab, BZU, Multan<br><em style="margin-top:6px">Apis mellifera L.</em>Honeybee Research Institute, NARC, Islamabad<br><span style="font-size:.66rem;opacity:.75">Coll. Abdullah · Pakistan · 2024–26</span></div>
         </div>
       </div>
-      <p class="hint">Click the case. Move your cursor over it.</p>
+      <p class="hint">Click the case. Move your cursor over it. Beneficial insects roam this page: drag them anywhere.</p>
     </div>
   </section>
 
   <div class="stats rv" id="stats"></div>
 
+  <section class="sec" id="farm">
+    <div class="side"><h2>Smart farm</h2><p>A live 3D model of the digital tools I study. Drag to rotate.</p></div>
+    <div>
+      <div class="farm" id="farm3d"><canvas id="fc" role="img" aria-label="Interactive 3D model of a precision farm with drones, a satellite, autonomous tractors and IoT sensors"></canvas><div id="labs"></div></div>
+      <ul class="chips farmlegend"><li>Scanning drones</li><li>Satellite link</li><li>Autonomous tractors</li><li>IoT soil sensors</li><li>Smart irrigation</li></ul>
+    </div>
+  </section>
   <section class="sec" id="about">
     <div class="side"><h2>About</h2></div>
     <div class="about" id="aboutBody"></div>
+  </section>
+  <section class="sec" id="collection">
+    <div class="side"><h2>Collection</h2><p>Insects I have reared, studied or worked with. Hover a specimen.</p></div>
+    <div class="drawer" id="drawer"></div>
   </section>
   <section class="sec" id="experience">
     <div class="side"><h2>Experience</h2><p>Field, lab and finance roles, most recent first.</p></div>
@@ -226,7 +324,7 @@ footer{padding:20px 0 56px;color:var(--mute);font-size:.92rem;display:flex;justi
   </section>
   <section class="sec" id="projects">
     <div class="side"><h2>Projects</h2><p>Research, a farmer platform and project management work.</p></div>
-    <div class="cards" id="projBody"></div>
+    <div><div class="cards" id="projBody"></div><div id="labBody"></div></div>
   </section>
   <section class="sec" id="education">
     <div class="side"><h2>Education</h2><p>Degrees, leadership programs and awards.</p></div>
@@ -252,18 +350,21 @@ footer{padding:20px 0 56px;color:var(--mute);font-size:.92rem;display:flex;justi
       <a class="btn" href="https://www.coursera.org/learner/abdullahento">Coursera</a>
     </div>
   </section>
-  <footer><span>© 2026 Abdullah · Dunyapur, Lodhran, Pakistan</span><a href="#top">Back to top</a></footer>
+  <footer><span class="lady" aria-hidden="true"><svg viewBox="0 0 30 22"><g stroke="#111" stroke-width="1.4" stroke-linecap="round"><path d="M8 4L5 0M13 3L13 -1M18 4L21 0M8 18L5 22M13 19L13 23M18 18L21 22"/></g><ellipse cx="13" cy="11" rx="12" ry="9" fill="#D7261E"/><circle cx="26" cy="11" r="4.5" fill="#111"/><path d="M2 11H24" stroke="#111" stroke-width="1.2"/><circle cx="8" cy="7" r="2" fill="#111"/><circle cx="8" cy="15" r="2" fill="#111"/><circle cx="15" cy="6" r="2" fill="#111"/><circle cx="15" cy="16" r="2" fill="#111"/></svg></span><span>© 2026 Abdullah · Dunyapur, Lodhran, Pakistan</span><a href="#top">Back to top</a></footer>
   <noscript><p>Contact: abdullah_ento@outlook.com · linkedin.com/in/abdullahento</p></noscript>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<dialog id="lb"><button class="x" type="button">Close</button><img alt=""><p></p></dialog>
 <script>
 var D={
+certImg:[["cert-1.jpg","Bugs 101: Insect-Human Interactions"],["cert-2.jpg","Pest and Disease Management"],["cert-3.jpg","Research Design: Inquiry and Discovery"],["cert-4.jpg","Google Project Management Certificate"],["cert-5.jpg","Aspire Leaders Program"],["cert-6.jpg","Royal Entomological Society membership"]],
+labImg:[["lab-1.jpg","Black Soldier Fly rearing at the Insect Ecology Lab"],["lab-2.jpg","Bee venom collection at NARC, Islamabad"],["lab-3.jpg","Extension work with farmers in Dunyapur"],["lab-4.jpg","Royal Entomological Society virtual student forum"],["lab-5.jpg","The Agri-Connect team"],["lab-6.jpg","International Youth Conference 2025"]],
 stats:[['60–80%','waste volume cut with Black Soldier Fly'],['50+','farmers reached through Agri-Connect'],['Top 5%','of global Aspire Leaders alumni'],['20+','course certificates from leading universities']],
 about:['I’m an agriculture graduate specializing in entomology, with hands-on experience in sustainable agriculture, climate advocacy and applied research.','I’ve helped develop waste-to-protein methods and improve bee venom productivity at national research institutes. I want to advance climate-resilient food systems through data-driven research and global collaboration.','I was a delegate at the International Youth Conference 2025, I’m a member of the Native Youth Club for Climate Change and, since November 2026, of the Royal Entomological Society, where I presented my research at the virtual student forum on 1 December 2026.'],
 exp:[
 ['Sep 2026 – now','Intern, Department of Agriculture (Extension)','Lodhran, Pakistan',['Field extension in the Makhdoom Aali circle, Tehsil Dunyapur: pest surveys, plant clinic services and the Wheat Campaign.','Run farmer training programs and raise awareness of government agricultural policy.','Monitor crop burning cases.']],
 ['Sep 2025 – Sep 2026','Financial Intern, Jugnoo Group','Multan, Pakistan',['Oversaw financial reporting and transport operations for the petrochemical and juice manufacturing divisions.','Used financial analysis and project management to streamline reporting and reduce bottlenecks.']],
-['Sep 2023 – now','Insight Developer, Microsoft','Part-time · Punjab, Pakistan',['Work on teamwork, team building and product development.']],
 ['Nov 2024 – Jul 2025','Research Intern, Bahauddin Zakariya University','Insect Ecology Lab · Multan, Pakistan',['Researched household waste management with Black Soldier Fly.','Handled 5–10 kg of household waste a day, collected from 10 households.','Produced sustainable protein and fertilizer, and assessed their nutritional value and efficiency.','Cut waste volume by 60–80% through insect-based bioconversion.']],
 ['Jun – Aug 2024','Research Intern, Pakistan Agricultural Research Council','Honeybee Research Institute, NARC · Islamabad',['Researched bee venom collection and its industrial uses.','Tested voltage and timing ranges for apitoxin collection from Apis mellifera that raise yield with fewer bee deaths.','Helped a fellow researcher test the toxicity of five insecticides to wax moth, a major beehive pest.']]],
 proj:[
@@ -299,13 +400,15 @@ comm:[
 var $=function(s){return document.querySelector(s)};
 var arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
 $('#stats').innerHTML=D.stats.map(function(s){return '<div class="stat"><b>'+s[0]+'</b><span>'+s[1]+'</span></div>';}).join('');
-$('#aboutBody').innerHTML=D.about.map(function(t){return '<p>'+t+'</p>';}).join('');
+$('#aboutBody').innerHTML='<div class="aboutgrid"><div>'+D.about.map(function(t){return '<p>'+t+'</p>';}).join('')+'</div><figure class="mount"><img src="images/photo.jpg" alt="Portrait of Abdullah" onerror="this.closest(\'.aboutgrid\').classList.add(\'nophoto\');this.closest(\'figure\').remove()"><figcaption>Abdullah · Dunyapur, Lodhran, Pakistan</figcaption></figure></div>';
 $('#expBody').innerHTML=D.exp.map(function(e){return '<article class="row"><div class="when">'+e[0]+'</div><div><h3>'+e[1]+'</h3><p class="org">'+e[2]+'</p><ul>'+e[3].map(function(b){return '<li>'+b+'</li>';}).join('')+'</ul></div></article>';}).join('');
 $('#projBody').innerHTML=D.proj.map(function(p,i){
-  var inner='<div class="tile t'+i+'"><b>'+p[0]+'</b><small>'+p[1]+'</small></div><h3>'+p[2]+'</h3><p class="org">'+p[3]+'</p><p>'+p[4]+'</p>';
+  var inner='<div class="tile t'+i+'"><img class="bg" src="images/'+(i<3?'project-'+(i+1):'article')+'.jpg" alt="" onerror="this.remove()"><b>'+p[0]+'</b><small>'+p[1]+'</small></div><h3>'+p[2]+'</h3><p class="org">'+p[3]+'</p><p>'+p[4]+'</p>';
   return p[5]?'<a class="card" href="'+p[5]+'">'+inner+'</a>':'<article class="card pj">'+inner+'</article>';
 }).join('');
+$('#labBody').innerHTML=gal('galL',D.labImg,'Research in pictures');
 $('#eduBody').innerHTML=D.edu.map(function(e){return '<article class="card plain"><h3>'+e[0]+'</h3><p class="org">'+e[1]+'</p><p>'+e[2]+'</p></article>';}).join('');
+function gal(id,list,title){return '<div class="galwrap" id="'+id+'"><h3>'+title+'</h3><div class="gal">'+list.map(function(g){return '<figure><img src="images/'+g[0]+'" alt="'+g[1]+'" loading="lazy" onerror="this.closest(\'figure\').remove()"><figcaption>'+g[1]+'</figcaption></figure>';}).join('')+'</div></div>';}
 function curl(c){
   if(!c)return '';
   var k=c.charAt(0),r=c.slice(1);
@@ -314,10 +417,35 @@ function curl(c){
   if(k==='H')return r;
   return 'https://coursera.org/verify/'+c;
 }
-$('#certBody').innerHTML=D.cert.map(function(g){
+$('#certBody').innerHTML=gal('galC',D.certImg,'Certificate gallery')+D.cert.map(function(g){
   return '<h3>'+g[0]+'</h3><ul class="cl">'+g[1].map(function(c){var u=curl(c[3]);return '<li>'+(u?'<a href="'+u+'">'+c[0]+'</a>':'<strong>'+c[0]+'</strong>')+'<span>'+c[1]+' · '+c[2]+'</span></li>';}).join('')+'</ul>';
 }).join('');
 $('#skillBody').innerHTML=D.skills.map(function(g){return '<h3>'+g[0]+'</h3><ul class="chips">'+g[1].map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>';}).join('')+'<h3>Community</h3><div class="cards">'+D.comm.map(function(c){return '<article class="card plain"><h3>'+c[0]+'</h3><p class="org" style="margin-bottom:0">'+c[1]+'</p></article>';}).join('')+'</div>';
+
+addEventListener('load',function(){document.querySelectorAll('.galwrap').forEach(function(w){if(!w.querySelector('figure'))w.style.display='none';});});
+var lb=$('#lb');
+document.addEventListener('click',function(e){var im=e.target.closest&&e.target.closest('.gal img');if(!im)return;var t=lb.querySelector('img');t.src=im.src;t.alt=im.alt;lb.querySelector('p').textContent=im.alt;lb.showModal();});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('x'))lb.close();});
+
+/* Collection drawer: pinned specimens drawn from shared parameters */
+function bug(o,i){
+  var c='sp'+i,k=o.k||1,wo=o.wo||.55,h='<svg viewBox="0 0 120 140" aria-hidden="true"><defs><clipPath id="'+c+'"><ellipse cx="60" cy="88" rx="'+o.ar[0]+'" ry="'+o.ar[1]+'"/></clipPath></defs>';
+  h+='<g transform="translate(60 54) scale('+k+') translate(-60 -54)" stroke="'+(o.lc||'#222')+'" stroke-width="'+(2/k).toFixed(2)+'" stroke-linecap="round" fill="none"><path d="M52 50L26 42L16 60M52 56L24 64L18 84M54 62L34 82L32 102M68 50L94 42L104 60M68 56L96 64L102 84M66 62L86 82L88 102"/><path d="'+(o.ant||'M56 18Q50 6 40 2M64 18Q70 6 80 2')+'"/></g>';
+  h+='<ellipse cx="60" cy="88" rx="'+o.ar[0]+'" ry="'+o.ar[1]+'" fill="'+o.ac+'"/><g clip-path="url(#'+c+')">'+(o.st||[]).map(function(b){return '<rect x="30" y="'+b[0]+'" width="60" height="'+b[1]+'" fill="'+b[2]+'"/>';}).join('')+'</g>';
+  h+=(o.ex||'')+'<ellipse cx="60" cy="52" rx="'+o.tr[0]+'" ry="'+o.tr[1]+'" fill="'+o.tc+'"/><ellipse cx="60" cy="27" rx="'+o.hr[0]+'" ry="'+o.hr[1]+'" fill="'+o.hc+'"/>';
+  if(o.ey)h+='<ellipse cx="'+(60-o.hr[0]*.62)+'" cy="25" rx="5" ry="7" fill="'+o.ey+'"/><ellipse cx="'+(60+o.hr[0]*.62)+'" cy="25" rx="5" ry="7" fill="'+o.ey+'"/>';
+  if(o.w)[[-1,'wl'],[1,'wr']].forEach(function(w){h+='<g class="'+w[1]+'" style="transform-origin:60px 54px"><ellipse cx="'+(60+w[0]*o.w[0])+'" cy="'+o.w[1]+'" rx="'+o.w[2]+'" ry="'+o.w[3]+'" transform="rotate('+(w[0]*o.w[4])+' 60 54)" fill="'+o.wc+'" fill-opacity="'+wo+'" stroke="rgba(30,45,50,.55)" stroke-width="1"/></g>';});
+  return h+(o.np?'':'<circle cx="60" cy="52" r="5.5" fill="#9aa4a7" stroke="#586467" stroke-width=".8"/><circle cx="58" cy="50" r="1.6" fill="#fff"/>')+'</svg>';
+}
+var SP=[
+['Hermetia illucens','(Linnaeus, 1758)','Diptera · Stratiomyidae','Black Soldier Fly. Waste-to-protein research and larval rearing.',{hc:'#1a2423',tc:'#1a2423',ac:'#222c2b',hr:[16,13],tr:[22,24],ar:[16,40],ey:'#6b2f22',st:[[76,9,'#dcd5b6']],w:[14,86,11,44,6],wc:'#9DB3BA'}],
+['Apis mellifera','Linnaeus, 1758','Hymenoptera · Apidae','Honeybee. Apitoxin collection and bee health at NARC.',{hc:'#2a1c0c',tc:'#8B5E1E',ac:'#EBA51A',hr:[17,14],tr:[26,22],ar:[22,38],ey:'#4b361a',st:[[80,10,'#2a1c0c'],[98,10,'#2a1c0c'],[114,12,'#2a1c0c']],w:[40,44,38,13,28],wc:'#9DB3BA'}],
+['Bactrocera zonata','(Saunders, 1841)','Diptera · Tephritidae','Peach fruit fly. Reared in the lab at BZU.',{hc:'#7a4a22',tc:'#b4682c',ac:'#c98a3a',hr:[12,10],tr:[20,22],ar:[15,30],ey:'#b3261e',st:[[82,6,'#5a3a1a'],[98,5,'#5a3a1a']],w:[26,72,11,38,16],wc:'#cfe2ea'}],
+['Culex sp.','Linnaeus, 1758','Diptera · Culicidae','Mosquito. Reared in the lab at BZU.',{hc:'#4a3a2a',tc:'#7a5a3a',ac:'#8b6a48',hr:[9,9],tr:[14,18],ar:[8,34],k:1.35,st:[[84,5,'#e8dcc0'],[98,5,'#e8dcc0'],[112,5,'#e8dcc0']],w:[16,70,6,30,12],wc:'#cdd9de',ant:'M58 20Q54 8 48 2M62 20Q66 8 72 2'}],
+['Termites','Blattodea (Isoptera)','Termitidae','Awareness and control campaigns at BZU.',{hc:'#8a5a2a',tc:'#7a4a22',ac:'#c9a36a',hr:[11,10],tr:[13,12],ar:[15,32],k:.85,w:[22,86,10,60,10],wc:'#d8c7a2',ant:'M56 20Q50 10 44 8M64 20Q70 10 76 8'}],
+['Galleria mellonella','(Linnaeus, 1758)','Lepidoptera · Pyralidae','Wax moth. Helped test five insecticides on this hive pest.',{hc:'#6b5a48',tc:'#8a7660',ac:'#6b5a48',hr:[10,9],tr:[18,18],ar:[12,30],k:.9,w:[26,78,18,46,14],wc:'#9c8a74',wo:.95}]
+];
+document.getElementById('drawer').innerHTML=SP.map(function(x,i){return '<div class="cell">'+bug(x[4],i)+'<div class="lbl"><em>'+x[0]+'</em>'+x[1]+'<small>'+x[2]+'</small>'+x[3]+'</div></div>';}).join('');
 
 (function(){
 var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -339,6 +467,232 @@ document.querySelectorAll('.sec').forEach(function(s){so.observe(s);});
 if(reduce)return;
 var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.05});
 document.querySelectorAll('.sec .side,.sec>div:last-child,.rv').forEach(function(el){el.classList.add('rv');ro.observe(el);});
+})();
+
+/* ===== 3D: loader insect, smart farm, tilt ===== */
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,ok=!!window.THREE,T0=performance.now(),stopBee=false;
+var loader=document.getElementById('loader');
+function mat(c,o){return new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.05},o||{}));}
+function ell(par,rx,ry,rz,m,x,y,z){var e=new THREE.Mesh(new THREE.SphereGeometry(1,28,20),m);e.scale.set(rx,ry,rz);e.position.set(x,y,z);par.add(e);return e;}
+function cyl(par,r,h,m,x,y,z,rx,ry,rz){var c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,8),m);c.position.set(x,y,z);c.rotation.set(rx||0,ry||0,rz||0);par.add(c);return c;}
+function hideLoader(){stopBee=true;document.body.classList.remove('loading');if(!loader)return;loader.classList.add('done');setTimeout(function(){loader.remove();},900);}
+function ready(){setTimeout(hideLoader,Math.max(0,(reduce?0:1900)-(performance.now()-T0)));}
+if(document.readyState==='complete')ready();else addEventListener('load',ready);
+
+/* loader: 3D honeybee */
+if(loader){
+  var lc=document.getElementById('lc');
+  if(!ok||reduce){var sp=document.createElement('div');sp.className='bee2d';sp.textContent='🐝';lc.replaceWith(sp);}
+  else try{
+    var r0=new THREE.WebGLRenderer({canvas:lc,antialias:true,alpha:true});r0.setSize(280,280,false);r0.setPixelRatio(2);
+    var s0=new THREE.Scene(),c0=new THREE.PerspectiveCamera(38,1,.1,50);c0.position.set(0,1.4,5.2);c0.lookAt(0,0,0);
+    s0.add(new THREE.AmbientLight(0xffffff,.75));var dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(3,6,5);s0.add(dl);
+    var bee=new THREE.Group(),body=new THREE.Group(),amber=mat(0xEBA51A),dark=mat(0x2a1c0c);
+    ell(body,.62,.6,.7,mat(0x8B5E1E),0,0,.3);ell(body,.44,.42,.44,dark,0,.02,1.0);
+    var eye=mat(0x0a0a0a,{roughness:.2,metalness:.3});ell(body,.14,.22,.14,eye,-.3,.08,1.15);ell(body,.14,.22,.14,eye,.3,.08,1.15);
+    [[amber,-.5,.54],[dark,-.92,.5],[amber,-1.32,.44],[dark,-1.68,.36]].forEach(function(q){ell(body,q[2],q[2]*.95,.46,q[0],0,-.06,q[1]);});
+    ell(body,.2,.18,.3,dark,0,-.1,-2.0);
+    var wm=mat(0xd6edf5,{transparent:true,opacity:.55,roughness:.15,side:THREE.DoubleSide}),wl=new THREE.Group(),wr=new THREE.Group();
+    wl.position.set(-.3,.5,.3);wr.position.set(.3,.5,.3);
+    ell(wl,.9,.02,.38,wm,-.9,0,0);ell(wl,.6,.02,.26,wm,-.6,0,-.45);ell(wr,.9,.02,.38,wm,.9,0,0);ell(wr,.6,.02,.26,wm,.6,0,-.45);
+    body.add(wl,wr);
+    cyl(body,.025,.8,dark,-.18,.5,1.4,.9,0,.3);cyl(body,.025,.8,dark,.18,.5,1.4,.9,0,-.3);
+    [-1,1].forEach(function(sd){[.0,.35,.7].forEach(function(z){cyl(body,.03,.75,dark,sd*.5,-.55,z,0,0,sd*.5);});});
+    body.rotation.x=-.12;bee.add(body);s0.add(bee);
+    (function loop(){if(stopBee){r0.dispose();return;}requestAnimationFrame(loop);var t=(performance.now()-T0)/1000;
+      bee.rotation.y=t*1.1;bee.position.y=Math.sin(t*2.4)*.25;var a=.35+Math.sin(t*38)*.6;wl.rotation.z=a;wr.rotation.z=-a;r0.render(s0,c0);})();
+  }catch(e){}
+}
+
+/* smart farm */
+var host=document.getElementById('farm3d'),cv=document.getElementById('fc');
+if(host&&cv){if(ok){try{farm();}catch(e){host.style.display='none';}}else host.style.display='none';}
+function farm(){
+  var R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+  var S=new THREE.Scene(),C=new THREE.PerspectiveCamera(36,1,.1,160);
+  S.add(new THREE.HemisphereLight(0xffffff,0x6b8a5a,.9));
+  var sun=new THREE.DirectionalLight(0xfff2d6,.85);sun.position.set(12,20,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+  var sc=sun.shadow.camera;sc.left=-17;sc.right=17;sc.top=17;sc.bottom=-17;sc.near=1;sc.far=60;S.add(sun);
+  function box(w,h,d,c,x,y,z,par,o){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(c,o));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(par||S).add(m);return m;}
+  function basic(c,o){return new THREE.MeshBasicMaterial(Object.assign({color:c},o||{}));}
+  box(26,.8,26,0x7a5b34,0,-.4,0);
+
+  /* crop fields (NDVI-style colours) */
+  var cols=['#2E8B57','#3FAE3F','#9BC53D','#D9B53A','#2F9E6E','#6FBF3F','#C8A23A','#E0702F','#27A05A'],side=mat(0x5a4026);
+  function tex(c,v){var k=document.createElement('canvas');k.width=k.height=128;var x=k.getContext('2d');x.fillStyle=c;x.fillRect(0,0,128,128);x.fillStyle='rgba(0,0,0,.2)';for(var i=0;i<128;i+=8){if(v)x.fillRect(i,0,3,128);else x.fillRect(0,i,128,3);}return new THREE.CanvasTexture(k);}
+  for(var j=0;j<3;j++)for(var i=0;i<3;i++){
+    var f=new THREE.Mesh(new THREE.BoxGeometry(6,.25,6),[side,side,new THREE.MeshStandardMaterial({map:tex(cols[j*3+i],(i+j)%2),roughness:.9}),side,side,side]);
+    f.position.set((i-1)*6.5,.125,(j-1)*6.5);f.receiveShadow=true;S.add(f);
+  }
+
+  /* centre-pivot irrigation */
+  var pv=new THREE.Group();pv.position.set(0,.25,0);S.add(pv);
+  box(5.4,.07,.07,0xe6f4ff,2.7,.38,0,pv);
+  [1.4,2.9,4.4,5.4].forEach(function(x){box(.1,.38,.1,0xffd23f,x,.19,0,pv);});
+  box(.3,.5,.3,0xffffff,0,.25,0,pv);
+  var ring=new THREE.Mesh(new THREE.RingGeometry(5.35,5.5,72),basic(0x7fd4ff,{transparent:true,opacity:.55,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.28;S.add(ring);
+
+  /* IoT sensors */
+  var sens=[];
+  function sensor(x,z,c){var g=new THREE.Group();g.position.set(x,.25,z);S.add(g);
+    var p=new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,1.4,8),mat(0xdfe9ee));p.position.y=.7;p.castShadow=true;g.add(p);
+    var o=new THREE.Mesh(new THREE.SphereGeometry(.13,16,12),basic(c));o.position.y=1.45;g.add(o);
+    var rs=[0,1].map(function(){var r=new THREE.Mesh(new THREE.RingGeometry(.14,.18,32),basic(c,{transparent:true,side:THREE.DoubleSide,depthWrite:false}));r.rotation.x=-Math.PI/2;r.position.y=1.45;g.add(r);return r;});
+    sens.push(rs);return g;}
+  var s1=sensor(3.25,-3.25,0x2F6BFF);sensor(-3.25,3.25,0x1FA463);sensor(3.25,3.25,0xF0A30A);sensor(-3.25,-3.25,0xC084FC);sensor(0,9.9,0xFF6B9D);
+
+  /* autonomous tractors */
+  function tractor(){var g=new THREE.Group();
+    box(.7,.4,1.2,0xE8452C,0,.55,.1,g);box(.55,.5,.5,0xFFD23F,0,.95,-.25,g);
+    var an=new THREE.Mesh(new THREE.SphereGeometry(.07,10,8),basic(0x7cf2ff));an.position.set(0,1.3,-.25);g.add(an);
+    [[-.42,.3,-.3,.3],[.42,.3,-.3,.3],[-.38,.2,.55,.2],[.38,.2,.55,.2]].forEach(function(w){var c=new THREE.Mesh(new THREE.CylinderGeometry(w[3],w[3],.2,16),mat(0x1c1c24));c.rotation.z=Math.PI/2;c.position.set(w[0],w[1],w[2]);c.castShadow=true;g.add(c);});
+    S.add(g);return g;}
+  var tr=[{g:tractor(),x:-6.5,z:-6.5,k:0},{g:tractor(),x:6.5,z:-6.5,k:2}];
+
+  /* drones with scan cones */
+  function drone(col){var g=new THREE.Group(),rot=[];
+    box(.5,.14,.5,0x1e2a30,0,0,0,g);
+    [Math.PI/4,-Math.PI/4].forEach(function(a){var m=box(1.5,.05,.07,0x2b3a42,0,0,0,g);m.rotation.y=a;});
+    [[.53,.53],[-.53,.53],[.53,-.53],[-.53,-.53]].forEach(function(q){var r=new THREE.Group();r.position.set(q[0],.1,q[1]);
+      r.add(new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.01,20),basic(0xcfefff,{transparent:true,opacity:.35})));
+      r.add(new THREE.Mesh(new THREE.BoxGeometry(.6,.015,.05),mat(0x111111)));g.add(r);rot.push(r);});
+    var cone=new THREE.Mesh(new THREE.ConeGeometry(1,3,24,1,true),basic(col,{transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}));cone.position.y=-1.6;g.add(cone);
+    var led=new THREE.Mesh(new THREE.SphereGeometry(.05,8,6),basic(0xff3b5c));led.position.set(0,-.02,.28);g.add(led);
+    g.userData.rot=rot;S.add(g);return g;}
+  var dr=[drone(0x4DFFB5),drone(0xFFD23F)];
+
+  /* satellite and data link */
+  var sat=new THREE.Group();box(.6,.45,.45,0xe8c25a,0,0,0,sat,{metalness:.6,roughness:.3});
+  [-1,1].forEach(function(sd){box(1.3,.03,.55,0x3d6bff,sd*1.0,0,0,sat,{emissive:0x142a80});});
+  var dish=new THREE.Mesh(new THREE.ConeGeometry(.2,.2,16),mat(0xffffff));dish.position.set(0,-.3,0);dish.rotation.x=Math.PI;sat.add(dish);S.add(sat);
+  var bg=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3(0,1,0)]);
+  var beam=new THREE.Line(bg,new THREE.LineBasicMaterial({color:0xF0A30A,transparent:true,opacity:.7}));S.add(beam);
+  var pk=[0,.5].map(function(){var m=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),basic(0xFFD23F));S.add(m);return m;});
+
+  /* farm buildings, weather station, trees, clouds */
+  var barn=new THREE.Group();barn.position.set(-11.3,0,10.5);S.add(barn);
+  box(2.6,1.6,2,0xB5412F,0,.8,0,barn);
+  [[-.65,.55],[.65,-.55]].forEach(function(q){var r=box(1.7,.1,2.3,0x58423a,q[0],1.95,0,barn);r.rotation.z=q[1];});
+  var silo=new THREE.Group();silo.position.set(-11.3,0,7.4);S.add(silo);
+  cyl(silo,.7,3.2,mat(0xd9dde0),0,1.6,0);silo.children[0].castShadow=true;
+  var dome=new THREE.Mesh(new THREE.SphereGeometry(.7,16,10,0,Math.PI*2,0,Math.PI/2),mat(0xaab3b9));dome.position.y=3.2;silo.add(dome);
+  var ws=new THREE.Group();ws.position.set(11.5,0,-11.5);S.add(ws);cyl(ws,.05,2.4,mat(0xdfe9ee),0,1.2,0);
+  var an=new THREE.Group();an.position.y=2.45;ws.add(an);[0,1,2].forEach(function(k){var a=k*2.094;var c=new THREE.Mesh(new THREE.SphereGeometry(.1,8,6),mat(0xff6b3d));c.position.set(Math.cos(a)*.35,0,Math.sin(a)*.35);an.add(c);});
+  [[-10,-12],[-5,-12],[0,-12],[5,-12],[10,-12],[12,-6],[12,0],[12,6],[12,10.5],[-12,-8],[-12,-2],[-4,12],[4,12],[9,12]].forEach(function(q){
+    var t=new THREE.Group();t.position.set(q[0],0,q[1]);S.add(t);cyl(t,.12,.7,mat(0x6b4426),0,.35,0);
+    var h=.9+Math.abs(Math.sin(q[0]*3+q[1]))*.5,l=new THREE.Mesh(new THREE.ConeGeometry(.65,h*1.8,10),mat(0x2f7d4a));l.position.y=.7+h*.8;l.castShadow=true;t.add(l);});
+  var clouds=[];[[-12,15,-8,1],[6,17,10,1.3],[14,14,-2,.9]].forEach(function(q){var g=new THREE.Group();[[0,0,0,1.4],[1.3,.2,0,1.1],[-1.3,-.1,.2,1]].forEach(function(b){var m=new THREE.Mesh(new THREE.SphereGeometry(b[3],14,10),basic(0xffffff,{transparent:true,opacity:.92}));m.position.set(b[0],b[1],b[2]);g.add(m);});g.position.set(q[0],q[1],q[2]);g.scale.setScalar(q[3]);S.add(g);clouds.push(g);});
+
+  /* floating labels */
+  var labsEl=document.getElementById('labs'),labs=[[sat,'Satellite · GPS and imagery','#F0A30A',1.2],[dr[0],'Drone · crop scan','#0B766F',1.3],[tr[0].g,'Autonomous tractor · RTK guidance','#E8452C',1.8],[s1,'Soil moisture 31%','#2F6BFF',1.9],[pv,'Smart irrigation','#4CC3FF',2.8]].map(function(l){var e=document.createElement('span');e.className='lab';e.style.setProperty('--c',l[2]);e.textContent=l[1];labsEl.appendChild(e);return {o:l[0],e:e,y:l[3]};});
+  var V=new THREE.Vector3();
+
+  /* orbit camera */
+  var az=.85,pol=1.0,rad=31,drag=false,lx=0,ly=0,W=1,H=1,tg=new THREE.Vector3(0,.4,0);
+  function cam(){C.position.set(tg.x+rad*Math.sin(pol)*Math.sin(az),tg.y+rad*Math.cos(pol),tg.z+rad*Math.sin(pol)*Math.cos(az));C.lookAt(tg);}
+  function size(){W=host.clientWidth;H=host.clientHeight;R.setSize(W,H,false);C.aspect=W/H;C.updateProjectionMatrix();rad=39*Math.min(1.8,Math.max(1,1.6/(W/H)));cam();}
+  new ResizeObserver(size).observe(host);size();
+  cv.addEventListener('pointerdown',function(e){drag=true;lx=e.clientX;ly=e.clientY;cv.setPointerCapture(e.pointerId);host.style.cursor='grabbing';});
+  cv.addEventListener('pointermove',function(e){if(!drag)return;az-=(e.clientX-lx)*.008;pol=Math.min(1.35,Math.max(.45,pol-(e.clientY-ly)*.006));lx=e.clientX;ly=e.clientY;cam();if(!running)draw();});
+  ['pointerup','pointercancel'].forEach(function(n){cv.addEventListener(n,function(){drag=false;host.style.cursor='grab';});});
+
+  var t=0;
+  function update(dt){
+    t+=dt;
+    pv.rotation.y+=dt*.35;an.rotation.y+=dt*3;
+    tr.forEach(function(o){var w=.35,vz=Math.cos(t*w+o.k)*2.7*w,vx=Math.cos(t*.06)*1.2*.06;
+      o.g.position.set(o.x+Math.sin(t*.06)*1.2,.25,o.z+Math.sin(t*w+o.k)*2.7);o.g.rotation.y=Math.atan2(vx,vz);});
+    dr.forEach(function(d,k){var a=.4+k*.13,b=.27-k*.05,ph=k*2.1;
+      d.position.set(Math.sin(t*a+ph)*8,3.3+k*.9+Math.sin(t*.8)*.2,Math.cos(t*b+ph)*8);
+      d.rotation.z=-Math.cos(t*a+ph)*.12;d.rotation.x=Math.sin(t*b+ph)*.1;
+      d.userData.rot.forEach(function(r){r.rotation.y+=dt*40;});});
+    var sa=t*.22;sat.position.set(Math.cos(sa)*13,10.5+Math.sin(sa*2)*.5,Math.sin(sa)*13);sat.lookAt(0,0,0);
+    var pos=bg.attributes.position;pos.setXYZ(0,sat.position.x,sat.position.y,sat.position.z);pos.setXYZ(1,0,.4,0);pos.needsUpdate=true;
+    pk.forEach(function(m,k){var f=(t*.45+k*.5)%1;m.position.set(sat.position.x*(1-f),sat.position.y*(1-f)+.4*f,sat.position.z*(1-f));});
+    sens.forEach(function(rs,i){rs.forEach(function(r,k){var ph=(t*.6+k*.5+i*.2)%1;r.scale.setScalar(1+ph*7);r.material.opacity=1-ph;});});
+    clouds.forEach(function(c,k){c.position.x+=dt*(.35+k*.1);if(c.position.x>20)c.position.x=-20;});
+    if(!drag)az+=dt*.05;
+    cam();
+  }
+  function draw(){R.render(S,C);
+    labs.forEach(function(l){l.o.getWorldPosition(V);V.y+=l.y;V.project(C);var hide=V.z>1;l.e.style.visibility=hide?'hidden':'visible';l.e.style.transform='translate('+((V.x*.5+.5)*W).toFixed(1)+'px,'+((-V.y*.5+.5)*H).toFixed(1)+'px) translate(-50%,-100%)';});}
+  var running=false,clock=new THREE.Clock();
+  function frame(){if(!running)return;requestAnimationFrame(frame);update(Math.min(clock.getDelta(),.05));draw();}
+  if(reduce){update(3);draw();}
+  else if('IntersectionObserver' in window){new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!running){running=true;clock.getDelta();frame();}else if(!v)running=false;}).observe(host);}
+  else{running=true;frame();}
+}
+
+/* 3D tilt on cards and pictures */
+if(!reduce)document.querySelectorAll('.card,.mount,.gal figure').forEach(function(el){
+  el.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    el.style.transform='perspective(900px) rotateX('+(-y*8).toFixed(2)+'deg) rotateY('+(x*10).toFixed(2)+'deg) translateY(-6px)';});
+  el.addEventListener('pointerleave',function(){el.style.transform='';});
+});
+})();
+
+/* ===== Roaming, draggable beneficial insects ===== */
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,W=innerWidth,H=innerHeight;
+addEventListener('resize',function(){W=innerWidth;H=innerHeight;});
+var L=document.createElement('div');L.id='crawl';L.setAttribute('aria-hidden','true');document.body.appendChild(L);
+var wing='fill="#cfe2ea" fill-opacity=".5" stroke="rgba(30,45,50,.5)"';
+var I=[
+['Ladybird beetle','eats aphids',34,22,0,{np:1,hc:'#111',tc:'#111',ac:'#D7261E',hr:[10,8],tr:[15,11],ar:[26,30],ex:'<g fill="#111"><path d="M60 58V118" stroke="#111" stroke-width="2"/><circle cx="47" cy="78" r="5"/><circle cx="73" cy="78" r="5"/><circle cx="46" cy="100" r="5"/><circle cx="74" cy="100" r="5"/><circle cx="60" cy="112" r="3.5"/></g>'}],
+['Honeybee','pollinates crops',40,80,1,Object.assign({np:1},SP[1][4])],
+['Bumblebee','pollinates crops',46,70,1,{np:1,hc:'#151515',tc:'#F2D230',ac:'#151515',hr:[14,12],tr:[24,22],ar:[24,32],ey:'#2a2a2a',st:[[68,10,'#F2D230'],[108,16,'#fff']],w:[36,56,30,12,22],wc:'#cfe2ea'}],
+['Hoverfly','pollinates; larvae eat aphids',34,90,1,{np:1,hc:'#3a2a10',tc:'#4a3a1a',ac:'#F2B90C',hr:[11,9],tr:[14,13],ar:[12,28],ey:'#8a2f1a',st:[[74,6,'#111'],[88,6,'#111'],[102,6,'#111']],w:[26,66,10,28,16],wc:'#cfe2ea'}],
+['Green lacewing','larvae eat aphids',50,55,1,{np:1,hc:'#5b7f3a',tc:'#7fb04a',ac:'#9fd36a',hr:[8,7],tr:[10,12],ar:[6,38],ey:'#d9a441',w:[16,70,10,52,10],wc:'#cfeccf',ant:'M57 20Q40 4 30 0M63 20Q80 4 90 0',lc:'#4a6a2a'}],
+['Praying mantis','eats pest insects',52,18,0,{np:1,hc:'#5b8f3a',tc:'#6fae44',ac:'#7fc04e',hr:[9,8],tr:[8,22],ar:[10,34],ey:'#d9e3a0',w:[10,92,7,40,5],wc:'#9fd36a',wo:.8,k:1.1,lc:'#3f6a24',ant:'M57 20Q50 8 42 6M63 20Q70 8 78 6'}],
+['Ground beetle','eats slugs and pests',40,40,0,{np:1,hc:'#10141a',tc:'#1d2430',ac:'#12202e',hr:[10,8],tr:[14,12],ar:[17,36],st:[[62,76,'rgba(100,160,210,.18)']],lc:'#10141a'}],
+['Dragonfly','eats mosquitoes',64,120,1,{np:1,hc:'#2b6cb0',tc:'#2f8f6a',ac:'#2b6cb0',hr:[13,11],tr:[12,12],ar:[5,50],ey:'#7ad0ff',w:[46,50,40,9,6],wc:'#cfe2ea',k:.7,ant:'M57 20Q54 12 52 10M63 20Q66 12 68 10',ex:'<ellipse cx="22" cy="62" rx="36" ry="8" transform="rotate(-5 60 54)" '+wing+'/><ellipse cx="98" cy="62" rx="36" ry="8" transform="rotate(5 60 54)" '+wing+'/>'}],
+['Butterfly','pollinates flowers',56,60,1,{np:1,hc:'#222',tc:'#2a2218',ac:'#2a2218',hr:[7,7],tr:[7,16],ar:[6,28],w:[36,48,34,30,22],wc:'#F28C28',wo:.92,k:.6,ant:'M57 21Q50 8 44 2M63 21Q70 8 76 2',ex:'<ellipse cx="34" cy="80" rx="22" ry="18" transform="rotate(-20 60 54)" fill="#E86A1A" fill-opacity=".92"/><ellipse cx="86" cy="80" rx="22" ry="18" transform="rotate(20 60 54)" fill="#E86A1A" fill-opacity=".92"/>'}],
+['Ichneumon wasp','parasitizes pest larvae',46,75,1,{np:1,hc:'#1b1b1b',tc:'#1b1b1b',ac:'#d9531e',hr:[8,8],tr:[10,14],ar:[6,40],st:[[100,18,'#1b1b1b']],w:[18,62,9,30,14],wc:'#cfe2ea',ant:'M57 20Q40 6 30 8M63 20Q80 6 90 8',k:1.05,ex:'<path d="M60 126L60 140" stroke="#222" stroke-width="1.5"/>'}],
+['Dung beetle','recycles dung, builds soil',36,24,0,{np:1,hc:'#1c1722',tc:'#2a2230',ac:'#1c1722',hr:[14,9],tr:[18,14],ar:[20,30],k:.9,lc:'#1c1722'}],
+['Damselfly','eats small flies and mosquitoes',52,70,1,{np:1,hc:'#2a7d6b',tc:'#2f8f7a',ac:'#3fb39a',hr:[10,8],tr:[7,14],ar:[3.5,48],ey:'#9fe7d8',w:[10,84,5,34,4],wc:'#cfe2ea',k:.75,ant:'M58 20Q55 14 54 12M62 20Q65 14 66 12'}]
+];
+function place(o,t){
+  var wob=o.drag?Math.sin((t||0)/45)*.14:(!o.fly&&o.pause<=0&&!reduce?Math.sin((t||0)/70)*.07:0);
+  o.e.style.transform='translate('+(o.x-o.w/2).toFixed(1)+'px,'+(o.y-o.hh/2).toFixed(1)+'px) rotate('+(o.h+wob).toFixed(3)+'rad)';
+}
+function bind(o){
+  var e=o.e,ox=0,oy=0,px=0,py=0;
+  e.addEventListener('pointerdown',function(ev){ev.preventDefault();o.drag=true;e.setPointerCapture(ev.pointerId);e.classList.add('drag');ox=ev.clientX-o.x;oy=ev.clientY-o.y;px=ev.clientX;py=ev.clientY;});
+  e.addEventListener('pointermove',function(ev){
+    if(!o.drag)return;
+    var dx=ev.clientX-px,dy=ev.clientY-py;px=ev.clientX;py=ev.clientY;
+    if(Math.hypot(dx,dy)>1.5){var a=Math.atan2(dx,-dy);o.h+=Math.atan2(Math.sin(a-o.h),Math.cos(a-o.h))*.35;}
+    o.x=Math.min(W-10,Math.max(10,ev.clientX-ox));o.y=Math.min(H-10,Math.max(10,ev.clientY-oy));place(o,performance.now());
+  });
+  ['pointerup','pointercancel'].forEach(function(n){e.addEventListener(n,function(){o.drag=false;e.classList.remove('drag');o.pause=1;});});
+}
+var S=I.map(function(d,i){
+  var z=Math.round(d[2]*1.3),hh=Math.round(z*140/120),e=document.createElement('div');
+  e.className='ins'+(d[4]?' fly':'');e.title=d[0]+': '+d[1]+'. Drag me.';
+  e.innerHTML=bug(d[5],'c'+i).replace('<svg ','<svg width="'+z+'" height="'+hh+'" ');
+  L.appendChild(e);
+  var o={e:e,x:70+Math.random()*(W-140),y:90+Math.random()*(H-180),h:Math.random()*6.283,v:d[3],fly:d[4],turn:0,tt:0,pause:0,move:1+Math.random()*3,drag:false,w:z,hh:hh};
+  place(o,0);bind(o);return o;
+});
+var last=0;
+function step(t){
+  requestAnimationFrame(step);
+  var dt=Math.min((t-last)/1000,.05);last=t;if(!(dt>0))return;
+  S.forEach(function(o){
+    if(o.drag)return;
+    o.tt-=dt;if(o.tt<=0){o.turn=(Math.random()-.5)*(o.fly?2.4:1.6);o.tt=.6+Math.random()*1.6;}
+    if(o.pause>0){o.pause-=dt;}
+    else{
+      o.move-=dt;if(o.move<=0){if(!o.fly||Math.random()<.3)o.pause=.8+Math.random()*2.2;o.move=2+Math.random()*4;}
+      o.h+=o.turn*dt;var sp=o.v*(o.fly?1+.25*Math.sin(t/400+o.x):1);
+      o.x+=Math.sin(o.h)*sp*dt;o.y-=Math.cos(o.h)*sp*dt;
+    }
+    if(o.x<30||o.x>W-30||o.y<30||o.y>H-30){var a=Math.atan2(W/2-o.x,-(H/2-o.y)),d=Math.atan2(Math.sin(a-o.h),Math.cos(a-o.h));o.h+=d*Math.min(1,dt*3);}
+    place(o,t);
+  });
+}
+if(!reduce)requestAnimationFrame(step);
 })();
 </script>
 </body>
