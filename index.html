@@ -231,13 +231,47 @@ footer{position:relative}
 .ins.drag svg{transform:scale(1.35);filter:drop-shadow(9px 15px 8px rgba(16,32,26,.35))}
 .ins.fly .wl,.ins.drag .wl{animation:flL .06s linear infinite alternate}
 .ins.fly .wr,.ins.drag .wr{animation:flR .06s linear infinite alternate}
+
+/* Clean and sharp: icon-only ribbon, crisper surfaces */
+:root{--ink:#0B1712;--mute:#394B43;--line:#C6D1C8;--r:20px}
+body{text-rendering:optimizeLegibility;background:linear-gradient(rgba(16,32,26,.03) 1px,transparent 1px) 0 0/36px 36px,linear-gradient(90deg,rgba(16,32,26,.03) 1px,transparent 1px) 0 0/36px 36px,var(--paper)}
+.nav{gap:4px;padding:6px;box-shadow:0 1px 0 rgba(16,32,26,.06),0 8px 24px rgba(16,32,26,.08)}
+.nav nav{gap:2px}
+.nav nav span,.pill span{display:none}
+.nav nav a,.pill,.brand{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;padding:0;border-radius:50%;margin:0}
+.nav svg{width:20px;height:20px}
+.nav nav a:hover,.nav nav a.on{background:var(--ink);color:#fff}
+.brand{color:var(--ink)}.brand:hover{background:rgba(16,32,26,.08)}
+.pill{margin-left:4px;color:var(--ink)}
+.nav a::after{content:attr(aria-label);position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,-4px);padding:4px 10px;border-radius:8px;background:var(--ink);color:#fff;font:500 .78rem var(--b);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.nav a:hover::after,.nav a:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.card{box-shadow:none;will-change:auto}.gal figure{will-change:auto}
+a.card:hover,.card.pj:hover{box-shadow:0 12px 28px rgba(16,32,26,.1)}
+.mount{box-shadow:0 10px 26px rgba(16,32,26,.1)}
+.case,.drawer,.farm{box-shadow:0 14px 34px rgba(16,32,26,.14)}
+.stat b{letter-spacing:-.045em}
+.ins svg{filter:none}
+.ins.drag svg{filter:drop-shadow(0 4px 4px rgba(16,32,26,.28))}
+.ins::after{content:"";position:absolute;inset:-9px}
+@media (max-width:520px){.brand{display:none}.nav nav a,.pill{width:38px;height:38px}}
+
+/* Pests, natural enemies and the population counter */
+.ins.pest::before{content:"";position:absolute;inset:-3px;border:1.5px solid rgba(200,40,30,.55);border-radius:50%;pointer-events:none}
+.ins.dead{pointer-events:none}
+.ins.dead svg{transform:scale(.1) rotate(160deg);opacity:0;transition:transform .5s,opacity .5s}
+.ins.para svg{filter:grayscale(1) brightness(.85)}
+#hud{position:fixed;left:16px;bottom:16px;z-index:31;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 14px;border-radius:999px;background:rgba(251,251,246,.94);border:1px solid var(--line);font:500 .85rem var(--b);box-shadow:0 8px 24px rgba(16,32,26,.1);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#hud .pd{width:10px;height:10px;border-radius:50%;border:2px solid #C8281E;flex:none}
+#hud button{border:0;border-radius:999px;padding:7px 14px;background:var(--ink);color:#fff;font:600 .8rem var(--b);cursor:pointer}
+#hud button:hover{background:var(--teal)}
+@media (max-width:520px){#hud{left:8px;bottom:8px;font-size:.78rem}}
 </style>
 </head>
 <body class="loading">
 <noscript><style>#loader{display:none}body.loading{overflow:auto}</style></noscript>
 <div id="loader" role="status" aria-label="Loading"><canvas id="lc" width="560" height="560"></canvas><p class="lp">Mounting the specimens…</p><div class="ldb"><i></i></div></div>
 <header class="nav">
-  <a class="brand" href="#top">Abdullah</a>
+  <a class="brand" href="#top" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg></a>
   <nav aria-label="Sections">
     <a href="#farm" aria-label="Smart farm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 2 6 7 6z"/><path d="M12 14c0-3 2-5 7-5 0 4-2 6-7 6z"/></svg><span>Farm</span></a><a href="#about" aria-label="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><span>About</span></a><a href="#collection" aria-label="Collection"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2l1.9 1.9M16 2l-1.9 1.9M9 7V6a3 3 0 0 1 6 0v1"/><path d="M12 21a6 6 0 0 1-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3a6 6 0 0 1-6 6z"/><path d="M12 21v-10M6 13H2M18 13h4M3 21c0-2 1.6-3.8 3.6-4M21 21c0-2-1.6-3.8-3.6-4M6 8H3.5M18 8h2.5"/></svg><span>Collection</span></a><a href="#experience" aria-label="Experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Experience</span></a><a href="#projects" aria-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3M7.5 15h9"/></svg><span>Projects</span></a><a href="#education" aria-label="Education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><span>Education</span></a><a href="#certificates" aria-label="Certificates"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span>Certificates</span></a>
   </nav>
@@ -297,7 +331,7 @@ footer{position:relative}
           <div class="tag"><em>Hermetia illucens (L.)</em>Stratiomyidae · reared at the Insect Ecology Lab, BZU, Multan<br><em style="margin-top:6px">Apis mellifera L.</em>Honeybee Research Institute, NARC, Islamabad<br><span style="font-size:.66rem;opacity:.75">Coll. Abdullah · Pakistan · 2024–26</span></div>
         </div>
       </div>
-      <p class="hint">Click the case. Move your cursor over it. Beneficial insects roam this page: drag them anywhere.</p>
+      <p class="hint">Click the case. Move your cursor over it. Natural enemies hunt pests across this page. Drag any insect.</p>
     </div>
   </section>
 
@@ -627,7 +661,7 @@ function farm(){
 /* 3D tilt on cards and pictures */
 if(!reduce)document.querySelectorAll('.card,.mount,.gal figure').forEach(function(el){
   el.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    el.style.transform='perspective(900px) rotateX('+(-y*8).toFixed(2)+'deg) rotateY('+(x*10).toFixed(2)+'deg) translateY(-6px)';});
+    el.style.transform='perspective(900px) rotateX('+(-y*4).toFixed(2)+'deg) rotateY('+(x*5).toFixed(2)+'deg) translateY(-3px)';});
   el.addEventListener('pointerleave',function(){el.style.transform='';});
 });
 })();
@@ -652,6 +686,26 @@ var I=[
 ['Dung beetle','recycles dung, builds soil',36,24,0,{np:1,hc:'#1c1722',tc:'#2a2230',ac:'#1c1722',hr:[14,9],tr:[18,14],ar:[20,30],k:.9,lc:'#1c1722'}],
 ['Damselfly','eats small flies and mosquitoes',52,70,1,{np:1,hc:'#2a7d6b',tc:'#2f8f7a',ac:'#3fb39a',hr:[10,8],tr:[7,14],ar:[3.5,48],ey:'#9fe7d8',w:[10,84,5,34,4],wc:'#cfe2ea',k:.75,ant:'M58 20Q55 14 54 12M62 20Q65 14 66 12'}]
 ];
+/* guild and the pest types each natural enemy can kill */
+var G=[['A',['aphid','meal']],['P',[]],['P',[]],['P',['aphid']],['A',['aphid','whitefly','meal','jass']],['H',['cater','locust','fly','mosq','jass']],['G',['cater','locust']],['H',['mosq','fly','whitefly','jass']],['P',[]],['W',['cater','fly','whitefly']],['G',[]],['H',['mosq','whitefly','fly']]];
+var PD=[
+['Aphid','sucks crop sap',24,14,0,{np:1,hc:'#4f7a2a',tc:'#6aa842',ac:'#7fcf4a',hr:[8,7],tr:[9,8],ar:[16,26],k:.8,ant:'M55 22Q46 14 36 18M65 22Q74 14 84 18',lc:'#3c5a1e',ex:'<path d="M50 100L45 112M70 100L75 112" stroke="#3c5a1e" stroke-width="2.4" stroke-linecap="round"/>'},'aphid'],
+['Whitefly','spreads plant viruses',26,46,1,{np:1,hc:'#d8c870',tc:'#e8d98a',ac:'#f2e394',hr:[7,6],tr:[9,10],ar:[9,24],w:[20,76,14,34,10],wc:'#ffffff',wo:.9,k:.7,lc:'#b8a850'},'whitefly'],
+['Armyworm caterpillar','eats leaves',44,12,0,{np:1,hc:'#6a4a1a',tc:'#8a9a3a',ac:'#8a9a3a',hr:[9,8],tr:[10,8],ar:[13,46],k:.6,ant:'M0 0',st:[[58,3,'#4a5a1a'],[70,3,'#4a5a1a'],[82,3,'#4a5a1a'],[94,3,'#4a5a1a'],[106,3,'#4a5a1a'],[118,3,'#4a5a1a']],lc:'#5a6a1a'},'cater'],
+['Locust','strips whole fields',48,30,0,{np:1,hc:'#8a7a2a',tc:'#9a8a32',ac:'#a99a3a',hr:[9,9],tr:[10,14],ar:[9,38],ey:'#3a3a1a',w:[12,86,7,40,5],wc:'#c9b86a',wo:.8,k:1.3,lc:'#6a5a1a'},'locust'],
+['Mosquito','spreads disease',36,50,1,Object.assign({np:1},SP[3][4]),'mosq'],
+['Peach fruit fly','ruins fruit',34,55,1,Object.assign({np:1},SP[2][4]),'fly'],
+['Mealybug','sucks sap',28,8,0,{np:1,hc:'#cfc7b6',tc:'#efe9de',ac:'#f3eee4',hr:[7,6],tr:[10,9],ar:[14,28],k:.6,lc:'#bdb4a2',ant:'M56 22Q50 16 44 18M64 22Q70 16 76 18',ex:'<path d="M44 78L35 75M44 92L34 95M76 78L85 75M76 92L86 95M60 116L60 126" stroke="#e8e1d2" stroke-width="2.4" stroke-linecap="round"/>'},'meal'],
+['Jassid leafhopper','sucks sap',30,38,1,{np:1,hc:'#7ab04a',tc:'#8fcf5a',ac:'#86c24f',hr:[9,8],tr:[11,12],ar:[8,34],ey:'#2a3a1a',w:[13,80,8,34,8],wc:'#d6efb4',wo:.7,k:.8,lc:'#4a7a2a'},'jass']
+];
+var SEL='.nav,#hud,.who,h1,.lead,.sub,.cta,.hint,.stats,.side,.about p,.mount,.row,.card,.groups h3,.cl li,.chips,.gal figure,.galwrap h3,.drawer,.farm,.farmlegend,.case,.contact,footer span:not(.lady),footer a';
+var OE=[],OB=[],S=[],last=0,uid=0,hm=null;
+function collect(){OE=[].slice.call(document.querySelectorAll(SEL));}
+function rects(){OB.length=0;for(var i=0;i<OE.length;i++){var r=OE[i].getBoundingClientRect();if(r.width>2&&r.height>2&&r.bottom>-80&&r.top<H+80&&r.right>-80&&r.left<W+80)OB.push(r);}}
+function hit(x,y,m){if(x<m||x>W-m||y<m||y>H-m)return true;for(var i=0;i<OB.length;i++){var r=OB[i];if(x>r.left-m&&x<r.right+m&&y>r.top-m&&y<r.bottom+m)return true;}return false;}
+/* pests keep out of text, pictures and the farm; natural enemies cross anything */
+function blocked(o,x,y,m){return o.pest?hit(x,y,m):(x<m||x>W-m||y<m||y>H-m);}
+function ang(a,b){return Math.atan2(Math.sin(a-b),Math.cos(a-b));}
 function place(o,t){
   var wob=o.drag?Math.sin((t||0)/45)*.14:(!o.fly&&o.pause<=0&&!reduce?Math.sin((t||0)/70)*.07:0);
   o.e.style.transform='translate('+(o.x-o.w/2).toFixed(1)+'px,'+(o.y-o.hh/2).toFixed(1)+'px) rotate('+(o.h+wob).toFixed(3)+'rad)';
@@ -662,37 +716,118 @@ function bind(o){
   e.addEventListener('pointermove',function(ev){
     if(!o.drag)return;
     var dx=ev.clientX-px,dy=ev.clientY-py;px=ev.clientX;py=ev.clientY;
-    if(Math.hypot(dx,dy)>1.5){var a=Math.atan2(dx,-dy);o.h+=Math.atan2(Math.sin(a-o.h),Math.cos(a-o.h))*.35;}
-    o.x=Math.min(W-10,Math.max(10,ev.clientX-ox));o.y=Math.min(H-10,Math.max(10,ev.clientY-oy));place(o,performance.now());
+    if(Math.hypot(dx,dy)>1.5)o.h+=ang(Math.atan2(dx,-dy),o.h)*.35;
+    o.x=Math.min(W-6,Math.max(6,ev.clientX-ox));o.y=Math.min(H-6,Math.max(6,ev.clientY-oy));place(o,performance.now());
   });
-  ['pointerup','pointercancel'].forEach(function(n){e.addEventListener(n,function(){o.drag=false;e.classList.remove('drag');o.pause=1;});});
+  ['pointerup','pointercancel'].forEach(function(n){e.addEventListener(n,function(){o.drag=false;e.classList.remove('drag');o.pause=.6;});});
 }
-var S=I.map(function(d,i){
-  var z=Math.round(d[2]*1.3),hh=Math.round(z*140/120),e=document.createElement('div');
-  e.className='ins'+(d[4]?' fly':'');e.title=d[0]+': '+d[1]+'. Drag me.';
-  e.innerHTML=bug(d[5],'c'+i).replace('<svg ','<svg width="'+z+'" height="'+hh+'" ');
-  L.appendChild(e);
-  var o={e:e,x:70+Math.random()*(W-140),y:90+Math.random()*(H-180),h:Math.random()*6.283,v:d[3],fly:d[4],turn:0,tt:0,pause:0,move:1+Math.random()*3,drag:false,w:z,hh:hh};
-  place(o,0);bind(o);return o;
-});
-var last=0;
+function spawn(o){var m=o.w*.5+3;for(var k=0;k<300;k++){var x=m+Math.random()*(W-2*m),y=m+Math.random()*(H-2*m);if(!blocked(o,x,y,m)){o.x=x;o.y=y;return;}}o.x=W-m-2;o.y=H/2;}
+function escape(o,dt,m){
+  var k=700*dt;
+  if(o.x<m){o.x=Math.min(o.x+k,m+1);o.h=Math.PI/2;return true;}
+  if(o.x>W-m){o.x=Math.max(o.x-k,W-m-1);o.h=-Math.PI/2;return true;}
+  if(o.y<m){o.y=Math.min(o.y+k,m+1);o.h=Math.PI;return true;}
+  if(o.y>H-m){o.y=Math.max(o.y-k,H-m-1);o.h=0;return true;}
+  if(!o.pest)return false;
+  for(var i=0;i<OB.length;i++){var r=OB[i];
+    if(o.x>r.left-m&&o.x<r.right+m&&o.y>r.top-m&&o.y<r.bottom+m){
+      var dl=o.x-(r.left-m),dr=(r.right+m)-o.x,du=o.y-(r.top-m),db=(r.bottom+m)-o.y,mn=Math.min(dl,dr,du,db);
+      if(mn===dl){o.x-=Math.min(k,dl+1);o.h=-Math.PI/2;}else if(mn===dr){o.x+=Math.min(k,dr+1);o.h=Math.PI/2;}
+      else if(mn===du){o.y-=Math.min(k,du+1);o.h=0;}else{o.y+=Math.min(k,db+1);o.h=Math.PI;}
+      return true;}}
+  return false;
+}
+/* blocked ahead: turn 90 degrees; if that way is blocked too, turn 90 degrees again */
+function turn(o,m,look){
+  var sg=Math.random()<.5?1:-1,a=o.h+sg*Math.PI/2,b=o.h-sg*Math.PI/2;
+  function free(h){return !blocked(o,o.x+Math.sin(h)*look,o.y-Math.cos(h)*look,m);}
+  if(free(a))o.h=a;else if(free(b))o.h=b;else o.h+=Math.PI;
+  o.lock=.6;
+}
+function count(){
+  if(!hm)return;
+  var p=0,e=0;S.forEach(function(o){if(o.pest){if(!o.dead)p++;}else if(o.tg.length)e++;});
+  hm.textContent=p?p+' pests · '+e+' natural enemies':'All pests controlled';
+}
+function kill(p){
+  if(p.dead)return;p.dead=true;p.e.classList.add('dead');count();
+  setTimeout(function(){p.e.remove();var i=S.indexOf(p);if(i>-1)S.splice(i,1);},560);
+}
+function attack(e,p,t){
+  if(e.guild==='W'){p.doom=t+3200;p.e.classList.add('para');}   /* parasitoid: host dies a few seconds later */
+  else kill(p);
+  e.sat=t+16000+Math.random()*10000;e.pause=1.2;e.move=3;       /* handling time, then satiation */
+}
 function step(t){
   requestAnimationFrame(step);
   var dt=Math.min((t-last)/1000,.05);last=t;if(!(dt>0))return;
-  S.forEach(function(o){
-    if(o.drag)return;
-    o.tt-=dt;if(o.tt<=0){o.turn=(Math.random()-.5)*(o.fly?2.4:1.6);o.tt=.6+Math.random()*1.6;}
-    if(o.pause>0){o.pause-=dt;}
+  rects();
+  var n=S.length,i,j,o,a,b;
+  for(i=0;i<n;i++){o=S[i];o.sf=o.para?.3:1;o.ax=0;o.ay=0;o.flee=0;}
+  /* spacing: insects of the same kind never overlap; competitors keep further apart */
+  for(i=0;i<n;i++)for(j=i+1;j<n;j++){
+    a=S[i];b=S[j];if(a.dead||b.dead||a.pest!==b.pest)continue;
+    var dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,ux=dx/d,uy=dy/d,hard=(a.w+b.w)/2+4,soft=hard+(!a.pest&&a.guild===b.guild?36:8);
+    if(d<soft){var w=(soft-d)/soft;a.ax-=ux*w;a.ay-=uy*w;b.ax+=ux*w;b.ay+=uy*w;}
+    if(d<hard){var ov=hard-d;if(a.drag){b.x+=ux*ov;b.y+=uy*ov;}else if(b.drag){a.x-=ux*ov;a.y-=uy*ov;}else{a.x-=ux*ov/2;a.y-=uy*ov/2;b.x+=ux*ov/2;b.y+=uy*ov/2;}}
+  }
+  /* predation: enemies stalk and strike; pests flee from enemies that are hungry */
+  for(i=0;i<n;i++){
+    var e=S[i];if(e.pest||!e.tg.length||e.dead||e.drag)continue;
+    var hungry=t>=e.sat,best=null,bd=1e9;
+    for(j=0;j<n;j++){var p=S[j];if(!p.pest||p.dead||p.doom)continue;if(e.tg.indexOf(p.key)<0)continue;
+      var qx=p.x-e.x,qy=p.y-e.y,qd=Math.hypot(qx,qy)||.01;
+      if(hungry&&qd<90&&!p.drag){p.ax-=qx/qd*2.5;p.ay-=qy/qd*2.5;p.sf=Math.max(p.sf,1.5);p.flee=1;}
+      if(qd<bd){bd=qd;best=p;}}
+    if(hungry&&best&&bd<200){
+      var bx=best.x-e.x,by=best.y-e.y;e.ax+=bx/bd*1.4;e.ay+=by/bd*1.4;e.sf=1.6;
+      if(bd<(e.w+best.w)/2+3+(e.guild==='H'?12:0)&&Math.random()<1-Math.exp(-3*dt))attack(e,best,t);
+    }
+  }
+  for(i=0;i<n;i++){
+    o=S[i];if(o.drag||o.dead)continue;
+    if(o.doom&&t>o.doom){kill(o);continue;}
+    var m=o.w*.5+3;
+    if(escape(o,dt,m)){place(o,t);continue;}
+    if(o.lock>0)o.lock-=dt;
+    else{o.tt-=dt;if(o.tt<=0){o.turn=(Math.random()-.5)*(o.fly?1.5:1);o.tt=.8+Math.random()*1.8;}o.h+=o.turn*dt;}
+    if(Math.hypot(o.ax,o.ay)>.05)o.h+=ang(Math.atan2(o.ax,-o.ay),o.h)*Math.min(1,dt*(o.flee?8:3.5));
+    if(o.pause>0)o.pause-=dt;
     else{
       o.move-=dt;if(o.move<=0){if(!o.fly||Math.random()<.3)o.pause=.8+Math.random()*2.2;o.move=2+Math.random()*4;}
-      o.h+=o.turn*dt;var sp=o.v*(o.fly?1+.25*Math.sin(t/400+o.x):1);
-      o.x+=Math.sin(o.h)*sp*dt;o.y-=Math.cos(o.h)*sp*dt;
+      var sp=o.v*o.sf*(o.fly?1+.2*Math.sin(t/400+o.x):1),look=m+4+sp*.3;
+      if(blocked(o,o.x+Math.sin(o.h)*look,o.y-Math.cos(o.h)*look,m))turn(o,m,look);
+      else{var nx=o.x+Math.sin(o.h)*sp*dt,ny=o.y-Math.cos(o.h)*sp*dt;if(!blocked(o,nx,ny,m)){o.x=nx;o.y=ny;}}
     }
-    if(o.x<30||o.x>W-30||o.y<30||o.y>H-30){var a=Math.atan2(W/2-o.x,-(H/2-o.y)),d=Math.atan2(Math.sin(a-o.h),Math.cos(a-o.h));o.h+=d*Math.min(1,dt*3);}
     place(o,t);
-  });
+  }
 }
-if(!reduce)requestAnimationFrame(step);
+function mk(d,tg,pest,key){
+  var z=Math.max(12,Math.round(d[2]*.52)),hh=Math.round(z*140/120),e=document.createElement('div');
+  e.className='ins'+(d[4]?' fly':'')+(pest?' pest':'');
+  e.title=pest?'Pest: '+d[0]+' ('+d[1]+'). Natural enemies hunt it. Drag me.':d[0]+': '+d[1]+'. Drag me.';
+  e.innerHTML=bug(d[5],(pest?'p':'c')+(uid++)).replace('<svg ','<svg width="'+z+'" height="'+hh+'" ');
+  L.appendChild(e);
+  var o={e:e,x:0,y:0,h:Math.random()*6.283,v:d[3]*.75,fly:d[4],turn:0,tt:0,pause:0,lock:0,move:1+Math.random()*3,drag:false,w:z,hh:hh,guild:pest?'pest':tg[0],tg:pest?[]:tg[1],pest:pest,key:key,sf:1,ax:0,ay:0,flee:0,sat:0,dead:false,doom:0,para:false};
+  spawn(o);place(o,0);bind(o);S.push(o);return o;
+}
+function releasePests(){
+  S.filter(function(o){return o.pest;}).forEach(function(o){o.e.remove();S.splice(S.indexOf(o),1);});
+  PD.forEach(function(d){for(var k=0;k<3;k++)mk(d,null,true,d[6]);});
+  count();
+}
+function start(){
+  collect();rects();
+  I.forEach(function(d,i){mk(d,G[i],false,'');});
+  var hud=document.createElement('div');hud.id='hud';hud.setAttribute('role','status');
+  hud.innerHTML='<i class="pd"></i><span id="hm"></span><button id="rel" type="button">Release pests</button>';
+  document.body.appendChild(hud);hm=document.getElementById('hm');
+  document.getElementById('rel').addEventListener('click',releasePests);
+  collect();rects();releasePests();
+  setInterval(collect,2500);
+  if(!reduce)requestAnimationFrame(step);
+}
+if(document.readyState==='complete')start();else addEventListener('load',start);
 })();
 </script>
 </body>
