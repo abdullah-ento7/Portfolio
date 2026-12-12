@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abdullah – Entomologist &amp; Sustainable Agriculture</title>
+<title>Abdullah; Entomologist &amp; Sustainable Agriculture</title>
 <meta name="description" content="Abdullah is an entomologist working on apiculture, Black Soldier Fly waste-to-protein research and sustainable agriculture. Open to research collaborations.">
 <meta name="theme-color" content="#071A1E">
 <meta property="og:title" content="Abdullah – Entomologist &amp; Sustainable Agriculture">
@@ -30,32 +30,23 @@ svg{display:block}
 .i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .wrap{max-width:1240px;margin:0 auto;padding:0 28px}
 body.loading{overflow:hidden}
-#loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:#fff;transition:visibility 0s linear 1.2s}
+#loader{position:fixed;inset:0;z-index:200;color:#fff;transition:visibility 0s linear 1.2s}
 #loader.done{visibility:hidden}
-.ld-p{position:absolute;left:0;right:0;height:50.3%;background:#0B1712;overflow:hidden;transition:transform .95s cubic-bezier(.77,0,.18,1) .2s}
+.ld-p{position:absolute;left:0;right:0;height:50.3%;background:#0B1712;transition:transform .95s cubic-bezier(.77,0,.18,1) .2s}
 .ld-p.t{top:0}.ld-p.b{bottom:0}
-.ld-p.b::before{content:"";position:absolute;left:10%;right:10%;bottom:-30%;height:70%;background:radial-gradient(ellipse at 50% 100%,rgba(240,163,10,.22),transparent 65%)}
 #loader.done .ld-p.t{transform:translateY(-101%)}#loader.done .ld-p.b{transform:translateY(101%)}
-.ld-rows{position:absolute;left:-25%;right:-25%;bottom:-4%;height:48%;transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;background:repeating-linear-gradient(90deg,rgba(122,200,150,.2) 0 2px,transparent 2px 30px);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 75%);mask-image:linear-gradient(transparent,#000 75%)}
-.ld-rows::before{content:"";position:absolute;left:0;right:0;top:-28px;bottom:0;background:repeating-linear-gradient(180deg,rgba(255,255,255,.09) 0 2px,transparent 2px 28px);animation:rows 1.1s linear infinite;will-change:transform}
-@keyframes rows{to{transform:translateY(28px)}}
-.ld-c{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;transition:opacity .45s,transform .6s}
-#loader.done .ld-c{opacity:0;transform:scale(.9)}
-.ld-ring{position:relative;width:240px;height:240px;margin-bottom:22px}
-.ld-ring::before{content:"";position:absolute;inset:-30px;border-radius:50%;background:radial-gradient(circle,rgba(240,163,10,.16),transparent 65%)}
-.ld-ring svg{position:absolute;inset:0;width:240px;height:240px;transform:rotate(-90deg)}
-.ld-ring circle{fill:none}
-.tick{stroke:rgba(255,255,255,.28);stroke-width:3;stroke-dasharray:1 8.4;transform-box:fill-box;transform-origin:center;animation:spin 30s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.trk{stroke:rgba(255,255,255,.1);stroke-width:2}
-.prg{stroke:#F0A30A;stroke-width:3;stroke-linecap:round;stroke-dasharray:678.6;stroke-dashoffset:678.6;filter:drop-shadow(0 0 6px rgba(240,163,10,.6))}
-#lc{position:absolute;left:10px;top:10px;width:220px;height:220px}
-#loader .bee2d{position:absolute;inset:0;display:grid;place-items:center;font-size:4.5rem}
-.ld-name{margin:0;font:800 2rem/1 var(--d);letter-spacing:-.03em}
-.ld-sub{margin:8px 0 0;color:#9DB3A8;font-size:.9rem}
-.ld-st{display:flex;align-items:center;gap:14px;margin:22px 0 0;font-size:.85rem;color:#C9D9D0}
-.ld-st b{font:700 .95rem var(--d);color:#F0A30A;min-width:3.4ch;text-align:right;font-variant-numeric:tabular-nums}
-@media (max-width:520px){.ld-ring{transform:scale(.82);margin:-14px 0 8px}}
+.ld-c{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:space-between;padding:28px clamp(20px,4vw,48px) 34px;transition:opacity .45s}
+#loader.done .ld-c{opacity:0}
+.ld-top{display:flex;justify-content:space-between;align-items:baseline;font:500 .88rem var(--b);color:#8FA697;letter-spacing:.02em}
+.ld-top span:first-child{color:#fff;font:600 1.15rem var(--d);letter-spacing:-.01em}
+.ld-mid{display:flex;flex-direction:column;align-items:center;gap:4px}
+#lc{width:170px;height:170px}
+.ld-sub{margin:0;color:#8FA697;font-size:.88rem}
+.ld-bot{display:flex;align-items:flex-end;gap:24px}
+.ld-bot b{font:600 clamp(3.4rem,11vw,8rem)/.85 var(--d);letter-spacing:-.04em;font-variant-numeric:tabular-nums;min-width:3.1ch}
+.ld-bar{flex:1;height:2px;background:rgba(255,255,255,.16);margin-bottom:8px;overflow:hidden}
+.ld-bar i{display:block;height:100%;background:var(--wheat);transform-origin:0 50%;transform:scaleX(0)}
+#loader .bee2d{font-size:4rem}
 
 .bee2d{font-size:4.5rem;animation:bob 1s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-12px)}}
@@ -281,7 +272,7 @@ footer a{text-decoration:none}
 .grow svg{position:absolute;left:0;width:18px;height:18px;bottom:calc(var(--g,0)*100% - 4px);stroke:#52E08F;stroke-width:2.2}
 
 /* Ecosystem overlay */
-#eco{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+#eco{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
 .ins{position:absolute;left:0;top:0;pointer-events:auto;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;will-change:transform}
 .ins svg{display:block;overflow:visible;filter:drop-shadow(0 0 .7px rgba(255,255,255,.95)) drop-shadow(0 1px 1.5px rgba(0,0,0,.35));transition:transform .2s,filter .2s,opacity .5s}
 .ins::after{content:"";position:absolute;inset:-9px}
@@ -295,13 +286,11 @@ footer a{text-decoration:none}
 .ins.dead{pointer-events:none}
 .ins.dead svg{transform:scale(.1) rotate(160deg);opacity:0;transition:transform .5s,opacity .5s}
 .ins.para svg{filter:grayscale(1) brightness(.85)}
-#hud{position:fixed;left:16px;bottom:16px;z-index:31;display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-radius:20px;background:rgba(8,22,18,.78);color:#fff;font:500 .8rem var(--b);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+#hud{position:absolute;left:14px;top:14px;z-index:6;pointer-events:none;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:18px;background:rgba(8,22,18,.78);color:#fff;font:500 .8rem var(--b);border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 #hud .tx{display:flex;flex-direction:column;gap:2px;line-height:1.25}
 #hud .tx b{font-weight:600}
 #hud .k1{color:#FF8E7E}#hud .k2{color:#7BE3A5}
 #hud svg{width:96px;height:34px;overflow:visible}
-#hud button{border:0;border-radius:12px;padding:7px 11px;background:rgba(255,255,255,.14);color:#fff;font:600 .74rem var(--b);cursor:pointer}
-#hud button:hover{background:var(--wheat);color:var(--ink)}
 
 @media (max-width:980px){
   .sec{padding:84px 0}
@@ -327,9 +316,6 @@ footer a{text-decoration:none}
 
 /* Farm Lab game */
 [hidden]{display:none!important}
-#gfab{position:fixed;right:16px;bottom:16px;z-index:38;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:0;background:var(--wheat);color:var(--ink);font:600 .92rem var(--b);cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.3);transition:transform .2s,background .2s}
-#gfab svg{width:20px;height:20px}#gfab:hover{transform:translateY(-3px)}#gfab.on{background:#fff}
-#gp{position:fixed;right:16px;bottom:74px;z-index:38;width:min(370px,calc(100vw - 32px));max-height:calc(100svh - 100px);overflow:auto;padding:18px;border-radius:24px;background:rgba(10,24,19,.95);color:#EAF1EA;border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;flex-direction:column;gap:14px}
 .gh{display:flex;justify-content:space-between;gap:12px}
 .gh b{display:block;font:600 1.3rem var(--d)}.gh small{display:block;color:#A9BDB0;line-height:1.35;margin-top:2px}
 #gx{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
@@ -349,15 +335,15 @@ footer a{text-decoration:none}
 .gr{display:block}
 .gl{display:flex;align-items:center;gap:8px;font-size:.84rem;margin-bottom:3px}
 .gl svg{width:16px;height:16px;color:var(--sun)}.gl b{margin-left:auto;font-weight:600}
-#gp input[type=range]{width:100%;accent-color:var(--wheat);margin:0}
+.labp input[type=range]{width:100%;accent-color:var(--wheat);margin:0}
 .gtip{margin:0;font-size:.76rem;color:#A9BDB0;line-height:1.4}
 .gn{font-size:.82rem;color:#D8E6DC;min-height:2.6em}
 .gn p{margin:0 0 5px;padding-left:14px;position:relative}
 .gn p::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--wheat)}
 .gq{display:flex;flex-wrap:wrap;gap:8px}
-#sprayL{position:fixed;inset:0;z-index:36;cursor:none;touch-action:none}
-#sprayc{position:fixed;inset:0;z-index:35;pointer-events:none}
-#shw{position:fixed;left:0;top:0;width:64px;height:64px;z-index:37;pointer-events:none}
+#sprayL{position:absolute;inset:0;z-index:4;cursor:none;touch-action:none}
+#sprayc{position:absolute;inset:0;z-index:5;pointer-events:none}
+#shw{position:absolute;left:0;top:0;width:64px;height:64px;z-index:6;pointer-events:none}
 #shw svg{width:64px;height:64px;overflow:visible}
 #gr{text-align:center;max-width:min(92vw,440px)}
 #gr h3{font-size:2rem;letter-spacing:-.02em}
@@ -366,22 +352,52 @@ footer a{text-decoration:none}
 #gr ul{text-align:left;margin:10px auto;padding-left:1.2em;color:var(--mute);font-size:.95rem}
 #gr .gtp{text-align:left;color:var(--ink);font-size:.95rem;margin:12px 0 18px}
 #gr .gbtn{color:var(--ink);border-color:var(--ink)}#gr .gbtn.pri{color:var(--ink);border-color:var(--wheat)}
-@media (max-width:620px){#gp{left:8px;right:8px;width:auto;bottom:70px}#gfab{right:8px;bottom:8px}#gfab span{display:inline}}
+
+/* Farm lab section */
+.labbox{display:grid;grid-template-columns:1fr 370px;gap:20px;align-items:start}
+.arena{position:relative;overflow:hidden;isolation:isolate;border-radius:30px;aspect-ratio:16/10;min-height:340px;border:1px solid var(--line);box-shadow:0 30px 60px rgba(15,26,20,.2);
+  background:radial-gradient(circle at 17px 20px,#2c7a36 0 6px,transparent 7px) 0 0/34px 40px,repeating-linear-gradient(90deg,rgba(40,25,10,.16) 0 4px,transparent 4px 34px),radial-gradient(ellipse at 30% 20%,#8CCB62,#4A9A45 55%,#34763A)}
+.arena.spraying{cursor:none}
+.arena .ov{position:absolute;inset:0;pointer-events:none;z-index:1;transition:opacity .4s,background .4s}
+.arena .night{background:#020d18;opacity:0}.arena .tint{opacity:0}
+.arena .haze{background:linear-gradient(rgba(235,245,240,.5),rgba(235,245,240,.15));opacity:0}
+.arena .rain{background:repeating-linear-gradient(105deg,transparent 0 9px,rgba(255,255,255,.45) 9px 10px);background-size:40px 40px;opacity:0;animation:rainy .45s linear infinite}
+@keyframes rainy{to{background-position:-12px 40px}}
+.arena .flw{position:absolute;left:0;right:0;height:44px;z-index:1;opacity:0;transition:opacity .4s;background:radial-gradient(circle at 12px 14px,#FF6B9D 0 5px,transparent 6px),radial-gradient(circle at 34px 30px,#F4C46A 0 5px,transparent 6px),radial-gradient(circle at 54px 12px,#fff 0 4px,transparent 5px),rgba(70,50,20,.35);background-size:64px 44px}
+.arena .fb{bottom:0}.arena .ft{top:0}
+.abtn{position:absolute;top:14px;right:14px;z-index:7;display:flex;gap:8px}
+.abtn button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(8,22,18,.72);color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .2s,color .2s}
+.abtn button:hover{background:var(--wheat);color:var(--ink)}.abtn svg{width:20px;height:20px}
+.labp{padding:18px;border-radius:26px;background:#10241B;color:#EAF1EA;display:flex;flex-direction:column;gap:14px;box-shadow:0 24px 50px rgba(15,26,20,.25)}
+.labp.min{display:none}
+.labbox:not(.fs) #gx{display:none}
+.labbox.fs{position:fixed;inset:0;z-index:300;display:block;background:#0B1712;padding:0;border-radius:0}
+.labbox.fs .arena{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0;border:0;box-shadow:none}
+.labbox.fs .labp{position:absolute;right:16px;top:16px;bottom:16px;width:370px;max-width:calc(100vw - 32px);overflow:auto;z-index:8}
+.labbox.fs .abtn{right:auto;left:auto;top:14px;right:402px}
+.labbox.fs.pmin .abtn{right:14px}
+body.fsl{overflow:hidden}
+/* Contact cards */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cc{display:flex;align-items:center;gap:16px;padding:22px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);text-decoration:none;color:#fff;transition:transform .3s,border-color .3s,background .3s}
+a.cc:hover{transform:translateY(-4px);border-color:var(--wheat);background:rgba(255,255,255,.1)}
+.ci{flex:none;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:rgba(226,169,59,.15);color:var(--sun)}
+.ci svg{width:24px;height:24px}
+.cc small{display:block;color:#9FB5A7;font-size:.8rem;margin-bottom:2px}
+.cc b{font:600 1rem/1.3 var(--b);word-break:break-word}
+.contact .cta{margin-top:30px}
+@media (max-width:980px){.labbox{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr 1fr}.arena{aspect-ratio:4/3}}
+@media (max-width:620px){.cgrid{grid-template-columns:1fr}.arena{aspect-ratio:4/5}.labbox.fs .labp{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:56%}.labbox.fs .abtn{right:14px}}
 </style>
 </head>
 <body class="loading">
 <noscript><style>#loader{display:none}body.loading{overflow:auto}.rv{opacity:1}</style></noscript>
 <div id="loader" role="status" aria-live="polite" aria-label="Loading">
-  <div class="ld-p t"></div>
-  <div class="ld-p b"><div class="ld-rows"></div></div>
+  <div class="ld-p t"></div><div class="ld-p b"></div>
   <div class="ld-c">
-    <div class="ld-ring">
-      <svg viewBox="0 0 240 240" aria-hidden="true"><circle class="tick" cx="120" cy="120" r="118"/><circle class="trk" cx="120" cy="120" r="108"/><circle class="prg" cx="120" cy="120" r="108"/></svg>
-      <canvas id="lc" width="440" height="440"></canvas>
-    </div>
-    <p class="ld-name">Abdullah</p>
-    <p class="ld-sub">Entomology · Sustainable agriculture</p>
-    <p class="ld-st"><span id="ldMsg">Preparing the collection</span><b id="ldPct">0%</b></p>
+    <div class="ld-top"><span>Abdullah</span><span>Portfolio · 2026</span></div>
+    <div class="ld-mid"><canvas id="lc" width="340" height="340"></canvas><p class="ld-sub">Entomology · Sustainable agriculture</p></div>
+    <div class="ld-bot"><b id="ldPct">0%</b><div class="ld-bar"><i id="ldBar"></i></div></div>
   </div>
 </div>
 
@@ -398,7 +414,7 @@ footer a{text-decoration:none}
     <p class="hs">Agriculture graduate from Bahauddin Zakariya University, with research at national institutes on waste-to-protein bioconversion and honeybee venom, and a project manager’s toolkit.</p>
     <div class="cta"><a class="btn gold" href="#projects">View projects</a><a class="btn ghost" href="#contact">Get in touch</a><button class="btn ghost" id="playBtn" type="button">Play the Farm Lab</button></div>
   </div>
-  <p class="hint">Drag to rotate the farm · open the Farm Lab to change its climate</p>
+  <p class="hint">Drag to rotate the smart farm</p>
   <div class="hero-bar wrap"><div class="stats" id="stats"></div></div>
 </section>
 
@@ -438,6 +454,17 @@ footer a{text-decoration:none}
   <div class="drawer rv" id="drawer"></div>
 </div></section>
 
+<section class="sec alt" id="lab"><div class="wrap">
+  <div class="sh rv"><h2>The farm <em>lab</em></h2><p>A playable ecosystem. Change the climate, protect the helpers and keep the crop healthy.</p></div>
+  <div class="labbox rv" id="labBox">
+    <div class="arena" id="arena">
+      <div class="flw ft"></div><div class="flw fb"></div><div class="ov night"></div><div class="ov tint"></div><div class="ov haze"></div><div class="ov rain"></div>
+      <div class="abtn"><button id="pBtn" type="button" aria-label="Show controls" hidden></button><button id="fsBtn" type="button" aria-label="Full screen"></button></div>
+    </div>
+    <aside class="labp" id="labPanel" aria-label="Farm Lab controls"></aside>
+  </div>
+</div></section>
+
 <section class="sec" id="education"><div class="wrap">
   <div class="sh rv"><h2>Education &amp; <em>training</em></h2><p>Degrees, leadership programs and verified certificates.</p></div>
   <div class="eg" id="eduBody"></div>
@@ -462,16 +489,18 @@ footer a{text-decoration:none}
 <section class="contact" id="contact"><div class="wrap">
   <h2 class="rv">Let’s grow something <em>together.</em></h2>
   <p class="rv">I’m open to research collaborations and graduate opportunities in sustainable agriculture, climate action and innovation.</p>
-  <a class="mail rv" href="mailto:abdullah_ento@outlook.com">abdullah_ento@outlook.com</a>
-  <div class="cta rv">
-    <button class="btn" id="copy" type="button">Copy email</button>
-    <a class="btn" href="https://linkedin.com/in/abdullahento">LinkedIn</a>
-    <a class="btn" href="https://sites.google.com/view/abdullahento/home">Website</a>
-    <a class="btn" href="https://www.coursera.org/learner/abdullahento">Coursera</a>
+  <div class="cgrid">
+    <a class="cc rv" href="mailto:abdullah_ento@outlook.com"><span class="ci" data-ic="mail"></span><span><small>Email</small><b>abdullah_ento@outlook.com</b></span></a>
+    <a class="cc rv" href="tel:+923084668842"><span class="ci" data-ic="phone"></span><span><small>Phone</small><b>+92 308 4668842</b></span></a>
+    <a class="cc rv" href="https://linkedin.com/in/abdullahento"><span class="ci" data-ic="linkedin"></span><span><small>LinkedIn</small><b>linkedin.com/in/abdullahento</b></span></a>
+    <a class="cc rv" href="https://sites.google.com/view/abdullahento/home"><span class="ci" data-ic="globe"></span><span><small>Website</small><b>sites.google.com/view/abdullahento</b></span></a>
+    <a class="cc rv" href="https://www.coursera.org/learner/abdullahento"><span class="ci" data-ic="award"></span><span><small>Coursera</small><b>coursera.org/learner/abdullahento</b></span></a>
+    <div class="cc rv"><span class="ci" data-ic="pin"></span><span><small>Location</small><b>Dunyapur, Lodhran, Pakistan</b></span></div>
   </div>
+  <div class="cta rv"><a class="btn gold" href="tel:+923084668842">Call now</a><button class="btn" id="copy" type="button">Copy email</button><button class="btn" id="copyP" type="button">Copy phone</button></div>
   <footer><span>© 2026 Abdullah · Dunyapur, Lodhran, Pakistan</span><a href="#top">Back to top</a></footer>
 </div></section>
-<noscript><p style="padding:24px">Contact: abdullah_ento@outlook.com · linkedin.com/in/abdullahento</p></noscript>
+<noscript><p style="padding:24px">Contact: abdullah_ento@outlook.com · +92 308 4668842 · linkedin.com/in/abdullahento</p></noscript>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -534,14 +563,21 @@ book:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14
 globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
 star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
 arrow:'<path d="M7 17L17 7M8 7h9v9"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',left:'<path d="M15 5l-7 7 7 7"/>',right:'<path d="M9 5l7 7-7 7"/>',
-leaf:'<path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19l8-8"/>'
+leaf:'<path d="M5 19C5 10 10 5 20 4c0 10-5 15-14 15z"/><path d="M5 19l8-8"/>',
+phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',
+pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+linkedin:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5M12 13c0-3 5-3 5 0v3"/>',
+expand:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',shrink:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+sliders:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+play:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/>'
 };
 function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+IC[n]+'</svg>';}
 D.edu=D.edu.filter(function(e){return e[0]!=='Awards';});
 
 /* navigation (icons only) */
-var NAV=[['top','home','Home'],['about','user','About'],['awards','award','Awards'],['experience','briefcase','Experience'],['projects','flask','Projects'],['collection','bug','Collection'],['education','grad','Education'],['gallery','image','Gallery'],['contact','mail','Contact']];
+var NAV=[['top','home','Home'],['about','user','About'],['awards','award','Awards'],['experience','briefcase','Experience'],['projects','flask','Projects'],['collection','bug','Collection'],['lab','play','Farm lab'],['education','grad','Education'],['gallery','image','Gallery'],['contact','mail','Contact']];
 $('#nav').innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'" aria-label="'+n[2]+'">'+ic(n[1])+'</a>';}).join('');
+document.querySelectorAll('[data-ic]').forEach(function(e){e.innerHTML=ic(e.dataset.ic);});
 ['f1:sprout','f2:briefcase','f3:grad','f4:globe'].forEach(function(x){var p=x.split(':');$('#'+p[0]).innerHTML=ic(p[1]);});
 
 /* hero stats */
@@ -634,17 +670,15 @@ function ready(){loadedFlag=true;}
 if(document.readyState==='complete')ready();else addEventListener('load',ready);
 setTimeout(hideLoader,reduce?0:5000);
 if(loader){
-  var shown=0,doneAt=0,t1=0,lastT=0,msgs=['Preparing the collection','Calibrating sensors','Scanning the fields','Mounting the specimens'],
-      pctEl=document.getElementById('ldPct'),msgEl=document.getElementById('ldMsg'),ringEl=loader.querySelector('.prg');
+  var shown=0,doneAt=0,t1=0,lastT=0,pctEl=document.getElementById('ldPct'),barEl=document.getElementById('ldBar');
   (function prog(){
     if(hiding)return;requestAnimationFrame(prog);
     var now=performance.now();if(!t1){t1=now;lastT=now;}var dt=(now-lastT)/1000,el=now-t1;lastT=now;
-    var target=(loadedFlag&&el>2300)?100:Math.min(92,el/2600*100);
+    var target=(loadedFlag&&el>2000)?100:Math.min(92,el/2300*100);
     shown+=(target-shown)*Math.min(1,dt*4);
     if(target===100&&shown>99.4){shown=100;if(!doneAt)doneAt=now;}
-    pctEl.textContent=Math.round(shown)+'%';ringEl.style.strokeDashoffset=(678.6*(1-shown/100)).toFixed(1);
-    msgEl.textContent=shown>=100?'Ready':msgs[Math.min(3,Math.floor(shown/25))];
-    if(doneAt&&now-doneAt>350)hideLoader();
+    pctEl.textContent=Math.round(shown)+'%';barEl.style.transform='scaleX('+(shown/100).toFixed(3)+')';
+    if(doneAt&&now-doneAt>300)hideLoader();
   })();
 }
 
@@ -653,7 +687,7 @@ if(loader){
   var lc=document.getElementById('lc');
   if(!ok||reduce){var sp=document.createElement('div');sp.className='bee2d';sp.textContent='🐝';lc.replaceWith(sp);}
   else try{
-    var r0=new THREE.WebGLRenderer({canvas:lc,antialias:true,alpha:true});r0.setSize(220,220,false);r0.setPixelRatio(2);
+    var r0=new THREE.WebGLRenderer({canvas:lc,antialias:true,alpha:true});r0.setSize(170,170,false);r0.setPixelRatio(2);
     var s0=new THREE.Scene(),c0=new THREE.PerspectiveCamera(38,1,.1,50);c0.position.set(0,1.4,5.2);c0.lookAt(0,0,0);
     s0.add(new THREE.AmbientLight(0xffffff,.75));var dl=new THREE.DirectionalLight(0xffffff,1.1);dl.position.set(3,6,5);s0.add(dl);
     var bee=new THREE.Group(),body=new THREE.Group(),amber=mat(0xEBA51A),dark=mat(0x2a1c0c);
@@ -806,7 +840,7 @@ function farm(){
 
 /* ===== Farm Lab: living ecosystem game with climate controls and a pesticide shower ===== */
 (function(){
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,W=innerWidth,H=innerHeight,small=W<700,MV=reduce?0:1;
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,AR=document.getElementById('arena'),W=AR.clientWidth||800,H=AR.clientHeight||500,small=W<560,MV=reduce?0:1,vis=true;
 var wing='fill="#cfe2ea" fill-opacity=".5" stroke="rgba(30,45,50,.5)"';
 var I=[
 ['Ladybird beetle','eats aphids',34,22,0,{np:1,hc:'#111',tc:'#111',ac:'#D7261E',hr:[10,8],tr:[15,11],ar:[26,30],ex:'<g fill="#111"><path d="M60 58V118" stroke="#111" stroke-width="2"/><circle cx="47" cy="78" r="5"/><circle cx="73" cy="78" r="5"/><circle cx="46" cy="100" r="5"/><circle cx="74" cy="100" r="5"/><circle cx="60" cy="112" r="3.5"/></g>'}],
@@ -836,7 +870,8 @@ var PD=[
 ];
 
 
-var KEEP=small?[0,4,5,7,9]:[0,1,3,4,5,6,7,8,9,11],S=[],uid=0,SZ=.62,TWO=Math.PI*2,EK={},PK={},hud,last=0,bt=0,st=0,im=0,ui=0,rt=0,seriesP=[],seriesE=[];
+
+var KEEP=[],S=[],uid=0,SZ=.9,TWO=Math.PI*2,EK={},PK={},hud,last=0,bt=0,st=0,im=0,ui=0,rt=0,seriesP=[],seriesE=[];
 var ENV={T:24,Hm:60,Sun:75,Wind:20,Fert:40,Flow:30},RES=0,RESIST=0,SEASON=150;
 var game={on:false,t:0,crop:70,yield:0,sprayT:0,pk:0,hk:0,nk:0};
 var SPR={on:false,down:false,x:0,y:0,R:72,tank:100};
@@ -849,9 +884,8 @@ aphid:[22,8,70,.2,.5,1,0,1],whitefly:[30,8,55,.5,.7,1,0,1],cater:[28,9,60,.2,.1,
 mosq:[28,7,80,.2,.4,1,0,0],fly:[28,8,60,.6,.6,0,0,0],meal:[27,9,70,.1,.2,1,0,1],jass:[28,8,55,.5,.6,1,0,1]
 };
 var POL=['Honeybee','Hoverfly','Butterfly'],DMG={aphid:.06,whitefly:.08,cater:.22,locust:.35,mosq:.02,fly:.12,meal:.07,jass:.08};
-KEEP.forEach(function(i){EK[I[i][0]]=[I[i],G[i]];});
 PD.forEach(function(d){PK[d[6]]=d;});
-var L=document.createElement('div');L.id='eco';L.setAttribute('aria-hidden','true');document.body.appendChild(L);
+var L=document.createElement('div');L.id='eco';L.setAttribute('aria-hidden','true');AR.appendChild(L);
 function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
 function ang(a,b){return Math.atan2(Math.sin(a-b),Math.cos(a-b));}
 function gauss(){return(Math.random()+Math.random()+Math.random()-1.5)*1.4;}
@@ -859,13 +893,14 @@ function place(o,t){
   var wig=o.fly?Math.sin(t/260+o.ph)*.16:(!o.mode&&o.v>3?Math.sin(t/90+o.ph)*.07:0);
   o.e.style.transform='translate('+(o.x-o.w/2).toFixed(1)+'px,'+(o.y-o.hh/2).toFixed(1)+'px) rotate('+(o.h+wig).toFixed(3)+'rad)';
 }
+function lp(ev){var r=AR.getBoundingClientRect();return[ev.clientX-r.left,ev.clientY-r.top];}
 function bind(o){
   var e=o.e,ox=0,oy=0,lx=0,ly=0,lt=0,vx=0,vy=0;
-  e.addEventListener('pointerdown',function(ev){ev.preventDefault();o.hold=true;o.v=0;e.setPointerCapture(ev.pointerId);e.classList.add('drag');ox=ev.clientX-o.x;oy=ev.clientY-o.y;lx=ev.clientX;ly=ev.clientY;lt=performance.now();vx=vy=0;});
+  e.addEventListener('pointerdown',function(ev){ev.preventDefault();var p=lp(ev);o.hold=true;o.v=0;e.setPointerCapture(ev.pointerId);e.classList.add('drag');ox=p[0]-o.x;oy=p[1]-o.y;lx=p[0];ly=p[1];lt=performance.now();vx=vy=0;});
   e.addEventListener('pointermove',function(ev){
-    if(!o.hold)return;var n=performance.now(),dt=Math.max(1,n-lt)/1000;
-    vx=(ev.clientX-lx)/dt*.5+vx*.5;vy=(ev.clientY-ly)/dt*.5+vy*.5;lx=ev.clientX;ly=ev.clientY;lt=n;
-    o.x=clamp(ev.clientX-ox,6,W-6);o.y=clamp(ev.clientY-oy,6,H-6);
+    if(!o.hold)return;var p=lp(ev),n=performance.now(),dt=Math.max(1,n-lt)/1000;
+    vx=(p[0]-lx)/dt*.5+vx*.5;vy=(p[1]-ly)/dt*.5+vy*.5;lx=p[0];ly=p[1];lt=n;
+    o.x=clamp(p[0]-ox,6,W-6);o.y=clamp(p[1]-oy,6,H-6);
     if(Math.hypot(vx,vy)>25)o.h+=ang(Math.atan2(vx,-vy),o.h)*.25;place(o,n);
   });
   ['pointerup','pointercancel'].forEach(function(n){e.addEventListener(n,function(){
@@ -903,7 +938,7 @@ function edgeSpawn(d,tg,pest,key){
   mk(d,tg,pest,key,x,y,true);
 }
 function births(){
-  var P=S.filter(function(o){return o.pest&&!o.dead&&!o.doom;}),K=(small?14:24)*(.5+.9*ENV.Fert/100),n=P.length;
+  var P=S.filter(function(o){return o.pest&&!o.dead&&!o.doom;}),K=clamp(W*H/17000,10,26)*(.5+.9*ENV.Fert/100),n=P.length;
   var ex=n*.06*(.6+.8*ENV.Fert/100)*(1-n/K);if(ex<=0||!n)return;
   var nb=Math.floor(ex)+(Math.random()<ex%1?1:0);
   for(var k=0;k<nb;k++){
@@ -925,8 +960,8 @@ function spray(dt){
   });
 }
 /* ---------- droplets ---------- */
-var sc=document.createElement('canvas'),sx=sc.getContext('2d'),PT=[],RS=[];sc.id='sprayc';document.body.appendChild(sc);
-function sizeSpray(){sc.width=innerWidth;sc.height=innerHeight;}
+var sc=document.createElement('canvas'),sx=sc.getContext('2d'),PT=[],RS=[];sc.id='sprayc';AR.appendChild(sc);
+function sizeSpray(){sc.width=W;sc.height=H;}
 sizeSpray();
 function drawSpray(dt){
   var spraying=SPR.on&&SPR.down&&SPR.tank>0;
@@ -946,7 +981,7 @@ function step(t){
   requestAnimationFrame(step);
   var dt=Math.min((t-last)/1000,.05);last=t;if(!(dt>0))return;
   drawSpray(dt);
-  if(L.style.display==='none')return;
+  if(L.style.display==='none'||!vis)return;
   var SF=.15+.85*ENV.Sun/100,i,j,o,a,b,n=S.length,cnt={},ne=0,pollin=0,dmg=0;
   for(i=0;i<n;i++){
     o=S[i];o.fx=0;o.fy=0;o.fl=false;o.sx=0;o.sy=0;o.chase=false;
@@ -1036,18 +1071,17 @@ function sample(){
 function reset(){
   S.slice().forEach(function(o){o.e.remove();});S.length=0;seriesP=[];seriesE=[];SPR.tank=100;RES=0;RESIST=0;
   KEEP.forEach(function(i){mk(I[i],G[i],false,'');});
-  PD.forEach(function(d){for(var k=0;k<(small?1:2);k++)mk(d,null,true,d[6]);});
+  PD.forEach(function(d){for(var k=0;k<(small||W*H<300000?1:2);k++)mk(d,null,true,d[6]);});
   sample();
 }
-/* ---------- environment look in the hero ---------- */
-function hexv(c){return[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];}
-function mixa(a,b,f){var A=Array.isArray(a)?a:hexv(a),B=Array.isArray(b)?b:hexv(b);return A.map(function(v,i){return v+(B[i]-v)*f;});}
-function rgb(a){return'rgb('+a.map(Math.round).join(',')+')';}
+/* ---------- environment look in the arena ---------- */
 function applyEnv(){
-  var f=1-ENV.Sun/100,hs=document.getElementById('top').style,dusk=ENV.T<24?mixa('#E4B565','#8EC3E6',(24-ENV.T)/19):mixa('#E4B565','#FF7F45',(ENV.T-24)/21);
-  hs.setProperty('--s1',rgb(mixa('#06181C','#010609',f)));hs.setProperty('--s2',rgb(mixa('#0D3A3A','#06101A',f)));
-  hs.setProperty('--s3',rgb(mixa('#2E6B4F','#0F2A22',f)));hs.setProperty('--s4',rgb(mixa(dusk,[22,32,46],f*.85)));
-  if(window.FARM_ENV)window.FARM_ENV(ENV);
+  var f=1-ENV.Sun/100,tt=clamp(ENV.T<24?(24-ENV.T)/19:(ENV.T-24)/21,0,1),tn=AR.querySelector('.tint');
+  AR.querySelector('.night').style.opacity=(f*.72).toFixed(2);
+  tn.style.background=ENV.T<24?'#4FA3E8':'#FF8A3D';tn.style.opacity=(tt*(ENV.T<24?.28:.34)).toFixed(2);
+  AR.querySelector('.haze').style.opacity=clamp((ENV.Hm-55)/60,0,.55).toFixed(2);
+  AR.querySelector('.rain').style.opacity=ENV.Hm>85?clamp((ENV.Hm-85)/15*.5,0,.5).toFixed(2):0;
+  AR.querySelectorAll('.flw').forEach(function(x){x.style.opacity=(ENV.Flow/100).toFixed(2);});
 }
 /* ---------- control panel ---------- */
 Object.assign(IC,{
@@ -1058,40 +1092,45 @@ shower:'<path d="M4 11a8 8 0 0 1 16 0z"/><path d="M12 3V2M8 15v2M12 15v4M16 15v2
 play:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5M16 11h.01M18.5 14h.01"/>'});
 var CTRL=[['T','Temperature',5,45,'°C','thermo'],['Hm','Humidity',5,100,'%','drop'],['Sun','Sunlight',0,100,'%','sun'],['Wind','Wind',0,100,'%','wind'],['Fert','Fertilizer (nitrogen)',0,100,'%','sprout'],['Flow','Flower strips',0,100,'%','flower']];
 var PRE={Ideal:{T:24,Hm:65,Sun:80,Wind:15,Fert:40,Flow:50},'Hot & dry':{T:38,Hm:20,Sun:100,Wind:30,Fert:40,Flow:10},'Cool & wet':{T:12,Hm:90,Sun:30,Wind:20,Fert:40,Flow:30}};
-var fab,gp,layer,head,gr;
+var gp,layer,head,gr,fsb,pbtn,box=document.getElementById('labBox'),lpx=0;
 function buildPanel(){
-  fab=document.createElement('button');fab.id='gfab';fab.type='button';fab.innerHTML=ic('play')+'<span>Farm lab</span>';document.body.appendChild(fab);
-  gp=document.createElement('aside');gp.id='gp';gp.hidden=true;gp.setAttribute('aria-label','Farm Lab controls');
-  gp.innerHTML='<div class="gh"><div><b>Farm Lab</b><small>Keep the crop healthy without wiping out the helpers.</small></div><button id="gx" type="button" aria-label="Close">'+ic('x')+'</button></div>'
+  gp=document.getElementById('labPanel');fsb=document.getElementById('fsBtn');pbtn=document.getElementById('pBtn');
+  fsb.innerHTML=ic('expand');pbtn.innerHTML=ic('sliders');
+  gp.innerHTML='<div class="gh"><div><b>Farm Lab</b><small>Keep the crop healthy without wiping out the helpers.</small></div><button id="gx" type="button" aria-label="Hide controls">'+ic('x')+'</button></div>'
   +'<div class="gs"><div class="gsr"><button id="gstart" class="gbtn pri" type="button">Start season</button><span id="gtime">Free play</span></div>'
   +'<div class="gm"><label>Crop health</label><div class="bar"><i id="gcrop"></i></div><b id="gcv">70%</b></div>'
   +'<div class="gm"><label>Score</label><b id="gscore">0</b></div></div>'
   +'<div class="gk">'+CTRL.map(function(c){return'<label class="gr"><span class="gl">'+ic(c[5])+c[1]+'<b id="v'+c[0]+'"></b></span><input type="range" id="r'+c[0]+'" min="'+c[2]+'" max="'+c[3]+'" step="1" value="'+ENV[c[0]]+'" aria-label="'+c[1]+'"></label>';}).join('')+'</div>'
   +'<div class="gsh"><button id="gshower" class="gbtn" type="button">'+ic('shower')+'Pesticide shower: off</button>'
   +'<div class="gm"><label>Tank</label><div class="bar"><i id="gtank"></i></div></div><div class="gm"><label>Resistance</label><div class="bar warn"><i id="gres"></i></div></div>'
-  +'<p class="gtip">Switch it on, then press and drag over the page. It kills pests, but helpful insects too.</p></div>'
+  +'<p class="gtip">Switch it on, then press and drag over the field. It kills pests, but helpful insects too.</p></div>'
   +'<div class="gn" id="gn"></div>'
   +'<div class="gq">'+Object.keys(PRE).map(function(k){return'<button class="gbtn sm" type="button" data-p="'+k+'">'+k+'</button>';}).join('')+'<button class="gbtn sm" id="grs" type="button">Reset insects</button></div>';
-  document.body.appendChild(gp);
-  layer=document.createElement('div');layer.id='sprayL';layer.hidden=true;document.body.appendChild(layer);
-  head=document.createElement('div');head.id='shw';head.hidden=true;head.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="rgba(160,215,255,.7)" stroke-width="1.5" stroke-dasharray="4 5" transform-origin="center" style="transform:scale(2.2)"/><path d="M8 24a24 22 0 0 1 48 0z" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/><path d="M20 30v3M28 30v5M36 30v5M44 30v3" stroke="#7fc4ff" stroke-width="2.5" stroke-linecap="round"/><path d="M32 2v4" stroke="#546e7a" stroke-width="5" stroke-linecap="round"/></svg>';document.body.appendChild(head);
+  layer=document.createElement('div');layer.id='sprayL';layer.hidden=true;AR.appendChild(layer);
+  head=document.createElement('div');head.id='shw';head.hidden=true;head.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="70" r="30" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.5" stroke-dasharray="4 5" style="transform-origin:32px 70px;transform:scale(2.4)"/><path d="M8 24a24 22 0 0 1 48 0z" fill="#cfd8dc" stroke="#546e7a" stroke-width="2"/><path d="M20 30v3M28 30v5M36 30v5M44 30v3" stroke="#7fc4ff" stroke-width="2.5" stroke-linecap="round"/><path d="M32 2v4" stroke="#546e7a" stroke-width="5" stroke-linecap="round"/></svg>';AR.appendChild(head);
   gr=document.createElement('dialog');gr.id='gr';document.body.appendChild(gr);
-  fab.addEventListener('click',function(){togglePanel();});
-  var pb=document.getElementById('playBtn');if(pb)pb.addEventListener('click',function(){togglePanel(true);});
-  $('#gx').addEventListener('click',function(){togglePanel(false);});
   CTRL.forEach(function(c){var r=$('#r'+c[0]);r.addEventListener('input',function(){ENV[c[0]]=+r.value;applyEnv();updateUI();});});
   gp.querySelectorAll('[data-p]').forEach(function(b){b.addEventListener('click',function(){var p=PRE[b.dataset.p];Object.keys(p).forEach(function(k){ENV[k]=p[k];$('#r'+k).value=p[k];});applyEnv();updateUI();});});
   $('#grs').addEventListener('click',reset);
   $('#gstart').addEventListener('click',function(){game.on?endSeason():startSeason();});
   $('#gshower').addEventListener('click',function(){setShower(!SPR.on);});
-  layer.addEventListener('pointerdown',function(e){SPR.down=true;SPR.x=e.clientX;SPR.y=e.clientY;layer.setPointerCapture(e.pointerId);moveHead();});
-  layer.addEventListener('pointermove',function(e){SPR.x=e.clientX;SPR.y=e.clientY;moveHead();});
+  $('#gx').addEventListener('click',function(){gp.classList.add('min');box.classList.add('pmin');});
+  pbtn.addEventListener('click',function(){box.classList.toggle('pmin',!gp.classList.toggle('min'));});
+  layer.addEventListener('pointerdown',function(e){var p=lp(e);SPR.down=true;SPR.x=p[0];SPR.y=p[1];layer.setPointerCapture(e.pointerId);moveHead();});
+  layer.addEventListener('pointermove',function(e){var p=lp(e);SPR.x=p[0];SPR.y=p[1];moveHead();});
   ['pointerup','pointercancel'].forEach(function(n){layer.addEventListener(n,function(){SPR.down=false;});});
-  addEventListener('keydown',function(e){if(e.key==='Escape'&&SPR.on)setShower(false);});
+  /* full screen, with a fallback for browsers that cannot do it */
+  fsb.addEventListener('click',function(){
+    var on=!box.classList.contains('fs');
+    if(on){if(box.requestFullscreen)box.requestFullscreen().catch(function(){setFS(true);});else setFS(true);}
+    else{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();else setFS(false);}
+  });
+  document.addEventListener('fullscreenchange',function(){setFS(document.fullscreenElement===box);});
+  addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(SPR.on)setShower(false);else if(box.classList.contains('fs')&&!document.fullscreenElement)setFS(false);});
 }
+function setFS(on){box.classList.toggle('fs',on);document.body.classList.toggle('fsl',on);fsb.innerHTML=ic(on?'shrink':'expand');fsb.setAttribute('aria-label',on?'Exit full screen':'Full screen');pbtn.hidden=!on;if(!on){gp.classList.remove('min');box.classList.remove('pmin');}}
 function moveHead(){head.style.transform='translate('+(SPR.x-32)+'px,'+(SPR.y-70)+'px)';}
-function togglePanel(open){var o=open===undefined?gp.hidden:open;gp.hidden=!o;fab.classList.toggle('on',o);if(o)updateUI();}
-function setShower(on){SPR.on=on;SPR.down=false;layer.hidden=!on;head.hidden=!on;document.body.classList.toggle('spraying',on);$('#gshower').innerHTML=ic('shower')+'Pesticide shower: '+(on?'on':'off');$('#gshower').classList.toggle('pri',on);if(on){SPR.x=innerWidth/2;SPR.y=innerHeight/2;moveHead();}}
+function setShower(on){SPR.on=on;SPR.down=false;layer.hidden=!on;head.hidden=!on;AR.classList.toggle('spraying',on);$('#gshower').innerHTML=ic('shower')+'Pesticide shower: '+(on?'on':'off');$('#gshower').classList.toggle('pri',on);if(on){SPR.x=W/2;SPR.y=H/2;moveHead();}}
 function startSeason(){
   reset();game.on=true;game.t=0;game.crop=70;game.yield=0;game.sprayT=0;game.pk=0;game.hk=0;game.nk=0;
   $('#gstart').textContent='End season';$('#gstart').classList.remove('pri');updateUI();
@@ -1138,13 +1177,16 @@ function updateUI(){
   var nn=notes();$('#gn').innerHTML=nn.length?nn.map(function(x){return'<p>'+x+'</p>';}).join(''):'<p>Conditions are comfortable for most species.</p>';
 }
 function start(){
+  W=AR.clientWidth||W;H=AR.clientHeight||H;small=W<560;sizeSpray();
+  KEEP=small?[0,4,5,7,9]:[0,1,3,4,5,6,7,8,9,11];KEEP.forEach(function(i){EK[I[i][0]]=[I[i],G[i]];});
   hud=document.createElement('div');hud.id='hud';hud.setAttribute('role','status');
-  hud.innerHTML='<svg viewBox="0 0 96 34" aria-hidden="true"><polyline class="sp1" fill="none" stroke="#FF8E7E" stroke-width="2"/><polyline class="sp2" fill="none" stroke="#7BE3A5" stroke-width="2"/></svg><div class="tx"><b class="k1"></b><b class="k2"></b></div><button id="eh" type="button">Hide</button>';
-  document.body.appendChild(hud);
-  $('#eh').addEventListener('click',function(){var h=L.style.display==='none';L.style.display=h?'':'none';this.textContent=h?'Hide':'Show';});
-  buildPanel();reset();applyEnv();updateUI();
-  addEventListener('resize',function(){W=innerWidth;H=innerHeight;sizeSpray();});
-  requestAnimationFrame(step);
+  hud.innerHTML='<svg viewBox="0 0 96 34" aria-hidden="true"><polyline class="sp1" fill="none" stroke="#FF8E7E" stroke-width="2"/><polyline class="sp2" fill="none" stroke="#7BE3A5" stroke-width="2"/></svg><div class="tx"><b class="k1"></b><b class="k2"></b></div>';
+  AR.appendChild(hud);
+  buildPanel();
+  new ResizeObserver(function(){var w=AR.clientWidth,h=AR.clientHeight;if(!w||!h)return;W=w;H=h;sizeSpray();S.forEach(function(o){o.x=clamp(o.x,6,W-6);o.y=clamp(o.y,6,H-6);});}).observe(AR);
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(AR);
+  reset();applyEnv();updateUI();requestAnimationFrame(step);
+  var pb=document.getElementById('playBtn');if(pb)pb.addEventListener('click',function(){document.getElementById('lab').scrollIntoView({behavior:'smooth'});});
 }
 if(document.readyState==='complete')start();else addEventListener('load',start);
 })();
@@ -1188,11 +1230,13 @@ lb.querySelector('.pv').addEventListener('click',function(){go(-1);});
 lb.querySelector('.nx').addEventListener('click',function(){go(1);});
 lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
 lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);});
-/* copy email */
-var cb=$('#copy');
-cb.addEventListener('click',function(){
-  var done=function(m){cb.textContent=m;setTimeout(function(){cb.textContent='Copy email';},2200);};
-  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText('abdullah_ento@outlook.com').then(function(){done('Copied');},function(){done('Copy failed');});else done('Copy failed');
+/* copy buttons */
+[['#copy','abdullah_ento@outlook.com','Copy email'],['#copyP','+923084668842','Copy phone']].forEach(function(c){
+  var cb=$(c[0]);if(!cb)return;
+  cb.addEventListener('click',function(){
+    var done=function(m){cb.textContent=m;setTimeout(function(){cb.textContent=c[2];},2200);};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(c[1]).then(function(){done('Copied');},function(){done('Copy failed');});else done('Copy failed');
+  });
 });
 })();
 </script>
