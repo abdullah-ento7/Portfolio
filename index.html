@@ -9,7 +9,7 @@
 <meta property="og:title" content="Abdullah – Entomologist &amp; Sustainable Agriculture">
 <meta property="og:description" content="Apiculture, Black Soldier Fly waste-to-protein research and project management.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐝</text></svg>">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdullah","jobTitle":"Entomologist","alumniOf":"Bahauddin Zakariya University","sameAs":["https://linkedin.com/in/abdullahento","https://sites.google.com/view/abdullahento/home","https://www.coursera.org/learner/abdullahento"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Abdullah","jobTitle":"Entomologist & Researcher","alumniOf":"Bahauddin Zakariya University","sameAs":["https://linkedin.com/in/abdullahento","https://sites.google.com/view/abdullahento/home","https://www.coursera.org/learner/abdullahento"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
@@ -53,6 +53,38 @@ body.loading{overflow:hidden}
 
 .bee2d{font-size:4.5rem;animation:bob 1s ease-in-out infinite alternate}
 @keyframes bob{to{transform:translateY(-12px)}}
+.ld-honey{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='148' viewBox='0 0 84 148'%3E%3Cg fill='none' stroke='%23E2A93B' stroke-opacity='.09'%3E%3Cpath d='M42 4l35 20v40l-35 20L7 64V24z'/%3E%3Cpath d='M42 76l35 20v40l-35 20-35-20V96z'/%3E%3C/g%3E%3C/svg%3E");background-size:84px 148px;-webkit-mask-image:radial-gradient(120% 90% at 50% 45%,#000 30%,transparent 78%);mask-image:radial-gradient(120% 90% at 50% 45%,#000 30%,transparent 78%)}
+.ld-bee{position:absolute;left:0;top:0;width:58px;height:58px;z-index:1;pointer-events:none;animation:beePath 8s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.4))}
+.ld-bee .wl{transform-origin:24px 22px;animation:flL .08s linear infinite alternate}
+.ld-bee .wr{transform-origin:40px 22px;animation:flR .08s linear infinite alternate}
+@keyframes beePath{0%,100%{transform:translate(8vw,64vh) rotate(-7deg)}22%{transform:translate(30vw,34vh) rotate(6deg)}48%{transform:translate(54vw,58vh) rotate(-5deg)}72%{transform:translate(79vw,30vh) rotate(8deg)}}
+
+/* Scroll progress bar */
+.prog{position:fixed;top:0;left:0;height:3px;width:calc(var(--g,0)*100%);background:linear-gradient(90deg,#52E08F,#E2A93B);z-index:60;border-radius:0 3px 3px 0;pointer-events:none}
+
+/* Certificate accordion and chip polish */
+details.cg[open] .cl{animation:certIn .35s cubic-bezier(.2,.9,.2,1)}
+@keyframes certIn{from{opacity:0;transform:translateY(-8px)}}
+.cl li{transition:border-color .2s,transform .2s,box-shadow .2s}
+.cl li:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(15,26,20,.08)}
+.chips li{transition:background .2s,border-color .2s,transform .2s}
+.chips li:hover{border-color:var(--leaf);background:#fff;transform:translateY(-2px)}
+.sec.dark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='148' viewBox='0 0 84 148'%3E%3Cg fill='none' stroke='%23E2A93B' stroke-opacity='.055'%3E%3Cpath d='M42 4l35 20v40l-35 20L7 64V24z'/%3E%3Cpath d='M42 76l35 20v40l-35 20-35-20V96z'/%3E%3C/g%3E%3C/svg%3E");background-size:84px 148px}
+
+/* Farm Lab: field guide and biodiversity */
+.gdet{border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.04)}
+.gdet summary{cursor:pointer;font-weight:600;font-size:.88rem;display:flex;align-items:center;gap:8px;list-style:none}
+.gdet summary::-webkit-details-marker{display:none}
+.gdet summary svg{width:16px;height:16px;color:var(--sun);flex:none}
+.gdet summary::after{content:"";width:8px;height:8px;border-right:2px solid #A9BDB0;border-bottom:2px solid #A9BDB0;transform:rotate(45deg);margin-left:auto;transition:transform .2s}
+.gdet[open] summary::after{transform:rotate(-135deg)}
+.gdet[open] summary{margin-bottom:8px}
+.gcols{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-height:230px;overflow:auto;padding-right:4px}
+.gcols::-webkit-scrollbar{width:6px}.gcols::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:3px}
+.gcols b{display:block;font-size:.78rem;color:var(--sun);margin-bottom:5px;letter-spacing:.02em}
+.gcols p{margin:0 0 6px;font-size:.75rem;line-height:1.35}
+.gcols span{display:block;color:#EAF1EA;font-weight:600}
+.gcols small{color:#A9BDB0}
 
 /* Navigation */
 .nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:40;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(8,22,18,.55);color:#fff;border:1px solid rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .3s,color .3s,border-color .3s}
@@ -398,16 +430,27 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
 <noscript><style>#loader{display:none}body.loading{overflow:auto}.rv{opacity:1}</style></noscript>
 <div id="loader" role="status" aria-live="polite" aria-label="Loading">
   <div class="ld-p t"></div><div class="ld-p b"></div>
+  <div class="ld-honey" aria-hidden="true"></div>
+  <svg class="ld-bee" viewBox="0 0 64 64" aria-hidden="true">
+    <ellipse class="wl" cx="23" cy="20" rx="14" ry="9" fill="rgba(255,255,255,.8)"/>
+    <ellipse class="wr" cx="41" cy="20" rx="14" ry="9" fill="rgba(255,255,255,.8)"/>
+    <ellipse cx="32" cy="36" rx="12" ry="15" fill="#E2A93B"/>
+    <path d="M21 30h22M21 38h22" stroke="#2a1c0c" stroke-width="4.5"/>
+    <circle cx="32" cy="19" r="6.5" fill="#2a1c0c"/>
+    <path d="M29 13Q26 8 23 7M35 13Q38 8 41 7" stroke="#2a1c0c" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </svg>
   <div class="ld-c">
     <div class="ld-top"><span>Portfolio</span><span>2026</span></div>
     <div class="ld-mid">
       <p class="ld-name" aria-hidden="true"><i style="--n:0">A</i><i style="--n:1">b</i><i style="--n:2">d</i><i style="--n:3">u</i><i style="--n:4">l</i><i style="--n:5">l</i><i style="--n:6">a</i><i style="--n:7">h</i></p>
-      <p class="ld-role" aria-hidden="true"><span style="--k:0">Entomologist</span><span style="--k:1">Researcher</span><span style="--k:2">Project manager</span></p>
+      <p class="ld-role" aria-hidden="true"><span style="--k:0">Entomologist</span><span style="--k:1">Agriculturist</span><span style="--k:2">Researcher</span></p>
     </div>
     <div class="ld-bot"><span>Dunyapur, Pakistan</span><b id="ldPct">0</b></div>
     <div class="ld-bar"><i id="ldBar"></i></div>
   </div>
 </div>
+
+<div class="prog" aria-hidden="true"></div>
 
 <div class="grow" aria-hidden="true"><i class="stem"></i><svg class="i" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 2 6 7 6z"/><path d="M12 14c0-3 2-5 7-5 0 4-2 6-7 6z"/></svg></div>
 <header class="nav" id="nav" aria-label="Sections"></header>
@@ -419,7 +462,7 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
     <p class="avail"><i></i>Open to research collaborations</p>
     <h1>Abdullah</h1>
     <p class="hl">Entomologist turning insects into <em>answers</em> for sustainable farming.</p>
-    <p class="hs">Agriculture graduate from Bahauddin Zakariya University, with research at national institutes on waste-to-protein bioconversion and honeybee venom, and a project manager’s toolkit.</p>
+    <p class="hs">Agriculture graduate of Bahauddin Zakariya University, with research at national institutes on waste-to-protein bioconversion and honeybee venom, and a certified project manager’s toolkit.</p>
     <div class="cta"><a class="btn gold" href="#projects">View projects</a><a class="btn ghost" href="#contact">Get in touch</a><button class="btn ghost" id="playBtn" type="button">Play the Farm Lab</button></div>
   </div>
   <p class="hint">Drag to rotate the smart farm</p>
@@ -431,14 +474,14 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
   <div class="bento">
     <div class="bc b-main rv">
       <p class="big">I’m an agriculture graduate specializing in entomology, with hands-on experience in sustainable agriculture, climate advocacy and applied research.</p>
-      <p>I’ve helped develop waste-to-protein methods and improve bee venom productivity at national research institutes. I want to advance climate-resilient food systems through data-driven research and global collaboration.</p>
-      <p>I was a delegate at the International Youth Conference 2025, I’m a member of the Native Youth Club for Climate Change and, since November 2026, of the Royal Entomological Society, where I presented my research at the virtual student forum on 1 December 2026.</p>
+      <p>I’ve helped develop waste-to-protein methods and improve bee venom productivity at national research institutes, and I now advise farmers on sustainable crop management as a graduate extension intern. I want to advance climate-resilient food systems through data-driven research and global collaboration.</p>
+      <p>I was a delegate at the International Youth Conference in New York and Los Angeles (2025), I’m a member of the Native Youth Club for Climate Change and BZU Model United Nations, and, since November 2026, of the Royal Entomological Society, where I presented my research at the virtual student forum on 1 December 2026.</p>
     </div>
     <figure class="b-photo rv"><img src="images/photo.jpg" alt="Portrait of Abdullah" onerror="this.remove()"><figcaption>Dunyapur, Lodhran, Pakistan</figcaption></figure>
     <div class="bc fact rv"><span class="fi" id="f1"></span><h4>Focus</h4><p>Insect-based waste management, bee health and apitoxin, sustainable agriculture.</p></div>
-    <div class="bc fact rv"><span class="fi" id="f2"></span><h4>Right now</h4><p>Extension intern at the Department of Agriculture, Lodhran.</p></div>
-    <div class="bc fact rv"><span class="fi" id="f3"></span><h4>Education</h4><p>B.Sc. (Hons) Agriculture, Bahauddin Zakariya University.</p></div>
-    <div class="bc fact rv"><span class="fi" id="f4"></span><h4>Languages</h4><p>Urdu (native), Punjabi (C1), English (B2).</p></div>
+    <div class="bc fact rv"><span class="fi" id="f2"></span><h4>Right now</h4><p>Graduate extension intern with the Department of Agriculture, Lodhran, under the CM Punjab Program 2026–27.</p></div>
+    <div class="bc fact rv"><span class="fi" id="f3"></span><h4>Education</h4><p>B.Sc. (Hons) Agriculture, Bahauddin Zakariya University, Multan, 2021–2025.</p></div>
+    <div class="bc fact rv"><span class="fi" id="f4"></span><h4>Languages</h4><p>Urdu (native), Punjabi (native), English (limited working proficiency).</p></div>
   </div>
 </div></section>
 
@@ -448,18 +491,13 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
 </div></section>
 
 <section class="sec" id="experience"><div class="wrap">
-  <div class="sh rv"><h2>Where I’ve <em>worked</em></h2><p>Field, lab and finance roles, most recent first.</p></div>
+  <div class="sh rv"><h2>Where I’ve <em>worked</em></h2><p>Extension, research, advocacy and finance roles, most recent first.</p></div>
   <div id="expBody"></div>
 </div></section>
 
 <section class="sec alt" id="projects"><div class="wrap">
   <div class="sh rv"><h2>Selected <em>projects</em></h2><p>Research, a farmer platform and project management work.</p></div>
   <div class="pg" id="projBody"></div>
-</div></section>
-
-<section class="sec dark" id="collection"><div class="wrap">
-  <div class="sh rv"><h2>The insect <em>collection</em></h2><p>Insects I have reared, studied or worked with. Hover a specimen.</p></div>
-  <div class="drawer rv" id="drawer"></div>
 </div></section>
 
 <section class="sec" id="education"><div class="wrap">
@@ -481,6 +519,11 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
   <div class="sh rv"><h2>Picture <em>gallery</em></h2><p>Research, fieldwork, events and certificates in pictures.</p></div>
   <div class="fl" id="galFl"></div>
   <div class="gal" id="galGrid"></div>
+</div></section>
+
+<section class="sec dark" id="collection"><div class="wrap">
+  <div class="sh rv"><h2>The insect <em>collection</em></h2><p>Insects I have reared, studied or worked with. Hover a specimen.</p></div>
+  <div class="drawer rv" id="drawer"></div>
 </div></section>
 
 <section class="sec alt" id="lab"><div class="wrap">
@@ -515,44 +558,55 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
 <dialog id="lb"><button class="x" type="button" aria-label="Close"></button><button class="pv" type="button" aria-label="Previous"></button><img alt=""><p></p><button class="nx" type="button" aria-label="Next"></button></dialog>
 <script>
 var D={
-certImg:[["cert-1.jpg","Bugs 101: Insect-Human Interactions"],["cert-2.jpg","Pest and Disease Management"],["cert-3.jpg","Research Design: Inquiry and Discovery"],["cert-4.jpg","Google Project Management Certificate"],["cert-5.jpg","Aspire Leaders Program"],["cert-6.jpg","Royal Entomological Society membership"]],
-labImg:[["lab-1.jpg","Black Soldier Fly rearing at the Insect Ecology Lab"],["lab-2.jpg","Bee venom collection at NARC, Islamabad"],["lab-3.jpg","Extension work with farmers in Dunyapur"],["lab-4.jpg","Royal Entomological Society virtual student forum"],["lab-5.jpg","The Agri-Connect team"],["lab-6.jpg","International Youth Conference 2025"]],
-stats:[['60–80%','waste volume cut with Black Soldier Fly'],['50+','farmers reached through Agri-Connect'],['Top 5%','of global Aspire Leaders alumni'],['20+','course certificates from leading universities']],
-about:['I’m an agriculture graduate specializing in entomology, with hands-on experience in sustainable agriculture, climate advocacy and applied research.','I’ve helped develop waste-to-protein methods and improve bee venom productivity at national research institutes. I want to advance climate-resilient food systems through data-driven research and global collaboration.','I was a delegate at the International Youth Conference 2025, I’m a member of the Native Youth Club for Climate Change and, since November 2026, of the Royal Entomological Society, where I presented my research at the virtual student forum on 1 December 2026.'],
+stats:[['60–80%','waste volume cut with Black Soldier Fly'],['50+','farmers reached through Agri-Connect'],['Top 5%','of global Aspire Leaders alumni'],['85+','certificates earned to date']],
+about:['I’m an agriculture graduate specializing in entomology, with hands-on experience in sustainable agriculture, climate advocacy and applied research.','I’ve helped develop waste-to-protein methods and improve bee venom productivity at national research institutes, and I now advise farmers on sustainable crop management as a graduate extension intern. I want to advance climate-resilient food systems through data-driven research and global collaboration.','I was a delegate at the International Youth Conference in New York and Los Angeles (2025), I’m a member of the Native Youth Club for Climate Change and BZU Model United Nations, and, since November 2026, of the Royal Entomological Society, where I presented my research at the virtual student forum on 1 December 2026.'],
 exp:[
-['Sep 2026 – now','Intern, Department of Agriculture (Extension)','Lodhran, Pakistan',['Field extension in the Makhdoom Aali circle, Tehsil Dunyapur: pest surveys, plant clinic services and the Wheat Campaign.','Run farmer training programs and raise awareness of government agricultural policy.','Monitor crop burning cases.']],
-['Sep 2025 – Sep 2026','Financial Intern, Jugnoo Group','Multan, Pakistan',['Oversaw financial reporting and transport operations for the petrochemical and juice manufacturing divisions.','Used financial analysis and project management to streamline reporting and reduce bottlenecks.']],
-['Nov 2024 – Jul 2025','Research Intern, Bahauddin Zakariya University','Insect Ecology Lab · Multan, Pakistan',['Researched household waste management with Black Soldier Fly.','Handled 5–10 kg of household waste a day, collected from 10 households.','Produced sustainable protein and fertilizer, and assessed their nutritional value and efficiency.','Cut waste volume by 60–80% through insect-based bioconversion.']],
-['Jun – Aug 2024','Research Intern, Pakistan Agricultural Research Council','Honeybee Research Institute, NARC · Islamabad',['Researched bee venom collection and its industrial uses.','Tested voltage and timing ranges for apitoxin collection from Apis mellifera that raise yield with fewer bee deaths.','Helped a fellow researcher test the toxicity of five insecticides to wax moth, a major beehive pest.']]],
+['Sep 2026 – now','Graduate Intern, Agriculture Extension (CM Punjab Program 2026-27)','Government of Punjab · Lodhran, Pakistan',['Conduct digital field operations for agricultural extension in the Makhdoom Aali circle, Tehsil Dunyapur: pest surveys, plant clinic services and the Wheat Campaign.','Advise local farmers on sustainable crop management and run training programs on government agricultural policy.','Monitor crop burning cases.']],
+['Sep 2025 – Sep 2026','Intern, Jugnoo Foods & Beverages','Jugnoo Group · Multan, Pakistan',['Oversaw financial reporting and transport operations for the petrochemical and juice manufacturing divisions.','Used financial analysis and project management to streamline reporting and reduce bottlenecks.']],
+['Sep 2025','Delegate, 12th International Youth Conference','IYC · New York, USA (hybrid)',['Participated under the theme “Youth Solutions for a Changing World”.','Collaborated with global youth leaders to share innovative ideas and solutions for international youth issues and advocacy.']],
+['May 2025','Delegate, 11th International Youth Conference','IYC · Los Angeles, USA',['Supported a flagship youth initiative launched after the 2019 UN conference.','Collaborated with global leaders and policymakers on international challenges, youth representation and sustainable development.']],
+['Jan 2025 – Apr 2025','Fellow, Faith and Gender in Climate Action','Native Youth Club for Climate Change · Islamabad, Pakistan',['Dedicated 10 hours a week to studying climate change and its impact on agriculture.','Built research and advocacy skills contributing to informed discussions on faith and gender in climate action.']],
+['Nov 2024 – Jun 2025','Laboratory Intern, Insect Ecology Lab','Bahauddin Zakariya University · Multan, Pakistan',['Researched sustainable waste management with Black Soldier Fly.','Managed daily processing of 5–10 kg of domestic waste collected from 10 households.','Produced high-quality BSF protein and organic fertilizer, and cut waste volume by 60–80% through bioconversion.']],
+['Aug 2024 – Nov 2024','Pre-Career Fellowship, Batch 329','Amal Academy · Lahore, Pakistan',['Selected from over 5,000 applicants for an intensive three-month program funded by Stanford University.','Completed 150+ hours of training in communication, leadership, problem solving and time management.']],
+['Jul 2024 – Aug 2024','Research Intern, Honeybee Research Institute','Pakistan Agricultural Research Council (PARC) · NARC, Islamabad',['Researched bee venom (apitoxin) collection, optimizing time and voltage ranges for productivity with Apis mellifera.','Helped a fellow researcher run experiments on wax moth mortality and insecticide toxicity.']]],
 proj:[
-['60–80%','less waste volume','Domestic Waste Management, Protein and Fertilizer Production','Nov 2024 – Jul 2025','Research on turning household organic waste into protein and fertilizer with Black Soldier Fly larvae.'],
-['50+','farmers reached','Agri-Connect: Empowering the Farmers of Pakistan','Founder and lead · Oct 2024 – Mar 2025','Led a team of 8+ to give farmers access to markets and a place to share ideas and problems, in support of sustainable practices.'],
-['Capstone','Google Project Management','Applying Project Management in the Real World','Sep – Dec 2025','A restaurant chain’s pilot rollout of tabletop menu tablets, taken through scoping, stakeholders, documentation, schedule and budget.'],
-['Article','on LinkedIn','The Use of Black Soldier Flies and Their Future in Agriculture','Read the article','How the larvae turn organic waste into animal feed protein and fertilizer, and where this could go next.','https://www.linkedin.com/feed/update/urn:li:activity:7290622773750620160']],
+['60–80%','less waste volume','Optimizing Domestic Waste Management and Protein/Fertilizer Production Using Black Soldier Fly','Nov 2024 – Jul 2025','Research at the Insect Ecology Lab, BZU Multan: collecting 5–10 kg of domestic waste daily from 10 households as BSF feed, developing eco-friendly bioconversion, and assessing the nutritional value and efficacy of the protein and organic fertilizer produced.'],
+['50+','farmers reached','Agri-Connect: Empowering the Farmers of Pakistan','Founder and lead · Aug 2024 – Mar 2025','Designed a comprehensive platform addressing the challenges Pakistani farmers face. Led a team of 8+ to give farmers access to markets and a place to share ideas and problems, in support of sustainable practices.'],
+['Capstone','Google Project Management','Applying Project Management in the Real World','Sep – Dec 2025','A restaurant chain’s pilot rollout of tabletop menu tablets, taken through scoping, stakeholder negotiation, documentation, schedule and budget.'],
+['Article','on LinkedIn','The Use of Black Soldier Flies and Their Future in Agriculture','2025','How the larvae turn organic waste into animal feed protein and fertilizer, and where this could go next.','https://www.linkedin.com/feed/update/urn:li:activity:7290622773750620160','Read the article']],
 edu:[
-['B.Sc. (Hons) Agriculture','Bahauddin Zakariya University, Multan · 2021 – 2026','Research on insect-based waste management, bee health, apitoxin productivity and plant health. Practical work includes insect collection, dengue and termite campaigns, and rearing Bactrocera zonata, Culex and Hermetia illucens. HEC Pakistan Academic Scholarship recipient.'],
-['Aspire Leaders Program','Aspire Institute · Dec 2024 – Mar 2026','Leadership and career growth. Selected among the top 5% of global alumni.'],
-['AI-Integrated Leadership Program','Aspire Institute · Oct – Dec 2025','An 8-week program on AI-enhanced professional and leadership skills, with expert-led modules and career readiness projects.'],
-['Precareer Fellowship','Amal Academy, Lahore · Aug – Nov 2024','Selected from 3,000+ applicants. Completed 150+ hours of business skill development, funded by PepsiCo and Stanford University.']],
+['B.Sc. (Hons) Agriculture','Bahauddin Zakariya University, Multan · Sep 2021 – Sep 2025','Research on insect-based waste management, bee health, apitoxin productivity and plant health. Campus life: Model United Nations, dengue surveys, waste management, apiculture, scientific writing, nursery plantation and insect mass rearing. HEC Pakistan Academic Scholarship recipient.'],
+['Introduction to Biology: Ecology, Evolution & Biodiversity','Rice University · Dec 2025','A specialization on how interdependent living things are, the science of evolution, the variety of life and the roles major groups play in ecosystems.'],
+['Google Project Management','Coursera · Jul – Dec 2025','The full Google career certificate: project life cycle, Agile practices and a real-world capstone.'],
+['Microsoft 365 Fundamentals & Power Platform','Coursera · Jul – Sep 2025','Two specializations covering collaborative work with Microsoft 365 and custom no-code business applications with the Power Platform.'],
+['AI-Integrated Leadership Program','Aspire Institute · Oct – Dec 2025','An intensive 8-week experience on AI-enhanced professional and leadership skills, with expert-led modules and career readiness projects on the Sana platform.'],
+['World Leader Program (Court 1)','Aspire Institute · Dec 2024 – Mar 2025','A global leadership program building strengths-based leadership and professional skills, with interactive courses led by Harvard faculty on leadership, trust and community impact.'],
+['Pre-Career Fellowship','Amal Academy, Lahore · Aug – Nov 2024','Selected from over 5,000 applicants. Completed 150+ hours of business skill development, funded by Stanford University.'],
+['Intermediate','Govt Post Graduate College Karor Lal Eason · Jul 2019 – Jul 2021',''],
+['Matriculation','Govt High School Karor Lal Eason · Mar 2017 – May 2019','']],
 cert:[
 ['Entomology, plants and agriculture',[
-['Bugs 101: Insect-Human Interactions','University of Alberta','Jul 2025','VS9T6RP1GI18'],['Pest & Disease Management','University of Illinois Urbana-Champaign','Aug 2025','ETGG052EEFVM'],['Risks to Crop Production in Agriculture','University of Illinois Urbana-Champaign','Sep 2025','JHN3P9Z1YZWY'],['Agriculture, Economics and Nature','University of Western Australia','Oct 2025','2TUYGOT4XDXN'],['Sustainable Agricultural Land Management','University of Florida','Sep 2025','B39K775VFIK9'],['Understanding Plants, Part II','Tel Aviv University','Feb 2024','9S6A7QY8Y588'],['Introduction to Biology: Ecology, Evolution & Biodiversity','Rice University','Dec 2025','specialization/HAH7NI92A2YA'],['IoT Enabled Farming','EDUCBA','Jul 2025','MZCXDR6431MB'],['Pesticide Management and Child Labour Prevention','FAO eLearning Academy','Jun 2025','F2435126919A0'],['Pesticide Registration Toolkit','FAO eLearning Academy','Jun 2025','F9312679278AU'],['Working with a National Plant Protection Organization','FAO eLearning Academy','Jun 2025','F3514527315AB']]],
+['Bugs 101: Insect-Human Interactions','University of Alberta','Jul 2025','VS9T6RP1GI18'],['Pest & Disease Management','University of Illinois Urbana-Champaign','Aug 2025','ETGG052EEFVM'],['Risks to Crop Production in Agriculture','University of Illinois Urbana-Champaign','Sep 2025','JHN3P9Z1YZWY'],['Agriculture, Economics and Nature','University of Western Australia','Oct 2025','2TUYGOT4XDXN'],['Sustainable Agricultural Land Management','University of Florida','Sep 2025','B39K775VFIK9'],['Understanding Plants, Part II','Tel Aviv University','Feb 2024','9S6A7QY8Y588'],['Introduction to Biology: Ecology','Rice University','Dec 2025','SO5L9JPZCTK1'],['Introduction to Biology: Evolution','Rice University','Dec 2025','HWQHUMBVZ4AO'],['Introduction to Biology: Biodiversity','Rice University','Dec 2025','4YENOXEG1ZII'],['IoT Enabled Farming','EDUCBA','Jul 2025','MZCXDR6431MB'],['Pesticide Management and Child Labour Prevention','FAO eLearning Academy','Jun 2025','F2435126919A0'],['Pesticide Registration Toolkit','FAO eLearning Academy','Jun 2025','F9312679278AU'],['Working with a National Plant Protection Organization','FAO eLearning Academy','Jun 2025','F3514527315AB']]],
 ['Research methods',[
-['Research Design: Inquiry and Discovery','University of North Texas','Sep 2025','UUK7WOW5S2AM'],['Research for Impact','University of Cape Town and Oxfam','Sep 2025','2SGS9EU5MTEN'],['Understanding Research Methods','University of London (SOAS)','Sep 2025','MSXFEP1ZFXT1'],['Statistical Analysis of Data for Researchers','Higher Education Commission, Pakistan','Sep 2025','UE8IMCW5DP8W']]],
+['Research Design: Inquiry and Discovery','University of North Texas','Sep 2025','UUK7WOW5S2AM'],['Research for Impact','University of Cape Town and Oxfam','Sep 2025','2SGS9EU5MTEN'],['Understanding Research Methods','University of London (SOAS)','Sep 2025','MSXFEP1ZFXT1'],['Statistical Analysis of Data for Researchers','Higher Education Commission, Pakistan','Sep 2025','UE8IMCW5DP8W'],['New Methods for RNA Modification Detection and Structure Probing','Technology Networks','Oct 2024',''],['Unlocking Genomic Insights: Real-Time Sequencing with Pocket-Size Devices','Technology Networks','Oct 2024',''],['Premier of the Web of Science Core Collection','Clarivate','Nov 2024','']]],
 ['Project management and digital tools',[
-['Google Project Management Certificate','Google','Oct – Dec 2025'],['Agile Project Management','Google','Nov 2025','A1MNWWGH4H4OJ'],['Microsoft 365 Fundamentals Specialization','Microsoft','Sep 2025','Aspecialization/YY69MEOS49E1'],['Master Microsoft Office 365 and Power Platform','Microsoft','Sep 2025','Aspecialization/9EZRL5COFZ9N'],['Power BI & Power Virtual Agents','Microsoft','Sep 2025','AXMZ86BH82UY7'],['Introduction to Microsoft 365 Copilot','Microsoft','Sep 2025','AZ7Z29NESGA9D']]],
-['Computer science and data',[['CS106A: Introduction to Programming','Stanford University',''],['CS109: Probability for AI','Stanford University','']]],
-['Conferences and webinars',[
-['4th International Conference on Bee Pollination and Conservation','MNS University of Agriculture, Multan','20 May 2024'],['Web of Science Core Collection webinar','Clarivate','21 Nov 2024'],['12th International Youth Conference','International Organization of Youth','Oct 2025','Hhttps://iycforyouth.org/certificates/iyc-12/attendance.php/generatecertificate?name=ABDULLAH%20ABDULLAH']]]],
+['Foundations of Project Management','Google','Oct 2025','5JFEUM0CGEVE'],['Project Initiation: Starting a Successful Project','Google','Oct 2025','GDRIWI6W42RX'],['Project Planning: Putting It All Together','Google','Nov 2025','ZPIYOZXQTB2H'],['Project Execution: Running the Project','Google','Nov 2025','TN9DC23QNNZ8'],['Agile Project Management','Google','Nov 2025','1MNWWGH4H4OJ'],['Capstone: Applying Project Management in the Real World','Google','Dec 2025','YZ8DGOL31D94'],['Google Agile Essentials','Google','Aug 2025','HW0GOX54SIHG'],['Accelerate Your Job Search with AI','Google','Dec 2025','99EO39LLKEKD'],['Write Professional Emails in English','Georgia Institute of Technology','Aug 2025','YO2X0C9ABC58'],['Microsoft 365 Fundamentals Specialization','Microsoft','Sep 2025','Aspecialization/YY69MEOS49E1'],['Master Microsoft Office 365 and Power Platform','Microsoft','Sep 2025','Aspecialization/9EZRL5COFZ9N'],['Power BI & Power Virtual Agents','Microsoft','Sep 2025','AXMZ86BH82UY7'],['Introduction to Microsoft 365 Copilot','Microsoft','Sep 2025','AZ7Z29NESGA9D'],['What is Microsoft 365','Microsoft','Apr 2025','Hhttps://learn.microsoft.com/api/achievements/share/en-us/AbdullahAbdullah-8161/H7NYPGK8?sharingId=FDABB55602F2F986'],['Describe Collaboration Solutions of Microsoft 365','Microsoft','Apr 2025',''],['Getting Started with Microsoft Excel','Coursera','Jul 2025','VB0O9QESBT6F'],['Work Smarter with Microsoft Word','Microsoft','Aug 2025','407600LYTQ8Y'],['Work Smarter with Microsoft Excel','Microsoft','Sep 2025','0JVUPAIVRPUS'],['Work Smarter with Microsoft PowerPoint','Microsoft','Sep 2025','AN7VSQ8CEPWM0']]],
+['Computer science, AI and data',[
+['Code in Place: Introduction to Programming (CS106A)','Stanford University','May 2026','Hhttps://codeinplace.stanford.edu/cip6/certificate/uep1qr'],['Probability for AI (CS109)','Stanford University','Nov 2026','Hhttps://pai.stanford.edu/pai1/certificate/xezis9'],['AI For Everyone','DeepLearning.AI','Jul 2025','CWJ12BQS7W08'],['Generative AI Application Developer','ULEFUSA','Mar 2026','Hhttps://quiz.ideagist.com/ideagist-certificate?cert_hash=d49e41a9589e037e'],['Introduction to Microsoft Power Platform','Microsoft','Sep 2025','AFPT81X9KTHMK'],['Use Power Platform for Custom & Automated Solutions','Microsoft','Sep 2025','A5XBXFS9PMSNV'],['Foundations: Data, Data, Everywhere','Google','Oct 2025','89IB5ND3FK5M'],['Ask Questions to Make Data-Driven Decisions','Google','Oct 2025','ALGD8NUPCL9DX'],['Explore AI for All','Microsoft','Dec 2024',''],['Get Started Building with Power BI','Microsoft','Nov 2023',''],['Introduction to project FarmVibes.AI','Microsoft','Nov 2024','']]],
+['Climate, leadership and conferences',[
+['Climate Change Mitigation and Adaptation: What Should Be Pakistan’s Focus?','Youth Nexus Pakistan','Nov 2024',''],['Regenerative Agriculture: A Way to Net Zero','Youth Nexus Pakistan','Dec 2024',''],['The Importance of Regenerative Agriculture to Business Transformation','LinkedIn Learning','Jul 2026','Hhttps://www.linkedin.com/learning/certificates/207afa60adfa0f42ad26c4c102e3768e68224014bb0393315807b968bda6eecb'],['Climate Justice and Prophetic Traditions: Lessons for a Post-Capitalist World','Youth Nexus Pakistan','Feb 2025',''],['Introduction to Dengue','World Health Organization','Dec 2024','Hhttps://openwho.org/verify/xetor-ruvec-ralif-magop-sahaz'],['NYCCC Fellowship 2.0: Faith and Gender in Climate Action','Native Youth Club for Climate Change','May 2025',''],['Climate Leader Student English Program','Global Mentorship Initiative','Jun 2026','Hhttps://credentials.globalmentorship.org/credentials/12c1f849-5d55-4c4b-b5a7-3c07d3de4e1b'],['The Science of Compassion: An Introduction','LinkedIn Learning','Jul 2026','Hhttps://www.linkedin.com/learning/certificates/40191cb790d87d2c9c4a2270977929628cef391196cdfd68dc38360bbcf1ec08'],['Certificate of Graduation','Aspire Institute','Mar 2025',''],['English for Career Development','U.S. Department of State','Jun 2025',''],['Nestlé e-Learning Certificate for Resilience','Nestlé','May 2025',''],['Attendance Certificate — Nest Gen AI Edition','Nestlé','Jul 2025',''],['Creative Writing','Virtual University (Digiskills)','Mar 2023','Hhttps://digiskills.pk/verify'],['Freelancing','Virtual University (Digiskills)','Sep 2023','Hhttps://digiskills.pk/verify'],['SEO with Squarespace','Coursera','Jul 2023','4RJWTJMV472Q'],['Internship Certificate','Pakistan Agricultural Research Council (PARC)','Aug 2024',''],['Delegate Certificate, 11th International Youth Conference','International Youth Conference (IYC)','May 2025',''],['Certificate of Appreciation, 12th International Youth Conference','International Youth Conference (IYC)','Oct 2025','Hhttps://iycforyouth.org/certificates/iyc-12/attendance.php/generatecertificate?name=ABDULLAH%20ABDULLAH'],['4th International Conference on Bee Pollination and Conservation','MNS University of Agriculture, Multan','20 May 2024','']]],
+['Microsoft cloud and developer fundamentals',[
+['Describe Cloud Computing','Microsoft','Jul 2023',''],['Describe Cloud Service Types','Microsoft','Jun 2023',''],['Describe the Benefits of Using Cloud Services','Microsoft','Jul 2023',''],['Microsoft Azure Fundamentals: Describe Cloud Concepts','Microsoft','Jul 2023',''],['Microsoft Security, Compliance, and Identity Fundamentals','Microsoft','Jul 2023',''],['Describe the Authentication Capabilities of Microsoft Entra ID','Microsoft','Jul 2023',''],['Describe the Function and Identity Types of Microsoft Entra ID','Microsoft','Jul 2023',''],['Describe Access Management Capabilities of Microsoft Entra ID','Microsoft','Jul 2023',''],['Describe the Identity Protection and Governance Capabilities of Microsoft Entra','Microsoft','Jul 2023',''],['Build a Bot by Using Teams Toolkit for Visual Studio Code','Microsoft','May 2023',''],['Get Started Building Apps for Microsoft Teams by Using Teams Toolkit','Microsoft','May 2023',''],['Build a Microsoft Teams Tab App by Using Teams Toolkit for Visual Studio Code','Microsoft','Jun 2023',''],['Build and Deploy Apps for Microsoft Teams Using Teams Toolkit','Microsoft','Jun 2023',''],['Add Chat to a Microsoft Teams App Using the Teams JavaScript Client Library','Microsoft','Jun 2023',''],['Deploy a Microsoft Teams App to Azure by Using Teams Toolkit','Microsoft','Jun 2023','']]]],
 skills:[
-['Research and field work',['Entomology','Apiculture','Bee health','Apitoxin collection','Black Soldier Fly rearing','Insect mass rearing','Waste management','Precision agriculture','Scientific writing']],
-['Management and digital tools',['Project management','Agile and Scrum','Stakeholder management','Leadership','Fundraising','EndNote','Microsoft Office','Power BI','Power Platform','Statistix 8.1','Google Workspace','Basic Python','Programming (CS106A)','Probability (CS109)']],
-['Languages',['Urdu (native)','Punjabi (C1)','English (B2)']]],
+['Research and field work',['Entomology','Apiculture','Bee health','Bee venom research','Apitoxin collection','Black Soldier Fly rearing','Insect mass rearing','Waste management','Precision agriculture','Regenerative agriculture','Biodiversity','Plant biology','Field surveys','Scientific writing']],
+['Management and digital tools',['Project management','Agile and Scrum','Stakeholder management','Leadership','Fundraising','Power BI','Microsoft 365 and Power Platform','Google Workspace','Python (CS106A)','Probability for AI (CS109)','Generative AI','Data analysis','EndNote','Statistix 8.1']],
+['Communication and creativity',['Report writing','Creative writing','Graphic design','Freelancing','SEO','Storytelling in presentations','Networking','Requirements analysis']],
+['Languages',['Urdu (native)','Punjabi (native)','English (limited working)']]],
 comm:[
 ['Royal Entomological Society','Member since November 2026. Presented my research at the virtual student forum on 1 December 2026.'],
-['International Youth Conference','Delegate, 12th edition, New York (hybrid), 24–27 September 2025.'],
-['Climate and youth networks','Native Youth Club for Climate Change, Islamabad. BZU Model United Nations Society, Multan.'],
-['Volunteering','Human Development and Peace Organization, Youth Nexus Pakistan (creative writer, Dec 2024 – May 2025), Global Front for Biodiversity, and fundraising for the Edhi and Al-Khidmat Foundations.']]
+['International Youth Conference','Delegate at the 12th edition in New York (Sep 2025, theme “Youth Solutions for a Changing World”, certificate of appreciation) and the 11th edition in Los Angeles (May 2025).'],
+['Organizations','Native Youth Club for Climate Change, Islamabad (member since Jan 2025). BZU Model United Nations Society, Multan (executive member since Mar 2025).'],
+['Volunteering','Human Development and Peace Organization (Aug 2025 – present), Global Front for Biodiversity (Sep 2025 – present), and creative writer for Youth Nexus Pakistan (Dec 2024 – Jul 2025). Fundraising for the Edhi and Al-Khidmat Foundations.']]
 };
 var $=function(s){return document.querySelector(s)};
 var IC={
@@ -583,7 +637,7 @@ function ic(n){return '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+I
 D.edu=D.edu.filter(function(e){return e[0]!=='Awards';});
 
 /* navigation (icons only) */
-var NAV=[['top','home','Home'],['about','user','About'],['awards','award','Awards'],['experience','briefcase','Experience'],['projects','flask','Projects'],['collection','bug','Collection'],['education','grad','Education'],['gallery','image','Gallery'],['lab','play','Farm lab'],['contact','mail','Contact']];
+var NAV=[['top','home','Home'],['about','user','About'],['awards','award','Awards'],['experience','briefcase','Experience'],['projects','flask','Projects'],['education','grad','Education'],['gallery','image','Gallery'],['collection','bug','Collection'],['lab','play','Farm lab'],['contact','mail','Contact']];
 $('#nav').innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'" aria-label="'+n[2]+'">'+ic(n[1])+'</a>';}).join('');
 document.querySelectorAll('[data-ic]').forEach(function(e){e.innerHTML=ic(e.dataset.ic);});
 ['f1:sprout','f2:briefcase','f3:grad','f4:globe'].forEach(function(x){var p=x.split(':');$('#'+p[0]).innerHTML=ic(p[1]);});
@@ -596,7 +650,9 @@ $('#stats').innerHTML=D.stats.map(function(s,i){var m=/^(\d+)(\+?)$/.exec(s[0]);
 var AW=[
 ['2026','Aspire Leaders Program','Aspire Institute','Selected among the top 5% of global alumni.','star'],
 ['2022','HEC Pakistan Academic Scholarship','Higher Education Commission','Awarded for my B.Sc. (Hons) Agriculture at Bahauddin Zakariya University.','grad'],
-['2024','Amal Academy Precareer Fellowship','Amal Academy','Selected from 3,000+ applicants for 150+ hours of business skill training, funded by PepsiCo and Stanford University.','award'],
+['2025','Google Career Certificate Scholarship','Aspire Institute × Tech Valley × Grow with Google','Awarded the Google Career Certificate license through Aspire Institute.','award'],
+['2025','DLSEI Coursera License','HEC Pakistan × Coursera','Six-month digital learning license under the Digital Learning & Skill Enrichment Initiative.','book'],
+['2024','Amal Academy Precareer Fellowship','Amal Academy','Selected from over 5,000 applicants for 150+ hours of business skill training, funded by Stanford University.','award'],
 ['2026','Royal Entomological Society','Member and presenter','Member since November 2026. Presented my research at the virtual student forum on 1 December 2026.','bug'],
 ['2025','International Youth Conference','12th edition, New York (hybrid)','Delegate and certificate of appreciation, 24–27 September 2025.','globe']
 ];
@@ -607,7 +663,7 @@ $('#expBody').innerHTML=D.exp.map(function(e){return '<article class="xr rv"><di
 
 /* projects */
 $('#projBody').innerHTML=D.proj.map(function(p,i){
-  var inner='<div class="pm p'+i+'"><img src="images/'+(i<3?'project-'+(i+1):'article')+'.jpg" alt="" onerror="this.remove()"><b>'+p[0]+'</b><small>'+p[1]+'</small></div><div class="pb"><h3>'+p[2]+'</h3><p class="meta">'+p[3]+'</p><p>'+p[4]+'</p>'+(p[5]?'<span class="go">Read the article '+ic('arrow')+'</span>':'')+'</div>';
+  var inner='<div class="pm p'+i+'"><img src="images/'+(p[7]||(i<3?'project-'+(i+1):'article'))+'.jpg" alt="" onerror="this.remove()"><b>'+p[0]+'</b><small>'+p[1]+'</small></div><div class="pb"><h3>'+p[2]+'</h3><p class="meta">'+p[3]+'</p><p>'+p[4]+'</p>'+(p[5]?'<span class="go">'+(p[6]||'Read the article')+' '+ic('arrow')+'</span>':'')+'</div>';
   return p[5]?'<a class="pc rv" href="'+p[5]+'">'+inner+'</a>':'<article class="pc rv">'+inner+'</article>';
 }).join('');
 
@@ -1044,11 +1100,13 @@ function step(t){
   ui+=dt;if(ui>.2){ui=0;updateUI();}
 }
 function counts(){var p=0,e=0;S.forEach(function(o){if(o.dead)return;if(o.pest)p++;else if(o.tg.length)e++;});return[p,e];}
+function bioN(){var s={};S.forEach(function(o){if(!o.dead&&!o.pest&&o.tg.length)s[o.name]=1;});return Object.keys(s).length;}
 function sample(){
   var c=counts();seriesP.push(c[0]);seriesE.push(c[1]);if(seriesP.length>80){seriesP.shift();seriesE.shift();}
   var mx=Math.max(8,Math.max.apply(null,seriesP.concat(seriesE))),pts=function(a){return a.map(function(v,i){return(i/79*96).toFixed(1)+','+(32-v/mx*30).toFixed(1);}).join(' ');};
   hud.querySelector('.k1').textContent=c[0]+' pests';hud.querySelector('.k2').textContent=c[1]+' natural enemies';
   hud.querySelector('.sp1').setAttribute('points',pts(seriesP));hud.querySelector('.sp2').setAttribute('points',pts(seriesE));
+  var gb=document.getElementById('gbio');if(gb)gb.textContent=bioN();
 }
 function reset(){
   S.slice().forEach(function(o){o.e.remove();});S.length=0;seriesP=[];seriesE=[];SPR.tank=100;RES=0;RESIST=0;
@@ -1078,11 +1136,13 @@ var gp,layer,head,gr,fsb,pbtn,box=document.getElementById('labBox'),lpx=0;
 function buildPanel(){
   gp=document.getElementById('labPanel');fsb=document.getElementById('fsBtn');pbtn=document.getElementById('pBtn');
   fsb.innerHTML=ic('expand');pbtn.innerHTML=ic('sliders');
-  gp.innerHTML='<div class="gh"><div><b>Farm Lab</b><small>Keep the crop healthy without wiping out the helpers.</small></div><button id="gx" type="button" aria-label="Hide controls">'+ic('x')+'</button></div>'
+  gp.innerHTML='<div class="gh"><div><b>Farm Lab</b><small>Start a season, tune the climate, and keep the helpers alive — they do the pest control.</small></div><button id="gx" type="button" aria-label="Hide controls">'+ic('x')+'</button></div>'
   +'<div class="gs"><div class="gsr"><button id="gstart" class="gbtn pri" type="button">Start season</button><span id="gtime">Free play</span></div>'
   +'<div class="gm"><label>Crop health</label><div class="bar"><i id="gcrop"></i></div><b id="gcv">70%</b></div>'
-  +'<div class="gm"><label>Score</label><b id="gscore">0</b></div></div>'
+  +'<div class="gm"><label>Score</label><b id="gscore">0</b></div>'
+  +'<div class="gm"><label>Allies alive</label><b id="gbio">0</b></div></div>'
   +'<div class="gk">'+CTRL.map(function(c){return'<label class="gr"><span class="gl">'+ic(c[5])+c[1]+'<b id="v'+c[0]+'"></b></span><input type="range" id="r'+c[0]+'" min="'+c[2]+'" max="'+c[3]+'" step="1" value="'+ENV[c[0]]+'" aria-label="'+c[1]+'"></label>';}).join('')+'</div>'
+  +'<details class="gdet"><summary>'+ic('bug')+'Field guide: who’s who</summary><div class="gcols"><div><b>Natural allies</b>'+I.map(function(d){return '<p><span>'+d[0]+'</span><small>'+d[1]+'</small></p>';}).join('')+'</div><div><b>Pests</b>'+PD.map(function(d){return '<p><span>'+d[0]+'</span><small>'+d[1]+'</small></p>';}).join('')+'</div></div></details>'
   +'<div class="gsh"><button id="gshower" class="gbtn" type="button">'+ic('shower')+'Pesticide shower: off</button>'
   +'<div class="gm"><label>Tank</label><div class="bar"><i id="gtank"></i></div></div><div class="gm"><label>Resistance</label><div class="bar warn"><i id="gres"></i></div></div>'
   +'<p class="gtip">Switch it on, then press and drag over the field. It kills pests, but helpful insects too.</p></div>'
@@ -1120,7 +1180,7 @@ function startSeason(){
 function endSeason(){
   if(!game.on)return;game.on=false;
   var alive={};S.forEach(function(o){if(!o.dead&&!o.pest&&o.tg.length+POL.indexOf(o.name)>-1)alive[o.name]=1;});
-  var bio=Object.keys(alive).length,bonus=bio*18,pen=Math.round(game.sprayT*4),score=Math.max(0,Math.round(game.yield+bonus-pen)),lost=game.crop<=0,stars=lost?0:score>=1250?3:score>=900?2:score>=500?1:0;
+  var names=Object.keys(alive),bio=names.length,bonus=bio*18,pen=Math.round(game.sprayT*4),score=Math.max(0,Math.round(game.yield+bonus-pen)),lost=game.crop<=0,stars=lost?0:score>=1250?3:score>=900?2:score>=500?1:0;
   var tips=[];
   if(lost)tips.push('The crop was lost. Check the conditions: crops need warmth, light, water and nutrients as well as pest control.');
   if(game.hk>0)tips.push('The shower also killed '+game.hk+' helpful insects. Broad-spectrum pesticides remove natural enemies, so pests often return stronger.');
@@ -1130,7 +1190,7 @@ function endSeason(){
   if(game.nk>=8&&game.pk===0)tips.push('Natural enemies did the work alone. That is the idea behind integrated pest management.');
   if(!tips.length)tips.push('Try changing the climate and the flower strips to see how each species responds.');
   gr.innerHTML='<h3>'+(lost?'Season lost':'Season complete')+'</h3><p class="gst">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</p><p class="gsc">'+score+' points</p>'
-   +'<ul><li>Final crop health: '+Math.round(game.crop)+'%</li><li>Pests eaten by natural enemies: '+game.nk+'</li><li>Pests killed by the shower: '+game.pk+'</li><li>Helpful insects killed by the shower: '+game.hk+'</li><li>Species alive: '+bio+'</li></ul>'
+   +'<ul><li>Final crop health: '+Math.round(game.crop)+'%</li><li>Pests eaten by natural enemies: '+game.nk+'</li><li>Pests killed by the shower: '+game.pk+'</li><li>Helpful insects killed by the shower: '+game.hk+'</li><li>Species alive: '+bio+(bio?' — '+names.slice(0,8).join(', ')+(names.length>8?', …':''):'')+'</li></ul>'
    +'<p class="gtp">'+tips.slice(0,3).join(' ')+'</p><button class="gbtn pri" type="button" id="gok">Play again</button>';
   gr.showModal();$('#gok').addEventListener('click',function(){gr.close();startSeason();});
   $('#gstart').textContent='Start season';$('#gstart').classList.add('pri');updateUI();
