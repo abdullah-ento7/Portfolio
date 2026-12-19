@@ -1,42 +1,40 @@
-# Abdullah — Agricultural Entomology Portfolio
+# Abdullah [CONFIRM FULL NAME] — Agricultural Entomology Portfolio
 
-A responsive, single-page portfolio built with semantic HTML, CSS and vanilla JavaScript. The site includes a dark-mode toggle, scroll-aware navigation, accessible project and article dialogs, a gallery lightbox, Chart.js sample visualization and a Formspree-ready contact form.
+A responsive single-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes a research portfolio, publication details, career timeline, grouped certifications, in-memory dark-mode toggle, filterable projects, native detail dialogs, an accessible Chart.js sample chart and a Formspree-ready contact form.
 
 ## Run locally
 
-Open `index.html` in a browser, or start any static server from the project directory:
+Open `index.html` in a browser, or start a static server from the project directory:
 
 ```sh
 npx serve .
 ```
 
-There is no build step. Google Fonts, AOS, Lucide icons and Chart.js are loaded from CDNs. Animations only activate after AOS loads, icons are decorative, and the sample chart includes a text fallback and data table so the page remains usable if a CDN is unavailable.
+There is no build step. Google Fonts, AOS, Lucide icons and Chart.js are loaded from CDNs. Content remains visible if AOS is unavailable; the sample chart includes a text fallback and data table.
 
 ## Personalize before publishing
 
-- **Portrait:** Replace `assets/profile-placeholder.svg` with a real portrait and update the alternative text in `index.html`.
-- **CV and recommendation letters:** Add the referenced PDF files under `assets/`, then replace the bracketed filenames in `index.html`.
-- **Research counters:** Replace `[ADD COUNT]` with verified numbers and add the numeric `data-count` attribute to each counter to enable its count-up animation.
-- **Skill bars:** Update the displayed percentages and matching `data-level` values. They are illustrative self-ratings, not measured results.
-- **Projects and timeline:** Replace the clearly marked project-result, date and experience placeholders with verified information. Project descriptions and article content are in `script.js`.
-- **Chart:** The bee-venom chart values are sample data. Replace the labels and dataset in `initChart()` with real measurements and remove the sample-data note only after verification.
-- **Gallery:** Replace the illustrative image URLs and captions in `index.html` with your own field images and confirm the species names and alt text.
-- **Publications:** Replace bracketed citation details and placeholder links with verified records and working DOI/PDF URLs.
-- **Social links:** Replace profile URL placeholders with your real accounts.
-- **Site URL and sharing image:** Replace `[YOUR_SITE_URL]` in the Open Graph and Twitter metadata with the deployed absolute URL.
-- **Contact form:** Create a form at [Formspree](https://formspree.io/) and replace `YOUR_FORM_ID` in the form action. Until configured, the page clearly reports that message delivery is unavailable.
-- **Referee quotes:** Use only text approved by the named referees. Replace each recommendation-letter placeholder with its PDF file.
-- **Newspaper links:** Replace each `[NEWSPAPER NAME]`, `[DATE]` and original-article link before publishing.
+- **Name, degree and location:** Confirm the full name and Multan location, then replace `[CONFIRM FULL NAME]`, `[CONFIRM]` and `[ADD FIELD]`.
+- **Portrait:** Replace `assets/profile-placeholder.svg` with a personal photograph and update both image alt texts in `index.html`.
+- **CV and recommendation letters:** Add the PDFs under `assets/` and replace the bracketed filenames in `index.html`.
+- **Contact and social profiles:** Replace `[EMAIL]`, `[LINKEDIN_USERNAME]`, and the other profile URL placeholders with working destinations.
+- **Projects and timeline:** Add the marked project tools/details and the Jugnoo Foods & Beverages internship description. The other experience and project facts are based on the supplied information.
+- **Publication:** Add the co-author names. The paper link is the supplied publication URL.
+- **Articles:** Add the newspaper name, publication date and original article URLs.
+- **Certifications:** Dates are marked `[ADD DATE]` where not supplied. Add verification links only for certificates that have a real URL.
+- **Chart:** Values are explicitly sample data. Replace the labels and dataset in `initChart()` with real measurements and remove the sample-data note only after verification.
+- **Contact form:** Create a form at [Formspree](https://formspree.io/) and replace `[FORMSPREE_ID]` in the form action.
+- **Open Graph / social sharing:** Replace `[YOUR_SITE_URL]` with the deployed absolute site URL.
 
 ## Theme colors
 
-Edit the CSS custom properties at the top of `style.css`. The `:root` block defines the light palette and `body.theme-dark` defines the dark palette. The navigation toggle stores the selected theme in local storage.
+Edit the CSS custom properties at the top of `style.css`. `:root` contains the light palette; `:root[data-theme="dark"]` contains the dark palette. The toggle keeps its state in memory only and does not use local storage.
 
 ## Deploy
 
-This static site can be deployed without a build command:
+This static site needs no build command:
 
 - **GitHub Pages:** Enable Pages for the repository branch and folder containing `index.html`.
 - **Netlify:** Import the repository or drag the project folder into Netlify Drop; publish the project root.
 
-Review all bracketed placeholders, sample data, image credits/rights, links and form configuration before deployment. Gallery images are illustrative; replace them with appropriately licensed, correctly captioned field photographs.
+Review all bracketed placeholders, sample data, links, photo rights and form configuration before deployment.
