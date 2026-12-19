@@ -1,27 +1,27 @@
 :root {
   color-scheme: light;
   --bg: #FFFFFF;
-  --surface: #F5F9F6;
-  --tint: #E6F4EA;
-  --primary: #14532D;
-  --primary-hover: #166534;
-  --secondary: #15803D;
-  --accent: #F59E0B;
+  --surface: #F4F7F9;
+  --tint: #E5F0F1;
+  --primary: #17324D;
+  --primary-hover: #21476A;
+  --secondary: #0F766E;
+  --accent: #F2B84B;
   --on-accent: #1C1917;
-  --text: #0F172A;
+  --text: #12212D;
   --text-muted: #475569;
-  --border: #E2E8F0;
+  --border: #D8E1E8;
   --on-primary: #FFFFFF;
-  --hero-bg: #14532D;
-  --hero-text: #FFFFFF;
-  --hero-muted: #DCEBE0;
+  --hero-bg: #17324D;
+  --hero-text: #F7FAFC;
+  --hero-muted: #D6E4EA;
   --header-bg: rgb(255 255 255 / 94%);
   --card-bg: #FFFFFF;
   --field-bg: rgb(255 255 255 / 8%);
   --hero-highlight: rgb(255 255 255 / 8%);
   --hero-line: rgb(255 255 255 / 30%);
   --footer-line: rgb(255 255 255 / 25%);
-  --line-art: rgb(230 244 234 / 22%);
+  --line-art: rgb(229 240 241 / 22%);
   --shadow: 0 12px 35px rgb(15 23 42 / 7%);
   --shadow-hover: 0 20px 46px rgb(15 23 42 / 13%);
   --dialog-backdrop: rgb(3 12 7 / 72%);
@@ -34,27 +34,27 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0B1410;
-  --surface: #12201A;
-  --tint: #1B3326;
-  --primary: #4ADE80;
-  --primary-hover: #86EFAC;
-  --secondary: #86EFAC;
-  --accent: #FBBF24;
-  --text: #F1F5F2;
-  --text-muted: #A7B8AD;
-  --border: #25382D;
+  --bg: #0E1720;
+  --surface: #17232D;
+  --tint: #243642;
+  --primary: #62C6B3;
+  --primary-hover: #86DCCA;
+  --secondary: #71D7C6;
+  --accent: #FFD166;
+  --text: #F3F6F8;
+  --text-muted: #B8C6D0;
+  --border: #344653;
   --on-primary: #0B1410;
-  --hero-bg: #0B1410;
-  --hero-text: #F1F5F2;
-  --hero-muted: #D3E5D8;
-  --header-bg: rgb(11 20 16 / 95%);
-  --card-bg: #12201A;
+  --hero-bg: #0E1720;
+  --hero-text: #F3F6F8;
+  --hero-muted: #C8D6DE;
+  --header-bg: rgb(14 23 32 / 95%);
+  --card-bg: #17232D;
   --field-bg: rgb(255 255 255 / 7%);
-  --hero-highlight: rgb(74 222 128 / 9%);
-  --hero-line: rgb(230 244 234 / 22%);
-  --footer-line: rgb(11 20 16 / 30%);
-  --line-art: rgb(230 244 234 / 13%);
+  --hero-highlight: rgb(98 198 179 / 10%);
+  --hero-line: rgb(230 240 242 / 24%);
+  --footer-line: rgb(14 23 32 / 30%);
+  --line-art: rgb(230 240 242 / 14%);
   --shadow: 0 12px 35px rgb(0 0 0 / 22%);
   --shadow-hover: 0 20px 46px rgb(0 0 0 / 34%);
   --dialog-backdrop: rgb(0 0 0 / 78%);
@@ -341,6 +341,7 @@ h1 em, h2 em { color: var(--primary); font-style: italic; font-weight: 600; }
 .project-card-content .eyebrow { margin-bottom: 8px; }
 .project-card-content h3 { margin: 0 0 9px; color: var(--text); font-size: 20px; line-height: 1.2; }
 .project-card-content > p:not(.eyebrow) { min-height: 44px; margin: 0; color: var(--text-muted); font-size: 13px; line-height: 1.75; }
+.project-card-content > p.project-presentation { min-height: 0; margin-top: 9px; color: var(--primary); font-size: 11px; font-weight: 600; }
 .text-button { display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: transparent; color: var(--primary); font-size: 12px; font-weight: 700; text-align: left; text-decoration: none; cursor: pointer; }
 .text-button svg { width: 15px; height: 15px; }
 .project-open { margin-top: 15px; }
@@ -397,6 +398,7 @@ h1 em, h2 em { color: var(--primary); font-style: italic; font-weight: 600; }
 .certificate-list li { padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
 .certificate-list h4 { margin: 0; font: 600 14px/1.4 var(--font-body); }
 .certificate-list p { margin: 7px 0 0; color: var(--text-muted); font-size: 11px; }
+.certificate-list a { display: inline-block; margin-top: 7px; color: var(--primary); font-size: 11px; font-weight: 600; text-underline-offset: 3px; }
 .certificate-expand { margin-top: 18px; }
 .referee-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
 .referee-card { position: relative; padding: 25px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--card-bg); box-shadow: var(--shadow); transition: transform .2s ease, box-shadow .2s ease; }

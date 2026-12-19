@@ -40,12 +40,36 @@
     },
     {
       category: "LAB RESEARCH",
-      title: "Sustainable Waste Management with Black Soldier Fly",
+      title: "Black Soldier Fly: A potential insect for managing kitchen bio-waste",
       sections: [
-        { title: "Objective", text: "Process domestic waste with Black Soldier Fly and produce outputs for agriculture." },
-        { title: "Methodology", text: "Domestic waste processing with Black Soldier Fly at the BZU Insect Ecology Lab from November 2024 to June 2025." },
-        { title: "Results", text: "Processed 5–10 kg of domestic waste daily, achieving 60–80% waste-volume reduction; produced BSF protein and organic fertilizer for agriculture." },
-        { title: "Tools", text: "[ADD DETAILS]" }
+        {
+          title: "Objective",
+          text: "Evaluate the potential of Black Soldier Fly (Hermetia illucens L.) larvae for kitchen bio-waste management by assessing larval growth, waste reduction, bioconversion efficiency and useful byproducts."
+        },
+        {
+          title: "Methodology",
+          text: "A total of 15 kg of kitchen bio-waste (vegetable and fruit peels and food residues) was collected from seven volunteer households (H1–H7) over 15 days. The waste was ground, mixed and divided into three 5 kg ± 0.1 kg replicates. Each replicate received 600 first-instar larvae and was maintained at 30–35°C and above 60% humidity. Larval weight and residual waste were measured after 20 days."
+        },
+        {
+          title: "Analysis",
+          text: "One-way ANOVA and Tukey tests were used, with α = 0.05. The supplied method does not specify how the three replicates were allocated across the seven household sources."
+        },
+        {
+          title: "Presentation",
+          text: "Research presented at the Royal Entomological Society Virtual Forum on December 1, 2026."
+        },
+        {
+          title: "Results",
+          items: [
+            "Larvae reared on H1 and H4 waste had the highest reported weights: 0.27 g ± SE and 0.26 g ± SE. H7 larvae weighed 0.09 g ± SE; the study associates stronger growth with waste richer in protein, lipids and sugars than fibrous waste.",
+            "Waste reduction reached up to 74%. H4 had the lowest residual waste (2.13 kg ± SE), while H5 had the highest (3.47 kg ± SE).",
+            "The larvae produced biomass reported as 40–50% protein, and the frass contained nitrogen, phosphorus and potassium (N, P, K)."
+          ]
+        },
+        {
+          title: "Sustainability & considerations",
+          text: "The study describes BSF treatment as a cost-effective, eco-friendly alternative that can reduce methane emissions compared with traditional methods. Frass-quality variability, equipment requirements and regulatory gaps remain challenges for commercial scaling."
+        }
       ]
     },
     {
@@ -55,17 +79,35 @@
         { title: "Objective", text: "Evaluate mango cultivars for resistance to mango leaf miner under field conditions in Tandojam." },
         { title: "Methodology", text: "Nine cultivars—Sindhri, Sanara, Siroli, Langra, Almas, Bombay Alphonso, Began Pali, Chaunsa and Zafran—were evaluated in a randomized complete block design with three replications. Infestation, temperature and humidity were recorded weekly." },
         { title: "Results", text: "Results showed significant varietal differences in infestation." },
-        { title: "Tools", text: "[ADD DETAILS]" }
+        { title: "Design", text: "Randomized complete block design with three replications; weekly records of leaf-miner infestation, temperature and relative humidity." }
       ]
     },
     {
       category: "SURVEY",
       title: "Dengue Surveys and Mass Rearing of Insects",
       sections: [
-        { title: "Objective", text: "[ADD DETAILS]" },
-        { title: "Methodology", text: "[ADD DETAILS]" },
-        { title: "Results", text: "[ADD DETAILS]" },
-        { title: "Tools", text: "[ADD DETAILS]" }
+        { title: "Project context", text: "Dengue surveys and insect mass rearing are listed among university activities." },
+        { title: "Methodology", text: "Specific methods were not included in the supplied records." },
+        { title: "Results", text: "Results were not included in the supplied records." }
+      ]
+    },
+    {
+      category: "AGRICULTURE INNOVATION",
+      title: "Agri-Connect: Empowering the Farmers of Pakistan",
+      sections: [
+        { title: "Description", text: "A comprehensive platform concept addressing challenges faced by farmers in Pakistan and promoting sustainable agriculture practices." },
+        { title: "Presentation scope", text: "The presentation outlines farmer challenges, the Agri-Connect solution, its features and benefits, and an implementation strategy." },
+        { title: "Period", text: "August 2024–March 2025." }
+      ]
+    },
+    {
+      category: "PROJECT MANAGEMENT CAPSTONE",
+      title: "Capstone: Applying Project Management in the Real World",
+      sections: [
+        { title: "Objective", text: "Plan a restaurant chain's pilot rollout of tabletop menu tablets." },
+        { title: "Methodology", text: "Worked through the project lifecycle: scoped requirements, negotiated with stakeholders, created documentation and planned delivery against time and budget." },
+        { title: "Skills applied", text: "Stakeholder management, requirements analysis, communication and reporting." },
+        { title: "Period", text: "September–December 2025." }
       ]
     }
   ];
@@ -103,98 +145,15 @@
     }
   ];
 
-  const certificateCategories = {
-    entomology: {
-      title: "Entomology & Agriculture",
-      items: [
-        ["Bugs 101: Insect-Human Interactions", "University of Alberta"],
-        ["Pest & Disease Management and Risks to Crop Production", "University of Illinois Urbana-Champaign"],
-        ["Sustainable Agricultural Land Management", "University of Florida"],
-        ["Agriculture, Economics and Nature", "University of Western Australia"],
-        ["Understanding Plants Part 2", "Tel Aviv University"],
-        ["Regenerative Agriculture: A Way to Net Zero", "Youth Nexus Pakistan"],
-        ["IoT Enabled Farming", "EDUCBA"],
-        ["Introduction to project FarmVibes.AI", "Microsoft"],
-        ["Pesticide Management and Child Labour Prevention", "FAO"],
-        ["Pesticide Registration Toolkit", "FAO"],
-        ["Working with a National Plant Protection Organization", "FAO"],
-        ["Introduction to Dengue", "WHO / OpenWHO"],
-        ["Importance of Regenerative Agriculture to Business Transformation", "LinkedIn Learning"]
-      ]
-    },
-    research: {
-      title: "Research",
-      items: [
-        ["Statistical Analysis of Data for Researchers", "HEC Pakistan"],
-        ["Understanding Research Methods", "SOAS"],
-        ["Research Design", "University of North Texas"],
-        ["Research for Impact", "Oxfam"],
-        ["Perimeter of the Web of Science Core Collection", "Clarivate"]
-      ]
-    },
-    conferences: {
-      title: "Conferences & Workshops",
-      items: [
-        ["4th International Conference on Bee Pollination and Conservation", "MNS University of Agriculture, Multan", "Jun 2024"],
-        ["RNA Modification Detection and Real-Time Sequencing webinars", "Technology Networks"],
-        ["Climate Change Mitigation and Adaptation", "Youth Nexus Pakistan"],
-        ["Climate Justice and Prophetic Traditions", "Youth Nexus Pakistan"],
-        ["11th International Youth Conference certificate", "[ADD ISSUER]"],
-        ["12th International Youth Conference certificate", "[ADD ISSUER]"]
-      ]
-    },
-    ai: {
-      title: "AI & Programming",
-      items: [
-        ["AI For Everyone", "DeepLearning.AI"],
-        ["Generative AI Application Developer Certificate", "ULEFUSA"],
-        ["Code in Place", "Stanford University"],
-        ["Probability for AI", "Stanford University"],
-        ["Introduction to Microsoft 365 Copilot", "Microsoft"],
-        ["Explore AI for All", "Microsoft"]
-      ]
-    },
-    "project-data": {
-      title: "Project Management & Data",
-      items: [
-        ["Google Project Management series · 8 courses, including Capstone and Agile", "Google / Coursera"],
-        ["Foundations: Data, Data Everywhere", "Google / Coursera"],
-        ["Ask Questions to Make Data-Driven Decisions", "Google / Coursera"],
-        ["Google Agile Essentials", "Google / Coursera"]
-      ]
-    },
-    microsoft: {
-      title: "Microsoft & Productivity",
-      items: [
-        ["Microsoft 365 Fundamentals Specialization", "Microsoft / Coursera"],
-        ["Master Microsoft Office 365 and Power Platform", "Coursera"],
-        ["Work Smarter with Word, Excel, PowerPoint", "Microsoft / Coursera"],
-        ["Power Platform and Power BI courses", "Microsoft"],
-        ["Azure and Microsoft Entra fundamentals", "Microsoft"],
-        ["Teams Toolkit development modules", "Microsoft"],
-        ["30+ Microsoft Learn and Coursera modules", "Microsoft Learn / Coursera"]
-      ]
-    },
-    leadership: {
-      title: "Leadership & Career",
-      items: [
-        ["Amal Academy Pre-Career Fellowship · Batch 329", "Amal Academy"],
-        ["Aspire Institute Graduation and AI Integrated Leadership Program", "Aspire Institute"],
-        ["Climate Leader Student English Program", "Global Mentorship Initiative"],
-        ["NYCCC Fellowship 2.0", "Native Youth Club for Climate Change"],
-        ["English for Career Development", "U.S. Department of State"],
-        ["Write Professional Emails in English", "Georgia Tech"],
-        ["The Science of Compassion", "LinkedIn Learning"],
-        ["Nestlé e-learning certificates", "Nestlé"]
-      ]
-    },
-    digital: {
-      title: "Digital Skills",
-      items: [
-        ["Creative Writing and Freelancing", "Virtual University / DigiSkills.pk"],
-        ["SEO with Squarespace", "Coursera"]
-      ]
-    }
+  const certificateCategoryTitles = {
+    entomology: "Entomology & Agriculture",
+    research: "Research & Science",
+    conferences: "Conferences & Participation",
+    ai: "AI & Programming",
+    "project-data": "Project Management & Data",
+    microsoft: "Microsoft & Productivity",
+    leadership: "Leadership & Career",
+    digital: "Digital Skills"
   };
 
   const $ = (selector, root = document) => root.querySelector(selector);
@@ -395,23 +354,40 @@
   }
 
   function renderCertificates(category, expanded = false) {
-    const selected = certificateCategories[category];
-    if (!selected) return;
+    if (!Array.isArray(window.portfolioCertifications)) {
+      throw new Error("Certification data failed to load from assets/portfolio-certifications.js.");
+    }
+    const selected = window.portfolioCertifications.filter((item) => item.category === category);
+    if (!selected.length) return;
     const list = $("#certificateList");
-    const visibleItems = expanded ? selected.items : selected.items.slice(0, 5);
-    $("#certificateCategoryTitle").textContent = selected.title;
+    const visibleItems = expanded ? selected : selected.slice(0, 5);
+    $("#certificateCategoryTitle").textContent = `${certificateCategoryTitles[category]} (${selected.length})`;
     list.replaceChildren();
-    visibleItems.forEach(([title, issuer, date]) => {
+    visibleItems.forEach((credential) => {
       const item = document.createElement("li");
       const heading = document.createElement("h4");
-      heading.textContent = title;
+      heading.textContent = credential.title;
       const metadata = document.createElement("p");
-      metadata.textContent = `${issuer} · ${date || "[ADD DATE]"}`;
+      const dates = [credential.startedOn, credential.finishedOn].filter(Boolean).join(" – ");
+      metadata.textContent = [credential.authority, dates].filter(Boolean).join(" · ");
       item.append(heading, metadata);
+      if (credential.url) {
+        const verificationUrl = new URL(credential.url);
+        if (verificationUrl.protocol !== "https:") {
+          throw new Error(`Unsupported verification URL for ${credential.title}.`);
+        }
+        const verify = document.createElement("a");
+        verify.href = verificationUrl.href;
+        verify.target = "_blank";
+        verify.rel = "noopener noreferrer";
+        verify.textContent = "Verify credential";
+        verify.setAttribute("aria-label", `Verify ${credential.title}`);
+        item.append(verify);
+      }
       list.append(item);
     });
     const expand = $("#certificateExpand");
-    expand.hidden = selected.items.length <= 5;
+    expand.hidden = selected.length <= 5;
     expand.setAttribute("aria-expanded", String(expanded));
     expand.innerHTML = `${expanded ? "Show fewer" : "Show all listed credentials"} <i data-lucide="${expanded ? "chevron-up" : "chevron-down"}" aria-hidden="true"></i>`;
     drawIcons();

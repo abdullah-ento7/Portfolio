@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" role="img" aria-labelledby="title description">
   <title id="title">Profile photograph placeholder</title>
   <desc id="description">An illustrated honeybee and botanical leaves. Replace this artwork with a personal photograph.</desc>
-  <rect width="720" height="900" fill="#F5F9F6"/>
-  <path d="M0 615c132-92 247-61 356-18s226 54 364-25v328H0Z" fill="#E6F4EA"/>
-  <path d="M0 755c156-67 270-34 386 1s217 28 334-20v164H0Z" fill="#D5EBDD"/>
-  <g fill="none" stroke="#14532D" stroke-linecap="round" stroke-linejoin="round" opacity=".3">
+  <rect width="720" height="900" fill="#F4F7F9"/>
+  <path d="M0 615c132-92 247-61 356-18s226 54 364-25v328H0Z" fill="#E5F0F1"/>
+  <path d="M0 755c156-67 270-34 386 1s217 28 334-20v164H0Z" fill="#D5E4E8"/>
+  <g fill="none" stroke="#17324D" stroke-linecap="round" stroke-linejoin="round" opacity=".3">
     <path d="M93 664c6-116-13-214-57-299m57 216c40-75 81-119 137-156m-136 208c-39-55-77-81-120-99" stroke-width="5"/>
     <path d="M600 653c-8-101 10-185 48-258m-47 187c-36-63-72-100-121-132m119 180c36-46 67-67 105-84" stroke-width="5"/>
     <path d="M91 550c-43-5-69-27-74-69 45 4 70 27 74 69Zm-3-54c5-45 25-74 66-84-5 44-27 72-66 84ZM598 522c43-5 69-27 74-69-45 4-70 27-74 69Zm3-54c-5-45-25-74-66-84 5 44 27 72 66 84Z" stroke-width="3"/>
   </g>
-  <g transform="translate(360 402)" fill="none" stroke="#14532D" stroke-linecap="round" stroke-linejoin="round">
+  <g transform="translate(360 402)" fill="none" stroke="#17324D" stroke-linecap="round" stroke-linejoin="round">
     <path d="M-25-29c-57-100-25-151 12-142 40 10 39 74 13 140m34 5c12-99 73-135 102-106 27 27-7 87-76 122" stroke-width="7"/>
-    <ellipse cx="22" cy="16" rx="43" ry="73" fill="#F59E0B" stroke-width="6"/>
+    <ellipse cx="22" cy="16" rx="43" ry="73" fill="#F2B84B" stroke-width="6"/>
     <path d="M-18-8h80M-21 17h86M-15 43h73m-27-103v-31m-12 37-41-34m64 34 39-39m-70 151-50 47m91-61 11 67m31-98 45 45" stroke-width="7"/>
-    <circle cx="7" cy="-64" r="5" fill="#14532D" stroke="none"/>
-    <circle cx="39" cy="-64" r="5" fill="#14532D" stroke="none"/>
+    <circle cx="7" cy="-64" r="5" fill="#17324D" stroke="none"/>
+    <circle cx="39" cy="-64" r="5" fill="#17324D" stroke="none"/>
   </g>
-  <path d="M48 48h624v804H48z" fill="none" stroke="#14532D" stroke-opacity=".16" stroke-width="2"/>
+  <path d="M48 48h624v804H48z" fill="none" stroke="#17324D" stroke-opacity=".16" stroke-width="2"/>
   <rect x="176" y="769" width="368" height="76" rx="38" fill="#FFFFFF"/>
-  <text x="360" y="803" fill="#14532D" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3" text-anchor="middle">[ADD PORTRAIT]</text>
+  <text x="360" y="803" fill="#17324D" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="3" text-anchor="middle">[ADD PORTRAIT]</text>
   <text x="360" y="825" fill="#475569" font-family="Arial,sans-serif" font-size="12" text-anchor="middle">Illustrative placeholder — not a photograph</text>
 </svg>

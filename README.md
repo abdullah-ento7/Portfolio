@@ -21,7 +21,7 @@ There is no build step. Google Fonts, AOS, Lucide icons and Chart.js are loaded 
 - **Projects and timeline:** Add the marked project tools/details and the Jugnoo Foods & Beverages internship description. The other experience and project facts are based on the supplied information.
 - **Publication:** Add the co-author names. The paper link is the supplied publication URL.
 - **Articles:** Add the newspaper name, publication date and original article URLs.
-- **Certifications:** Dates are marked `[ADD DATE]` where not supplied. Add verification links only for certificates that have a real URL.
+- **Certifications:** The 86 supplied credential records, award dates and available verification links are in `assets/portfolio-certifications.js`. Update those records when certificates change; only use real verification URLs.
 - **Chart:** Values are explicitly sample data. Replace the labels and dataset in `initChart()` with real measurements and remove the sample-data note only after verification.
 - **Contact form:** Create a form at [Formspree](https://formspree.io/) and replace `[FORMSPREE_ID]` in the form action.
 - **Open Graph / social sharing:** Replace `[YOUR_SITE_URL]` with the deployed absolute site URL.
