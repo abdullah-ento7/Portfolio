@@ -6,6 +6,9 @@
 <title>Abdullah; Entomologist &amp; Sustainable Agriculture</title>
 <meta name="description" content="Abdullah is an entomologist working on apiculture, Black Soldier Fly waste-to-protein research and sustainable agriculture. Open to research collaborations.">
 <meta name="theme-color" content="#071A1E">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script>try{if(/[?&]cv\b/.test(location.search)||localStorage.getItem('cv')==='1')document.documentElement.className='cv';}catch(e){}</script>
 <meta property="og:title" content="Abdullah – Entomologist &amp; Sustainable Agriculture">
 <meta property="og:description" content="Apiculture, Black Soldier Fly waste-to-protein research and project management.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐝</text></svg>">
@@ -133,7 +136,7 @@ h1{font-weight:600;font-size:clamp(3.8rem,11vw,9.4rem);line-height:.86;letter-sp
 /* Sections */
 .sec{padding:120px 0}
 .sec.alt{background:var(--paper2)}
-.sec.dark{background:var(--forest);color:#EAF1EA}
+.sec.dark{background-color:var(--forest);color:#EAF1EA}
 .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:56px}
 .sh h2{font-weight:600;font-size:clamp(2.5rem,5.4vw,4.6rem);line-height:.98;letter-spacing:-.035em}
 .sh h2 em{font-style:italic;color:var(--leaf)}
@@ -235,7 +238,7 @@ details.cg summary small{margin-left:auto;font:500 .85rem var(--b);color:var(--m
 details.cg summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);transition:transform .25s;margin-bottom:4px}
 details.cg[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .cl{list-style:none;margin:0;padding:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cl li{padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:2px;transition:border-color .2s}
+.cl li{padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:2px;transition:border-color .2s,transform .2s,box-shadow .2s}
 .cl li:hover{border-color:var(--leaf)}
 .cl a,.cl strong{font-weight:600;line-height:1.3;text-decoration-color:var(--wheat);text-decoration-thickness:2px;text-underline-offset:3px}
 .cl strong{text-decoration:none}
@@ -244,11 +247,11 @@ details.cg[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 /* Skills */
 .mq{overflow:hidden;background:var(--forest);color:#EAF1EA;padding:34px 0;white-space:nowrap}
 .mq+.mq{padding-top:0}
-.mq div{display:inline-flex;gap:44px;padding-right:44px;font:italic 500 clamp(1.8rem,4vw,3.2rem)/1 var(--d);letter-spacing:-.02em;animation:mq 46s linear infinite}
+.mq div{display:inline-flex;font:italic 500 clamp(1.8rem,4vw,3.2rem)/1 var(--d);letter-spacing:-.02em;animation:mq 46s linear infinite}
 .mq.rev div{animation-direction:reverse;animation-duration:58s}
 .mq span::after{content:"✦";margin-left:44px;color:var(--wheat);font-style:normal;font-size:.6em;vertical-align:middle}
-@keyframes mq{to{transform:translateX(-100%)}}
-.mq div{min-width:100%;justify-content:space-around}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq span{padding-right:44px}
 .sk h3{font-size:1.15rem;letter-spacing:-.01em;margin:36px 0 14px}
 .sk h3:first-child{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
@@ -281,8 +284,8 @@ dialog{border:0;padding:18px;border-radius:26px;background:var(--card);max-width
 dialog::backdrop{background:rgba(6,16,12,.82)}
 dialog img{max-width:100%;max-height:74vh;border-radius:14px;display:block;margin:0 auto}
 dialog p{margin:12px 4px 0;color:var(--mute);text-align:center}
-dialog button{position:absolute;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;z-index:2}
-dialog button svg{width:20px;height:20px}
+#lb button{position:absolute;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;z-index:2}
+#lb button svg{width:20px;height:20px}
 dialog .x{top:12px;right:12px}dialog .pv{left:12px;top:50%}dialog .nx{right:12px;top:50%}
 
 /* Contact */
@@ -424,9 +427,68 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
 .contact .cta{margin-top:30px}
 @media (max-width:980px){.labbox{grid-template-columns:1fr}.cgrid{grid-template-columns:1fr 1fr}.arena{aspect-ratio:4/3}}
 @media (max-width:620px){.cgrid{grid-template-columns:1fr}.arena{aspect-ratio:4/5}.labbox.fs .labp{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-height:56%}.labbox.fs .abtn{right:14px}}
+@media (max-width:480px){.nav{gap:0;padding:4px}.nav a{width:30px;height:30px}.nav a svg{width:16px;height:16px}}
+@media (hover:none){.nav a::after{display:none}}
+.skip{position:absolute;left:12px;top:-60px;z-index:300;background:var(--wheat);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:600;text-decoration:none}.skip:focus{top:12px}
+#certQ{width:100%;max-width:420px;margin:0 0 20px;padding:12px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);font:500 1rem var(--b);color:var(--ink)}
+.gt:not(.has){display:none}
+.rv.in{transition:opacity .8s ease,transform .6s cubic-bezier(.2,.9,.2,1),box-shadow .35s,background .25s,border-color .3s}
+/* Text-only CV mode */
+#cvBar{position:fixed;left:14px;bottom:14px;z-index:90;display:flex;gap:8px}
+#cvBar button{padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(8,22,18,.85);color:#fff;font:600 .85rem var(--b);cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#cvBar button:hover{background:var(--wheat);color:var(--ink)}
+html:not(.cv) #cvPrint{display:none}
+html.cv{--d:Georgia,"Times New Roman",serif;--b:Georgia,"Times New Roman",serif;--paper:#fff;--paper2:#fff;--card:#fff;--ink:#111;--mute:#333;--line:#ccc}
+html.cv #loader,html.cv .prog,html.cv .grow,html.cv .nav,html.cv .skip,html.cv .mq,html.cv #collection,html.cv #lab,html.cv #gallery,html.cv .b-photo,html.cv .pm,html.cv .fl,html.cv #certQ,html.cv .sh p,html.cv #farm3d,html.cv .hero-bar,html.cv .hint,html.cv .cta,html.cv .aw .ai,html.cv .fact .fi,html.cv .ci,html.cv .avail i{display:none}
+html.cv *{animation:none!important;transition:none!important}
+html.cv .rv{opacity:1!important;transform:none!important}
+html.cv body,html.cv body.loading{overflow:visible;background:#fff;color:#111;font:14px/1.5 var(--b)}
+html.cv .wrap{max-width:900px}
+html.cv .hero{min-height:0;background:none;color:#111;overflow:visible}
+html.cv .hero::after{display:none}
+html.cv .hero-in{min-height:0;padding:28px 28px 6px}
+html.cv h1{font-size:2.4rem;line-height:1.1;margin:0 0 6px}
+html.cv .hl{font-size:1.1rem;max-width:none;margin:0 0 8px}
+html.cv .hl em{color:inherit}
+html.cv .hs{display:block!important;color:#333;max-width:none;margin:0}
+html.cv .avail{background:none;border:0;padding:0;margin:0 0 6px;color:#333}
+html.cv .sec,html.cv .sec.alt,html.cv .sec.dark{padding:20px 0;background:#fff;color:#111}
+html.cv .sh{margin-bottom:12px;border-bottom:1.5px solid #111}
+html.cv .sh h2{font-size:1.4rem;letter-spacing:0}
+html.cv .sh h2 em,html.cv .dark .sh h2 em{color:inherit}
+html.cv .bc,html.cv .aw,html.cv .pc,html.cv .cc{background:none;border:0;border-radius:0;box-shadow:none;padding:6px 0}
+html.cv .bento{display:grid}
+html.cv .b-main{grid-column:1/-1}
+html.cv .b-main .big{font-size:1.1rem}
+html.cv .fact{grid-column:span 6}
+html.cv .awg,html.cv .eg,html.cv .cm,html.cv .cgrid{grid-template-columns:1fr 1fr;gap:6px 24px}
+html.cv .aw p,html.cv .aw .yr{color:#333}
+html.cv .aw:hover,html.cv .pc:hover{transform:none;box-shadow:none;background:none}
+html.cv .pg{grid-template-columns:1fr;gap:6px}
+html.cv .pc:first-child,html.cv .pc:last-child{flex-direction:column}
+html.cv .pb{padding:0}
+html.cv .xr{grid-template-columns:150px 1fr;padding:10px 0;margin:0}
+html.cv .xr:hover{background:none}
+html.cv .xw b{background:none;padding:0;color:#111}
+html.cv .eg{grid-template-columns:1fr}
+html.cv .cl{grid-template-columns:1fr 1fr}
+html.cv .cl li{background:none;border:0;border-radius:0;padding:2px 0}
+html.cv .certs{margin-top:20px}
+html.cv .chips li{background:none;border:0;padding:0}
+html.cv .chips{gap:0 16px}
+html.cv .contact{padding:20px 0;background:none;color:#111}
+html.cv .contact::before,html.cv .contact::after{display:none}
+html.cv .contact h2{font-size:1.4rem;max-width:none;letter-spacing:0}
+html.cv .contact h2 em{color:inherit}
+html.cv .contact p,html.cv .cc small{color:#333;margin:4px 0 10px}
+html.cv .cc{color:#111}
+html.cv footer{margin-top:14px;color:#555;border-color:#ccc}
+html.cv a{text-decoration:none}
+@media (max-width:620px){html.cv .awg,html.cv .eg,html.cv .cm,html.cv .cgrid,html.cv .cl{grid-template-columns:1fr}html.cv .xr{grid-template-columns:1fr}html.cv .fact{grid-column:1/-1}}
+@media print{#cvBar{display:none!important}@page{margin:14mm}html.cv body{font-size:10.5pt}html.cv .xr,html.cv .pc,html.cv .aw,html.cv .cc,html.cv .bc{break-inside:avoid}}
 </style>
 </head>
-<body class="loading">
+<body class="loading"><a class="skip" href="#about">Skip to content</a>
 <noscript><style>#loader{display:none}body.loading{overflow:auto}.rv{opacity:1}</style></noscript>
 <div id="loader" role="status" aria-live="polite" aria-label="Loading">
   <div class="ld-p t"></div><div class="ld-p b"></div>
@@ -453,7 +515,7 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
 <div class="prog" aria-hidden="true"></div>
 
 <div class="grow" aria-hidden="true"><i class="stem"></i><svg class="i" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 2 6 7 6z"/><path d="M12 14c0-3 2-5 7-5 0 4-2 6-7 6z"/></svg></div>
-<header class="nav" id="nav" aria-label="Sections"></header>
+<nav class="nav" id="nav" aria-label="Sections"></nav>
 
 <main>
 <section class="hero" id="top">
@@ -462,7 +524,7 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
     <p class="avail"><i></i>Open to research collaborations</p>
     <h1>Abdullah</h1>
     <p class="hl">Entomologist turning insects into <em>answers</em> for sustainable farming.</p>
-    <p class="hs">Agriculture graduate of Bahauddin Zakariya University, with research at national institutes on waste-to-protein bioconversion and honeybee venom, and a certified project manager’s toolkit.</p>
+    <p class="hs">Agriculture graduate of Bahauddin Zakariya University, with research at national institutes on waste-to-protein bioconversion and honeybee venom, and a project-management toolkit from the Google Project Management certificate.</p>
     <div class="cta"><a class="btn gold" href="#projects">View projects</a><a class="btn ghost" href="#contact">Get in touch</a><button class="btn ghost" id="playBtn" type="button">Play the Farm Lab</button></div>
   </div>
   <p class="hint">Drag to rotate the smart farm</p>
@@ -503,7 +565,7 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
 <section class="sec" id="education"><div class="wrap">
   <div class="sh rv"><h2>Education &amp; <em>training</em></h2><p>Degrees, leadership programs and verified certificates.</p></div>
   <div class="eg" id="eduBody"></div>
-  <div class="certs rv"><h3>Certificates</h3><p>Open a group, then select a title to view its verified certificate.</p><div id="certBody"></div></div>
+  <div class="certs rv"><h3>Certificates</h3><p>Open a group, then select a title to view its verified certificate.</p><input id="certQ" type="search" placeholder="Search certificates…" aria-label="Search certificates"><div id="certBody"></div></div>
 </div></section>
 
 <div class="mq" aria-hidden="true"><div id="mq1"></div></div>
@@ -554,6 +616,7 @@ a.cc:hover{transform:translateY(-4px);border-color:var(--c,var(--wheat));backgro
 <noscript><p style="padding:24px">Contact: abdullah_ento@outlook.com · +92 308 4668842 · linkedin.com/in/abdullahento</p></noscript>
 </main>
 
+<div id="cvBar"><button id="cvBtn" type="button" aria-pressed="false">Text-only CV</button><button id="cvPrint" type="button">Print / Save PDF</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <dialog id="lb"><button class="x" type="button" aria-label="Close"></button><button class="pv" type="button" aria-label="Previous"></button><img alt=""><p></p><button class="nx" type="button" aria-label="Next"></button></dialog>
 <script>
@@ -561,7 +624,7 @@ var D={
 stats:[['60–80%','waste volume cut with Black Soldier Fly'],['50+','farmers reached through Agri-Connect'],['Top 5%','of global Aspire Leaders alumni'],['85+','certificates earned to date']],
 about:['I’m an agriculture graduate specializing in entomology, with hands-on experience in sustainable agriculture, climate advocacy and applied research.','I’ve helped develop waste-to-protein methods and improve bee venom productivity at national research institutes, and I now advise farmers on sustainable crop management as a graduate extension intern. I want to advance climate-resilient food systems through data-driven research and global collaboration.','I was a delegate at the International Youth Conference in New York and Los Angeles (2025), I’m a member of the Native Youth Club for Climate Change and BZU Model United Nations, and, since November 2026, of the Royal Entomological Society, where I presented my research at the virtual student forum on 1 December 2026.'],
 exp:[
-['Sep 2026 – now','Graduate Intern, Agriculture Extension (CM Punjab Program 2026-27)','Government of Punjab · Lodhran, Pakistan',['Conduct digital field operations for agricultural extension in the Makhdoom Aali circle, Tehsil Dunyapur: pest surveys, plant clinic services and the Wheat Campaign.','Advise local farmers on sustainable crop management and run training programs on government agricultural policy.','Monitor crop burning cases.']],
+['Sep 2026 – now','Graduate Intern, Agriculture Extension (CM Punjab Program 2026-27)','Government of Punjab · Lodhran, Pakistan',['Conduct digital field operations for agricultural extension in the Makhdoom Aali circle, Tehsil Dunyapur: pest surveys, plant clinic services and the Wheat Campaign.','Advise local farmers on sustainable crop management and run training programs on government agricultural policy.','Monitor and report crop-residue burning cases.']],
 ['Sep 2025 – Sep 2026','Intern, Jugnoo Foods & Beverages','Jugnoo Group · Multan, Pakistan',['Oversaw financial reporting and transport operations for the petrochemical and juice manufacturing divisions.','Used financial analysis and project management to streamline reporting and reduce bottlenecks.']],
 ['Sep 2025','Delegate, 12th International Youth Conference','IYC · New York, USA (hybrid)',['Participated under the theme “Youth Solutions for a Changing World”.','Collaborated with global youth leaders to share innovative ideas and solutions for international youth issues and advocacy.']],
 ['May 2025','Delegate, 11th International Youth Conference','IYC · Los Angeles, USA',['Supported a flagship youth initiative launched after the 2019 UN conference.','Collaborated with global leaders and policymakers on international challenges, youth representation and sustainable development.']],
@@ -594,11 +657,11 @@ cert:[
 ['Computer science, AI and data',[
 ['Code in Place: Introduction to Programming (CS106A)','Stanford University','May 2026','Hhttps://codeinplace.stanford.edu/cip6/certificate/uep1qr'],['Probability for AI (CS109)','Stanford University','Nov 2026','Hhttps://pai.stanford.edu/pai1/certificate/xezis9'],['AI For Everyone','DeepLearning.AI','Jul 2025','CWJ12BQS7W08'],['Generative AI Application Developer','ULEFUSA','Mar 2026','Hhttps://quiz.ideagist.com/ideagist-certificate?cert_hash=d49e41a9589e037e'],['Introduction to Microsoft Power Platform','Microsoft','Sep 2025','AFPT81X9KTHMK'],['Use Power Platform for Custom & Automated Solutions','Microsoft','Sep 2025','A5XBXFS9PMSNV'],['Foundations: Data, Data, Everywhere','Google','Oct 2025','89IB5ND3FK5M'],['Ask Questions to Make Data-Driven Decisions','Google','Oct 2025','ALGD8NUPCL9DX'],['Explore AI for All','Microsoft','Dec 2024',''],['Get Started Building with Power BI','Microsoft','Nov 2023',''],['Introduction to project FarmVibes.AI','Microsoft','Nov 2024','']]],
 ['Climate, leadership and conferences',[
-['Climate Change Mitigation and Adaptation: What Should Be Pakistan’s Focus?','Youth Nexus Pakistan','Nov 2024',''],['Regenerative Agriculture: A Way to Net Zero','Youth Nexus Pakistan','Dec 2024',''],['The Importance of Regenerative Agriculture to Business Transformation','LinkedIn Learning','Jul 2026','Hhttps://www.linkedin.com/learning/certificates/207afa60adfa0f42ad26c4c102e3768e68224014bb0393315807b968bda6eecb'],['Climate Justice and Prophetic Traditions: Lessons for a Post-Capitalist World','Youth Nexus Pakistan','Feb 2025',''],['Introduction to Dengue','World Health Organization','Dec 2024','Hhttps://openwho.org/verify/xetor-ruvec-ralif-magop-sahaz'],['NYCCC Fellowship 2.0: Faith and Gender in Climate Action','Native Youth Club for Climate Change','May 2025',''],['Climate Leader Student English Program','Global Mentorship Initiative','Jun 2026','Hhttps://credentials.globalmentorship.org/credentials/12c1f849-5d55-4c4b-b5a7-3c07d3de4e1b'],['The Science of Compassion: An Introduction','LinkedIn Learning','Jul 2026','Hhttps://www.linkedin.com/learning/certificates/40191cb790d87d2c9c4a2270977929628cef391196cdfd68dc38360bbcf1ec08'],['Certificate of Graduation','Aspire Institute','Mar 2025',''],['English for Career Development','U.S. Department of State','Jun 2025',''],['Nestlé e-Learning Certificate for Resilience','Nestlé','May 2025',''],['Attendance Certificate — Nest Gen AI Edition','Nestlé','Jul 2025',''],['Creative Writing','Virtual University (Digiskills)','Mar 2023','Hhttps://digiskills.pk/verify'],['Freelancing','Virtual University (Digiskills)','Sep 2023','Hhttps://digiskills.pk/verify'],['SEO with Squarespace','Coursera','Jul 2023','4RJWTJMV472Q'],['Internship Certificate','Pakistan Agricultural Research Council (PARC)','Aug 2024',''],['Delegate Certificate, 11th International Youth Conference','International Youth Conference (IYC)','May 2025',''],['Certificate of Appreciation, 12th International Youth Conference','International Youth Conference (IYC)','Oct 2025','Hhttps://iycforyouth.org/certificates/iyc-12/attendance.php/generatecertificate?name=ABDULLAH%20ABDULLAH'],['4th International Conference on Bee Pollination and Conservation','MNS University of Agriculture, Multan','20 May 2024','']]],
+['Climate Change Mitigation and Adaptation: What Should Be Pakistan’s Focus?','Youth Nexus Pakistan','Nov 2024',''],['Regenerative Agriculture: A Way to Net Zero','Youth Nexus Pakistan','Dec 2024',''],['The Importance of Regenerative Agriculture to Business Transformation','LinkedIn Learning','Jul 2026','Hhttps://www.linkedin.com/learning/certificates/207afa60adfa0f42ad26c4c102e3768e68224014bb0393315807b968bda6eecb'],['Climate Justice and Prophetic Traditions: Lessons for a Post-Capitalist World','Youth Nexus Pakistan','Feb 2025',''],['Introduction to Dengue','World Health Organization','Dec 2024','Hhttps://openwho.org/verify/xetor-ruvec-ralif-magop-sahaz'],['NYCCC Fellowship 2.0: Faith and Gender in Climate Action','Native Youth Club for Climate Change','May 2025',''],['Climate Leader Student English Program','Global Mentorship Initiative','Jun 2026','Hhttps://credentials.globalmentorship.org/credentials/12c1f849-5d55-4c4b-b5a7-3c07d3de4e1b'],['The Science of Compassion: An Introduction','LinkedIn Learning','Jul 2026','Hhttps://www.linkedin.com/learning/certificates/40191cb790d87d2c9c4a2270977929628cef391196cdfd68dc38360bbcf1ec08'],['Certificate of Graduation','Aspire Institute','Mar 2025',''],['AI-Integrated Leadership Program','Aspire Institute','Dec 2025',''],['Pre-Career Fellowship, Batch 329','Amal Academy','Dec 2024',''],['English for Career Development','U.S. Department of State','Jun 2025',''],['Nestlé e-Learning Certificate for Resilience','Nestlé','May 2025',''],['Attendance Certificate — Nest Gen AI Edition','Nestlé','Jul 2025',''],['Creative Writing','Virtual University (Digiskills)','Mar 2023','Hhttps://digiskills.pk/verify'],['Freelancing','Virtual University (Digiskills)','Sep 2023','Hhttps://digiskills.pk/verify'],['SEO with Squarespace','Coursera','Jul 2023','4RJWTJMV472Q'],['Internship Certificate','Pakistan Agricultural Research Council (PARC)','Aug 2024',''],['Delegate Certificate, 11th International Youth Conference','International Youth Conference (IYC)','May 2025',''],['Certificate of Appreciation, 12th International Youth Conference','International Youth Conference (IYC)','Oct 2025','Hhttps://iycforyouth.org/certificates/iyc-12/attendance.php/generatecertificate?name=ABDULLAH%20ABDULLAH'],['4th International Conference on Bee Pollination and Conservation','MNS University of Agriculture, Multan','20 May 2024','']]],
 ['Microsoft cloud and developer fundamentals',[
 ['Describe Cloud Computing','Microsoft','Jul 2023',''],['Describe Cloud Service Types','Microsoft','Jun 2023',''],['Describe the Benefits of Using Cloud Services','Microsoft','Jul 2023',''],['Microsoft Azure Fundamentals: Describe Cloud Concepts','Microsoft','Jul 2023',''],['Microsoft Security, Compliance, and Identity Fundamentals','Microsoft','Jul 2023',''],['Describe the Authentication Capabilities of Microsoft Entra ID','Microsoft','Jul 2023',''],['Describe the Function and Identity Types of Microsoft Entra ID','Microsoft','Jul 2023',''],['Describe Access Management Capabilities of Microsoft Entra ID','Microsoft','Jul 2023',''],['Describe the Identity Protection and Governance Capabilities of Microsoft Entra','Microsoft','Jul 2023',''],['Build a Bot by Using Teams Toolkit for Visual Studio Code','Microsoft','May 2023',''],['Get Started Building Apps for Microsoft Teams by Using Teams Toolkit','Microsoft','May 2023',''],['Build a Microsoft Teams Tab App by Using Teams Toolkit for Visual Studio Code','Microsoft','Jun 2023',''],['Build and Deploy Apps for Microsoft Teams Using Teams Toolkit','Microsoft','Jun 2023',''],['Add Chat to a Microsoft Teams App Using the Teams JavaScript Client Library','Microsoft','Jun 2023',''],['Deploy a Microsoft Teams App to Azure by Using Teams Toolkit','Microsoft','Jun 2023','']]]],
 skills:[
-['Research and field work',['Entomology','Apiculture','Bee health','Bee venom research','Apitoxin collection','Black Soldier Fly rearing','Insect mass rearing','Waste management','Precision agriculture','Regenerative agriculture','Biodiversity','Plant biology','Field surveys','Scientific writing']],
+['Research and field work',['Entomology','Apiculture','Bee health','Bee venom research','Apitoxin collection','Black Soldier Fly rearing','Insect mass rearing','Waste management','Precision agriculture','Regenerative agriculture','Biodiversity','Plant biology','Field surveys','Pest and disease management','Farmer extension and training','Pesticide management','IoT-enabled farming','Research design','Scientific writing']],
 ['Management and digital tools',['Project management','Agile and Scrum','Stakeholder management','Leadership','Fundraising','Power BI','Microsoft 365 and Power Platform','Google Workspace','Python (CS106A)','Probability for AI (CS109)','Generative AI','Data analysis','EndNote','Statistix 8.1']],
 ['Communication and creativity',['Report writing','Creative writing','Graphic design','Freelancing','SEO','Storytelling in presentations','Networking','Requirements analysis']],
 ['Languages',['Urdu (native)','Punjabi (native)','English (limited working)']]],
@@ -643,6 +706,7 @@ document.querySelectorAll('[data-ic]').forEach(function(e){e.innerHTML=ic(e.data
 ['f1:sprout','f2:briefcase','f3:grad','f4:globe'].forEach(function(x){var p=x.split(':');$('#'+p[0]).innerHTML=ic(p[1]);});
 
 /* hero stats */
+D.stats[3][0]=String(D.cert.reduce(function(n,g){return n+g[1].length;},0));
 var SI=['sprout','wheat','award','book'];
 $('#stats').innerHTML=D.stats.map(function(s,i){var m=/^(\d+)(\+?)$/.exec(s[0]);return '<div class="stat"><span class="si">'+ic(SI[i])+'</span><div><b'+(m?' data-to="'+m[1]+'" data-suf="'+m[2]+'"':'')+'>'+s[0]+'</b><span class="t">'+s[1]+'</span></div></div>';}).join('');
 
@@ -652,7 +716,7 @@ var AW=[
 ['2022','HEC Pakistan Academic Scholarship','Higher Education Commission','Awarded for my B.Sc. (Hons) Agriculture at Bahauddin Zakariya University.','grad'],
 ['2025','Google Career Certificate Scholarship','Aspire Institute × Tech Valley × Grow with Google','Awarded the Google Career Certificate license through Aspire Institute.','award'],
 ['2025','DLSEI Coursera License','HEC Pakistan × Coursera','Six-month digital learning license under the Digital Learning & Skill Enrichment Initiative.','book'],
-['2024','Amal Academy Precareer Fellowship','Amal Academy','Selected from over 5,000 applicants for 150+ hours of business skill training, funded by Stanford University.','award'],
+['2024','Amal Academy Pre-Career Fellowship','Amal Academy','Selected from over 5,000 applicants for 150+ hours of business skill training, funded by Stanford University.','award'],
 ['2026','Royal Entomological Society','Member and presenter','Member since November 2026. Presented my research at the virtual student forum on 1 December 2026.','bug'],
 ['2025','International Youth Conference','12th edition, New York (hybrid)','Delegate and certificate of appreciation, 24–27 September 2025.','globe']
 ];
@@ -668,12 +732,12 @@ $('#projBody').innerHTML=D.proj.map(function(p,i){
 }).join('');
 
 /* education and certificates */
-$('#eduBody').innerHTML=D.edu.map(function(e){return '<article class="bc ec rv"><h3>'+e[0]+'</h3><p class="meta">'+e[1]+'</p><p>'+e[2]+'</p></article>';}).join('');
+$('#eduBody').innerHTML=D.edu.map(function(e){return '<article class="bc ec rv"><h3>'+e[0]+'</h3><p class="meta">'+e[1]+'</p>'+(e[2]?'<p>'+e[2]+'</p>':'')+'</article>';}).join('');
 function curl(c){
   if(!c)return '';var k=c.charAt(0),r=c.slice(1);
-  if(k==='F')return 'https://elearning.fao.org/admin/tool/certificate/index.php?code='+r;
-  if(k==='A')return 'https://www.coursera.org/account/accomplishments/'+(r.indexOf('/')>0?r:'verify/'+r);
-  if(k==='H')return r;
+  if(/^F\w{12}$/.test(c))return 'https://elearning.fao.org/admin/tool/certificate/index.php?code='+r;
+  if(/^Aspecialization\//.test(c)||/^A\w{12}$/.test(c))return 'https://www.coursera.org/account/accomplishments/'+(r.indexOf('/')>0?r:'verify/'+r);
+  if(/^Hhttp/.test(c))return r;
   return 'https://coursera.org/verify/'+c;
 }
 $('#certBody').innerHTML=D.cert.map(function(g,i){
@@ -681,6 +745,7 @@ $('#certBody').innerHTML=D.cert.map(function(g,i){
 }).join('');
 
 /* skills and community */
+$('#certQ').addEventListener('input',function(){var q=this.value.trim().toLowerCase();document.querySelectorAll('details.cg').forEach(function(d){var n=0;d.querySelectorAll('.cl li').forEach(function(li){var m=!q||li.textContent.toLowerCase().indexOf(q)>-1;li.style.display=m?'':'none';if(m)n++;});d.style.display=n?'':'none';if(q)d.open=n>0;});});
 var all=[];D.skills.forEach(function(g){if(g[0]!=='Languages')all=all.concat(g[1]);});
 function mq(id,arr){$(id).innerHTML=arr.map(function(s){return '<span>'+s+'</span>';}).join('');$(id).innerHTML+=$(id).innerHTML;}
 mq('#mq1',all.slice(0,10));mq('#mq2',all.slice(10,20));
@@ -697,7 +762,7 @@ var GAL=[
 ['gallery-11.jpg','Certificate: Google Project Management','Certificates'],['gallery-12.jpg','Royal Entomological Society membership','Certificates']
 ];
 $('#galFl').innerHTML=['All','Research','Field','Events','Certificates'].map(function(c,i){return '<button type="button" data-c="'+c+'"'+(i===0?' class="on"':'')+'>'+c+'</button>';}).join('');
-$('#galGrid').innerHTML=GAL.map(function(g,i){return '<figure class="gt g'+i+' rv" data-c="'+g[2]+'"><div class="ph">'+ic('image')+'<small>images/'+g[0]+'</small></div><img src="images/'+g[0]+'" alt="'+g[1]+'" loading="lazy" onload="this.parentNode.classList.add(\'has\')" onerror="this.remove()"><figcaption>'+g[1]+'</figcaption></figure>';}).join('');
+$('#galGrid').innerHTML=GAL.map(function(g,i){return '<figure class="gt g'+i+' rv" data-c="'+g[2]+'"><div class="ph">'+ic('image')+'<small>images/'+g[0]+'</small></div><img src="images/'+g[0]+'" alt="'+g[1]+'" onload="this.parentNode.classList.add(\'has\')" onerror="this.remove()"><figcaption>'+g[1]+'</figcaption></figure>';}).join('');
 ['x:x','pv:left','nx:right'].forEach(function(x){var p=x.split(':');$('#lb .'+p[0]).innerHTML=ic(p[1]);});
 
 /* Collection drawer: pinned specimens drawn from shared parameters */
@@ -1179,7 +1244,7 @@ function startSeason(){
 }
 function endSeason(){
   if(!game.on)return;game.on=false;
-  var alive={};S.forEach(function(o){if(!o.dead&&!o.pest&&o.tg.length+POL.indexOf(o.name)>-1)alive[o.name]=1;});
+  var alive={};S.forEach(function(o){if(!o.dead&&!o.pest&&(o.tg.length||POL.indexOf(o.name)>-1))alive[o.name]=1;});
   var names=Object.keys(alive),bio=names.length,bonus=bio*18,pen=Math.round(game.sprayT*4),score=Math.max(0,Math.round(game.yield+bonus-pen)),lost=game.crop<=0,stars=lost?0:score>=1250?3:score>=900?2:score>=500?1:0;
   var tips=[];
   if(lost)tips.push('The crop was lost. Check the conditions: crops need warmth, light, water and nutrients as well as pest control.');
@@ -1250,23 +1315,38 @@ function onScroll(){
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 if(!('IntersectionObserver' in window)){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in');});}
 else{
-  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});},{threshold:.08});
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');var rt=e.target;setTimeout(function(){rt.style.transitionDelay='';},1100);ro.unobserve(rt);}});},{threshold:.08});
   document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';ro.observe(el);});
   var links={};document.querySelectorAll('#nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
   var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;Object.keys(links).forEach(function(k){links[k].classList.remove('on');});if(links[e.target.id])links[e.target.id].classList.add('on');});},{rootMargin:'-45% 0px -50% 0px'});
   Object.keys(links).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s);});
   var co=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;co.unobserve(e.target);if(reduce)return;
-    var el=e.target,to=+el.dataset.to,suf=el.dataset.suf||'',t0=null;
+    var el=e.target,to=+el.dataset.to,suf=el.dataset.suf||'',t0=null;el.textContent='0'+suf;
     function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f);}
     requestAnimationFrame(f);});},{threshold:.6});
   document.querySelectorAll('[data-to]').forEach(function(el){co.observe(el);});
 }
+/* text-only CV mode */
+(function(){
+var h=document.documentElement,b=$('#cvBtn'),was=false;
+function openAll(){document.querySelectorAll('details.cg').forEach(function(d){d.open=true;});}
+function set(on,save){h.classList.toggle('cv',on);b.textContent=on?'Full design':'Text-only CV';b.setAttribute('aria-pressed',on?'true':'false');if(on)openAll();if(save){try{localStorage.setItem('cv',on?'1':'0');}catch(e){}window.scrollTo(0,0);}}
+b.addEventListener('click',function(){set(!h.classList.contains('cv'),true);});
+$('#cvPrint').addEventListener('click',function(){window.print();});
+set(h.classList.contains('cv'),false);
+addEventListener('beforeprint',function(){was=h.classList.contains('cv');if(!was){h.classList.add('cv');openAll();}});
+addEventListener('afterprint',function(){if(!was)h.classList.remove('cv');});
+})();
 /* gallery filter */
 document.querySelectorAll('#galFl button').forEach(function(b){b.addEventListener('click',function(){
   document.querySelectorAll('#galFl button').forEach(function(x){x.classList.toggle('on',x===b);});
   document.querySelectorAll('.gt').forEach(function(g){g.classList.toggle('hide',b.dataset.c!=='All'&&g.dataset.c!==b.dataset.c);});
 });});
+addEventListener('load',function(){setTimeout(function(){
+  if(!document.querySelector('.gt.has')){var s=$('#gallery');if(s)s.remove();var a=$('#nav a[href="#gallery"]');if(a)a.remove();return;}
+  document.querySelectorAll('#galFl button').forEach(function(b){if(b.dataset.c!=='All'&&!document.querySelector('.gt.has[data-c="'+b.dataset.c+'"]'))b.remove();});
+},300);});
 /* lightbox with previous and next */
 var lb=$('#lb'),cur=null;
 function items(){return [].slice.call(document.querySelectorAll('.gt.has:not(.hide)'));}
@@ -1278,6 +1358,7 @@ lb.querySelector('.pv').addEventListener('click',function(){go(-1);});
 lb.querySelector('.nx').addEventListener('click',function(){go(1);});
 lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
 lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);});
+document.querySelectorAll('a[href^="http"]').forEach(function(a){a.target='_blank';a.rel='noopener noreferrer';});
 /* copy buttons */
 [['#copy','abdullah_ento@outlook.com','Copy email'],['#copyP','+923084668842','Copy phone']].forEach(function(c){
   var cb=$(c[0]);if(!cb)return;
