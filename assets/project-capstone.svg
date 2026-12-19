@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F4E9D1"/><stop offset="1" stop-color="#D8F3DC"/></linearGradient><filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#1B4332" flood-opacity=".18"/></filter></defs>
+  <rect width="900" height="520" fill="url(#bg)"/>
+  <circle cx="752" cy="96" r="152" fill="#F4A300" opacity=".2"/><path d="M0 408c180-51 298-19 460 25s296 36 440-4v91H0Z" fill="#1B4332" opacity=".9"/>
+  <g transform="translate(142 68)" filter="url(#shadow)">
+    <rect width="340" height="388" rx="24" fill="#FAFAF5" stroke="#1B4332" stroke-opacity=".15" stroke-width="2"/>
+    <rect x="25" y="28" width="290" height="66" rx="13" fill="#1B4332"/>
+    <circle cx="58" cy="61" r="16" fill="#F4A300"/><path d="m51 61 5 5 10-12" fill="none" stroke="#1B4332" stroke-width="3" stroke-linecap="round"/>
+    <text x="88" y="57" fill="#FAFAF5" font-family="Arial,sans-serif" font-size="14" font-weight="700">PILOT LAUNCH</text><text x="88" y="77" fill="#D8F3DC" font-family="Arial,sans-serif" font-size="11">Project plan · restaurant technology</text>
+    <g font-family="Arial,sans-serif" fill="#1F2933"><text x="30" y="138" font-size="12" font-weight="700">MILESTONES</text><text x="30" y="187" font-size="13">Stakeholder alignment</text><text x="30" y="244" font-size="13">Tablet setup &amp; testing</text><text x="30" y="301" font-size="13">Team training</text><text x="30" y="358" font-size="13">Pilot evaluation</text></g>
+    <g fill="#40916C"><circle cx="46" cy="175" r="7"/><circle cx="46" cy="232" r="7"/><circle cx="46" cy="289" r="7"/><circle cx="46" cy="346" r="7"/></g>
+    <path d="M46 182v43m0 14v43m0 14v43" stroke="#A7C6A7" stroke-width="2" stroke-dasharray="4 5"/>
+    <g fill="#F4A300"><rect x="75" y="166" width="203" height="16" rx="8"/><rect x="75" y="223" width="157" height="16" rx="8"/><rect x="75" y="280" width="181" height="16" rx="8"/><rect x="75" y="337" width="129" height="16" rx="8"/></g>
+  </g>
+  <g font-family="Arial,sans-serif" fill="#1B4332"><text x="552" y="246" font-size="15" font-weight="700" letter-spacing="4">GOOGLE PM CAPSTONE</text><text x="552" y="300" font-family="Georgia,serif" font-size="38">From scope to launch</text><text x="552" y="336" font-size="15" opacity=".8">A real-world pilot rollout plan</text></g>
+</svg>

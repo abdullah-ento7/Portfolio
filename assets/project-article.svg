@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#293b30"/><stop offset="1" stop-color="#1B4332"/></linearGradient></defs>
+  <rect width="900" height="520" fill="url(#bg)"/><circle cx="736" cy="133" r="182" fill="#F4A300" opacity=".12"/>
+  <g transform="translate(511 87)">
+    <rect width="293" height="350" rx="16" fill="#FAFAF5"/>
+    <rect x="28" y="29" width="236" height="11" rx="5" fill="#1B4332"/>
+    <rect x="28" y="54" width="182" height="7" rx="3" fill="#C5D8C6"/>
+    <path d="M145 115c-24-33-54-17-47 8 5 18 29 30 47 39 18-9 42-21 47-39 7-25-23-41-47-8Z" fill="#F4A300"/>
+    <g fill="#C8D6C8"><rect x="28" y="194" width="235" height="8" rx="4"/><rect x="28" y="215" width="210" height="8" rx="4"/><rect x="28" y="236" width="228" height="8" rx="4"/><rect x="28" y="257" width="176" height="8" rx="4"/></g>
+    <path d="M28 303h237" stroke="#D8F3DC" stroke-width="2"/><text x="28" y="330" fill="#40916C" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">FIELD NOTES · 2025</text>
+  </g>
+  <g fill="#FAFAF5" font-family="Arial,sans-serif"><text x="70" y="107" font-size="15" letter-spacing="4" fill="#F4A300">PUBLIC WRITING</text><text x="70" y="190" font-family="Georgia,serif" font-size="47">Black Soldier Flies</text><text x="70" y="246" font-family="Georgia,serif" font-size="37">in future agriculture</text><text x="70" y="302" font-size="16" opacity=".76">Turning organic waste into useful resources.</text></g>
+  <path d="M72 354h300" stroke="#F4A300" stroke-width="3"/>
+</svg>
