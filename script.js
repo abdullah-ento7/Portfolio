@@ -125,6 +125,57 @@ function setupProjectFilters() {
 
 function setupCertificationFilters() {
   const buttons = document.querySelectorAll("[data-cert-filter]");
+  const list = document.querySelector(".cert-list");
+  const certificationsData = window.portfolioCertifications || [];
+  const broadCategory = {
+    digital: "agriculture",
+    entomology: "agriculture",
+    conferences: "agriculture",
+    research: "research",
+    microsoft: "technology",
+    ai: "technology",
+    "project-data": "development",
+    leadership: "development"
+  };
+
+  if (list) {
+    list.replaceChildren();
+    certificationsData.forEach((certification) => {
+      const item = document.createElement("li");
+      const category = broadCategory[certification.category] || "technology";
+      item.dataset.certCategory = category;
+
+      const title = certification.url
+        ? Object.assign(document.createElement("a"), {
+            href: certification.url,
+            target: "_blank",
+            rel: "noopener noreferrer"
+          })
+        : document.createElement("strong");
+      title.textContent = certification.title;
+      title.className = certification.url ? "cert-title cert-link" : "cert-title";
+
+      const authority = document.createElement("span");
+      authority.className = "cert-authority";
+      authority.textContent = certification.authority;
+
+      const date = document.createElement("time");
+      date.className = "cert-date";
+      date.textContent = certification.finishedOn
+        ? `${certification.startedOn} – ${certification.finishedOn}`
+        : certification.startedOn;
+
+      item.append(title, authority, date);
+      if (certification.licenseNumber) {
+        const license = document.createElement("span");
+        license.className = "cert-license";
+        license.textContent = `Credential ID: ${certification.licenseNumber}`;
+        item.append(license);
+      }
+      list.append(item);
+    });
+  }
+
   const certifications = document.querySelectorAll(".cert-list [data-cert-category]");
   buttons.forEach((button) => {
     button.addEventListener("click", () => {

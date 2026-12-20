@@ -5,6 +5,7 @@ window.portfolioCertifications = [
     "authority": "Virtual University",
     "startedOn": "Mar 2023",
     "finishedOn": "Dec 2033",
+    "licenseNumber": "FZS6YZGMK",
     "category": "digital"
   },
   {
@@ -13,6 +14,7 @@ window.portfolioCertifications = [
     "authority": "Virtual University",
     "startedOn": "Sep 2023",
     "finishedOn": "Dec 2033",
+    "licenseNumber": "6YPJCCMK5",
     "category": "digital"
   },
   {
