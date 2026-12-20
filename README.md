@@ -1,6 +1,6 @@
 # Abdullah [CONFIRM FULL NAME] — Agricultural Entomology Portfolio
 
-A responsive multi-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes a research portfolio, career timeline, grouped certification tabs, filterable projects, native detail dialogs, a measured-results chart, light/dark themes and an email-app contact form.
+A responsive multi-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes a research portfolio, career timeline, grouped certification tabs, filterable projects, native detail dialogs, a measured-results chart, a light-only theme and an email-app contact form.
 
 ## Pages
 
@@ -34,7 +34,7 @@ There is no build step. Google Fonts, AOS and Chart.js are loaded from CDNs. Con
 
 ## Themes and chart
 
-The theme toggle follows the visitor's system preference on first load and can be changed from the footer. The selection is not saved between visits. Light and dark palette values are CSS custom properties at the top of `style.css`.
+The site uses a light-only theme. Palette values are defined as CSS custom properties at the top of `style.css`.
 
 The bee-venom chart presents only the supplied peak-yield result (0.15 mg at a 45-minute interval); it does not invent or interpolate other measurements.
 

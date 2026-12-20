@@ -473,26 +473,6 @@ function setupSectionTracking() {
   updateFromScroll();
 }
 
-function setupThemeToggle() {
-  const buttons = document.querySelectorAll(".theme-toggle");
-  if (!buttons.length) return;
-
-  const applyTheme = (theme) => {
-    const isDark = theme === "dark";
-    document.documentElement.dataset.theme = isDark ? "dark" : "light";
-    buttons.forEach((button) => button.setAttribute("aria-pressed", String(isDark)));
-    window.dispatchEvent(new Event("themechange"));
-  };
-
-  applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const isDark = document.documentElement.dataset.theme === "dark";
-      applyTheme(isDark ? "light" : "dark");
-    });
-  });
-}
-
 function setupResearchChart() {
   const canvas = document.querySelector("#venomChart");
   if (!canvas) return;
@@ -545,16 +525,6 @@ function setupResearchChart() {
     }
   });
 
-  const updateChartColors = () => {
-    chart.data.datasets[0].backgroundColor = getColor("--projects-sec");
-    chart.data.datasets[0].borderColor = getColor("--projects-sec");
-    chart.options.scales.x.ticks.color = getColor("--muted");
-    chart.options.scales.y.title.color = getColor("--ink");
-    chart.options.scales.y.ticks.color = getColor("--muted");
-    chart.options.scales.y.grid.color = getColor("--chart-grid");
-    chart.update("none");
-  };
-  window.addEventListener("themechange", updateChartColors);
 }
 
 function setupAos() {
@@ -571,6 +541,5 @@ setupCertificationFilters();
 setupDialogs();
 setupContactForm();
 setupSectionTracking();
-setupThemeToggle();
 setupResearchChart();
 setupAos();

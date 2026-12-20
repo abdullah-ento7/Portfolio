@@ -43,45 +43,6 @@
   --wave-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath fill='white' d='M0 34C240 78 430 13 720 34s484 48 720-2v48H0Z'/%3E%3C/svg%3E");
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --paper: #111820;
-  --ink: #F4F6F8;
-  --muted: #BEC7D2;
-  --amber: #FFB07C;
-  --amber-ink: #17233C;
-  --on-accent: #102027;
-  --chart-grid: rgba(244, 246, 248, .18);
-  --hero-sec: #AAB8FF;
-  --hero-tint: #1E2A42;
-  --about-sec: #7BD1D4;
-  --about-tint: #18343A;
-  --research-sec: #BDA7FF;
-  --research-tint: #2A2041;
-  --skills-sec: #75D5CC;
-  --skills-tint: #163734;
-  --projects-sec: #FF9F88;
-  --projects-tint: #3A241F;
-  --articles-sec: #F1A77C;
-  --articles-tint: #37261F;
-  --experience-sec: #C6DB89;
-  --experience-tint: #2A341F;
-  --education-sec: #BCA8FF;
-  --education-tint: #2B2343;
-  --honors-sec: #E0B17D;
-  --honors-tint: #38291D;
-  --certifications-sec: #AABEFF;
-  --certifications-tint: #202B43;
-  --volunteering-sec: #F3A0BA;
-  --volunteering-tint: #3A202C;
-  --recommendations-sec: #C4D0DF;
-  --recommendations-tint: #27313C;
-  --contact-sec: #80D7B5;
-  --contact-tint: #18372C;
-  --footer-sec: #BEC8D4;
-  --footer-tint: #27313C;
-}
-
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body {
@@ -151,7 +112,7 @@ h2 { position: relative; width: fit-content; max-width: 100%; margin: 0 0 2rem; 
 h2::after { position: absolute; bottom: 0; left: 0; width: 3.3rem; height: 4px; border-radius: 4px; background: var(--sec, var(--recommendations-sec)); content: ""; }
 h3 { margin-top: 0; font-size: 1.28rem; line-height: 1.25; }
 p { color: var(--ink); }
-.section a:not(.button) { color: var(--sec); }
+.section a:not(.button):not(.text-button) { color: var(--sec); }
 .hero { min-height: min(760px, calc(100svh - 72px)); display: flex; align-items: center; padding-block: 4rem 6rem; }
 .hero-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .75fr); align-items: center; gap: clamp(2.5rem, 7vw, 7rem); }
 .hero-content { padding-block: 2rem; }
@@ -168,8 +129,6 @@ p { color: var(--ink); }
 .contact-form .button-primary:hover { border-color: var(--sec); background: var(--sec); color: var(--on-accent); }
 .button-outline { background: transparent; }
 .button-outline:hover { background: var(--sec-tint); color: var(--sec); }
-.theme-toggle { min-height: 44px; border: 1px solid var(--sec); border-radius: 999px; padding: .45rem .8rem; background: var(--paper); color: var(--sec); font-size: .8rem; font-weight: 650; }
-.theme-toggle[aria-pressed="true"] { background: var(--sec); color: var(--on-accent); }
 button:active, .button:active { transform: translateY(1px) scale(.98); }
 a:active { opacity: .75; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 1.25rem; margin-top: 1.75rem; }
@@ -203,7 +162,8 @@ a:active { opacity: .75; }
 .project-card-media { width: 100%; height: 220px; margin: 1rem 0 .25rem; border-radius: 6px; object-fit: cover; object-position: center; }
 .project-featured .project-card-media { height: 100%; min-height: 280px; margin: 0; }
 .badge-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
-.text-button { border: 0; padding: .35rem 0; background: transparent; color: var(--sec); font-weight: 700; text-decoration: underline; text-underline-offset: .22em; }
+.text-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; margin: .25rem .4rem .25rem 0; border: 1px solid var(--sec); border-radius: 4px; padding: .55rem .9rem; background: var(--sec); color: var(--on-accent); font-weight: 700; line-height: 1.3; text-decoration: none; transition: background-color .2s, color .2s, transform .2s; }
+.text-button:hover { background: var(--sec-tint); color: var(--sec); }
 .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .article-card { display: flex; min-height: 215px; flex-direction: column; align-items: flex-start; }
 .article-card h3 { flex: 1; }
