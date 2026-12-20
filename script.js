@@ -285,20 +285,6 @@ function setupContactForm() {
   });
 }
 
-function setupThemeToggle() {
-  const toggle = document.querySelector(".theme-toggle");
-  if (!toggle) return;
-
-  toggle.addEventListener("click", () => {
-    const isDark = document.documentElement.dataset.theme === "dark";
-    document.documentElement.dataset.theme = isDark ? "light" : "dark";
-    toggle.setAttribute("aria-pressed", String(!isDark));
-    toggle.setAttribute("aria-label", isDark ? "Enable dark mode" : "Enable light mode");
-    toggle.textContent = isDark ? "Dark mode" : "Light mode";
-    updateChartColors();
-  });
-}
-
 function setupSectionTracking() {
   const sections = [...document.querySelectorAll("[data-section]")];
   const dots = [...document.querySelectorAll(".dot-navigation a")];
@@ -429,7 +415,6 @@ setupProjectFilters();
 setupCertificationFilters();
 setupDialogs();
 setupContactForm();
-setupThemeToggle();
 setupChart();
 setupSectionTracking();
 setupAos();
