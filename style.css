@@ -222,6 +222,16 @@ p { color: var(--ink); }
 .dot-navigation a:focus-visible { outline-color: var(--dot-sec); }
 .publication-card i, .dialog-inner i { font-family: var(--font-mono); }
 
+#recommendations [data-aos],
+#contact [data-aos],
+#recommendations,
+#contact,
+#siteFooter {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+
 @media (max-width: 1000px) {
   .header-inner { gap: .7rem; }
   .nav-list { gap: .8rem; }
