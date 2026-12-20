@@ -1,6 +1,6 @@
 # Abdullah [CONFIRM FULL NAME] — Agricultural Entomology Portfolio
 
-A responsive multi-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes a research portfolio, career timeline, grouped certification tabs, filterable projects, native detail dialogs, a measured-results chart, a light-only theme and an email-app contact form.
+A responsive multi-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes research and project case studies, a career timeline, grouped certification tabs, filterable projects, native detail dialogs, a light-only theme and a contact form that prepares an email in the visitor's email app.
 
 ## Pages
 
@@ -29,12 +29,16 @@ There is no build step. Google Fonts and AOS are loaded from CDNs. Content remai
 - **Projects and timeline:** Keep the details in `research-work.html` and `experience-growth.html` current.
 - **Articles:** Add the newspaper name, publication date and original article URLs.
 - **Certifications:** The 86 supplied credential records, award dates and available verification links are in `assets/portfolio-certifications.js`. Update those records when certificates change; only use real verification URLs.
-- **Contact form:** The form prepares a message in the visitor's default email app using the configured recipient. The website does not receive or send the message; visitors must review and send it from their email app. Automatic delivery requires a server-side form service.
+- **Contact form:** The form validates fields in the browser and prepares a message in the visitor's default email app using the configured recipient. The website does not receive or send the message; visitors must review and send it from their email app. Automatic delivery requires a server-side form service.
 - **Open Graph / social sharing:** Update the absolute site URL in the Open Graph metadata in all five HTML pages if the deployment domain changes. The current URL is `https://abdullahento.vercel.app`.
 
 ## Theme
 
 The site uses a light-only theme. Palette values are defined as CSS custom properties at the top of `style.css`.
+
+## Security
+
+See [SECURITY.md](./SECURITY.md) for the site's data handling and vulnerability reporting policy.
 
 ## Deploy
 
