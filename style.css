@@ -245,7 +245,11 @@ p { color: var(--ink); }
 .cert-license { color: var(--muted); font-size: .78rem; overflow-wrap: anywhere; }
 .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
 .contact-list { display: grid; gap: .55rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.contact-list li, .contact-list a { display: flex; align-items: center; gap: .65rem; }
 .contact-list a { color: var(--sec); font-weight: 600; }
+.contact-icon { width: 1.25rem; height: 1.25rem; flex: 0 0 1.25rem; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+.contact-icon-mark { fill: currentColor; stroke: var(--paper); stroke-width: 1.1; }
+.contact-icon-location { color: var(--sec); }
 .contact-form { display: grid; gap: .55rem; border: 1px solid var(--sec); border-top: 4px solid var(--sec); border-radius: 8px; padding: 1.4rem; background: var(--paper); }
 .contact-form label { margin-top: .35rem; color: var(--ink); font-weight: 650; }
 .contact-form input, .contact-form textarea { width: 100%; border: 1px solid var(--sec); border-radius: 4px; padding: .7rem; background: var(--paper); color: var(--ink); }
