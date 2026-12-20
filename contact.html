@@ -71,7 +71,7 @@
             <li><svg class="contact-icon contact-icon-location" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Dunyapur, Lodhran, Pakistan</li>
           </ul>
         </div>
-        <form class="contact-form" action="mailto:abdullah_ento@outlook.com" method="post" enctype="text/plain">
+        <form class="contact-form" method="post" data-recipient="abdullah_ento@outlook.com">
           <label for="name">Name</label>
           <input id="name" name="name" autocomplete="name" required>
           <label for="email">Email</label>
@@ -79,7 +79,7 @@
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="5" required></textarea>
           <button class="button button-primary" type="submit">Send message</button>
-          <p class="form-note">Submitting opens your email app with the message ready to send.</p>
+          <p class="form-note">Your message is prepared in your email app, not sent through this website. Review and send it from your email app.</p>
           <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>

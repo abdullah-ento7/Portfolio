@@ -411,11 +411,8 @@ function setupContactForm() {
   if (!(form instanceof HTMLFormElement) || !status) return;
 
   form.addEventListener("submit", (event) => {
-    const action = form.getAttribute("action") || "";
-    if (!action.toLowerCase().startsWith("mailto:")) return;
-
     event.preventDefault();
-    const recipient = action.slice("mailto:".length).trim();
+    const recipient = form.dataset.recipient?.trim() || "";
     if (!recipient) {
       status.textContent = "The contact email address is not configured.";
       return;
@@ -473,60 +470,6 @@ function setupSectionTracking() {
   updateFromScroll();
 }
 
-function setupResearchChart() {
-  const canvas = document.querySelector("#venomChart");
-  if (!canvas) return;
-
-  const status = document.querySelector("#chartStatus");
-  if (typeof Chart === "undefined") {
-    if (status) status.textContent = "The interactive chart could not load. The measured peak was 0.15 mg at a 45-minute interval.";
-    return;
-  }
-
-  const getColor = (property) => getComputedStyle(document.documentElement).getPropertyValue(property).trim();
-  const chart = new Chart(canvas, {
-    type: "bar",
-    data: {
-      labels: ["45-minute interval"],
-      datasets: [{
-        label: "Peak venom yield",
-        data: [0.15],
-        backgroundColor: getColor("--projects-sec"),
-        borderColor: getColor("--projects-sec"),
-        borderWidth: 1,
-        borderRadius: 6
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      animation: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { duration: 400 },
-      plugins: {
-        legend: { display: false },
-        tooltip: { callbacks: { label: (context) => `${context.parsed.y.toFixed(2)} mg` } }
-      },
-      scales: {
-        x: {
-          ticks: { color: getColor("--muted") },
-          grid: { display: false }
-        },
-        y: {
-          beginAtZero: true,
-          max: 0.2,
-          title: { display: true, text: "Yield (mg)", color: getColor("--ink") },
-          ticks: {
-            stepSize: 0.05,
-            color: getColor("--muted"),
-            callback: (value) => `${Number(value).toFixed(2)} mg`
-          },
-          grid: { color: getColor("--chart-grid") }
-        }
-      }
-    }
-  });
-
-}
-
 function setupAos() {
   if (!window.AOS || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.documentElement.classList.add("aos-enabled");
@@ -541,5 +484,4 @@ setupCertificationFilters();
 setupDialogs();
 setupContactForm();
 setupSectionTracking();
-setupResearchChart();
 setupAos();
