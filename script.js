@@ -263,7 +263,7 @@ function setupDialogs() {
     button.addEventListener("click", () => {
       const heading = articleDetails[button.dataset.article];
       if (!heading) return;
-      openDialog("[NEWSPAPER NAME] | [DATE]", heading, [
+      openDialog("Kisan Baithak", heading, [
         ["Objective", "[PLACEHOLDER]"],
         ["Description", "[PLACEHOLDER]"],
         ["Methodology", "[PLACEHOLDER]"],
