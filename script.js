@@ -10,11 +10,14 @@ const roleLines = [
 const projectDetails = {
   bee: {
     eyebrow: "NARC, Islamabad · 2024",
-    title: "Bee Venom: Collection and Effect on Honeybees",
+    title: "Bee Venom: Their Collection and Uses",
     body: [
-      ["Objectives", "Find the best collection interval for maximum yield with low mortality; study bee behaviour."],
-      ["Innovation", "Electric stimulation instead of manual extraction."],
-      ["Outcome", "Peak yield 0.15 mg at 45-minute intervals; 5–15 bees lost."]
+      ["Objectives", "Determine optimal bee-venom collection intervals for high yield and low mortality, while studying honeybee behavioural responses to improve collection methods."],
+      ["Methodological Advancement", "Moved from traditional manual extraction to electric stimulation, reducing harm to bees and improving venom harvesting efficiency."],
+      ["Ethical Considerations", "Balance increased venom production with colony welfare and respond to concerns about bee population decline and honeybee health."],
+      ["Outcomes", "Established an electric-stimulation protocol with maximum observed yield of 0.15 mg at 45-minute intervals and 5–15 bees lost."],
+      ["Sustainable Practice", "Promote humane harvesting that protects bee health while supporting the growing therapeutic and cosmetic demand for apitoxin."],
+      ["Research Contribution", "Improve understanding of the physiological effects of venom collection and provide a foundation for future extraction studies that preserve colony vitality."]
     ]
   },
   waste: {
@@ -55,9 +58,33 @@ const projectDetails = {
 };
 
 const articleDetails = {
-  digital: "Digital Agriculture in Today's Scenario",
-  frost: "Frost and Agriculture in Winter",
-  apitoxin: "Apitoxin and Importance of Bees for Environment"
+  digital: [
+    "Digital Agriculture in Today's Scenario",
+    [
+      ["Objective", "Explore how digital technologies are transforming agriculture, making farming practices more efficient, sustainable, and adaptive to modern challenges."],
+      ["Description", "The article highlights the role of digital tools and technologies in contemporary agriculture, including precision farming, IoT-based monitoring systems, data analytics, drones, AI, and sensors."],
+      ["Methodology", "Examines recent advances in digital agriculture; analyzes case studies where digital tools improved productivity and reduced costs; and reviews technology adoption challenges and solutions for small and large farms."],
+      ["Outcome", "Increases awareness of digital farming tools, supporting improved yields, reduced waste, and more sustainable, efficient crop management."]
+    ]
+  ],
+  frost: [
+    "Frost and Agriculture in Winter",
+    [
+      ["Objective", "Inform farmers about the impact of frost on winter crops and provide practical strategies to protect crops during harsh winter conditions."],
+      ["Description", "The article discusses frost formation, crop damage, the physiological effects of cold conditions, and the importance of proactive frost management."],
+      ["Methodology", "Explains frost formation and its effects on crops; recommends mulching, careful irrigation timing, and frost-resistant varieties; and reviews case studies of successful frost management."],
+      ["Outcome", "Helps farmers protect winter crops, reduce losses, and build greater resilience and consistency in crop production."]
+    ]
+  ],
+  apitoxin: [
+    "Apitoxin and Importance of Bees for Environment",
+    [
+      ["Objective", "Educate readers about the ecological significance of bees and the potential health and economic benefits of apitoxin."],
+      ["Description", "The article explores bees' role in pollination, biodiversity, food production, and the medicinal and economic potential of bee venom."],
+      ["Methodology", "Discusses pollination and its impact on crop yields; presents scientific insights into apitoxin and its medicinal applications; and examines environmental threats to bee populations."],
+      ["Outcome", "Promotes understanding of bees' critical role in environmental health and agriculture while encouraging bee conservation and responsible interest in apitoxin."]
+    ]
+  ]
 };
 
 let venomChart = null;
@@ -135,7 +162,11 @@ function setupProjectFilters() {
 function setupCertificationFilters() {
   const buttons = document.querySelectorAll("[data-cert-filter]");
   const list = document.querySelector(".cert-list");
-  const certificationsData = window.portfolioCertifications || [];
+  const certificationsData = [...(window.portfolioCertifications || [])].sort((a, b) => {
+    const dateA = Date.parse(a.startedOn);
+    const dateB = Date.parse(b.startedOn);
+    return (Number.isNaN(dateB) ? 0 : dateB) - (Number.isNaN(dateA) ? 0 : dateA);
+  });
   const classifyCertification = (certification) => {
     const title = certification.title.toLowerCase();
     const sourceCategory = certification.category;
@@ -261,15 +292,9 @@ function setupDialogs() {
 
   document.querySelectorAll("[data-article]").forEach((button) => {
     button.addEventListener("click", () => {
-      const heading = articleDetails[button.dataset.article];
-      if (!heading) return;
-      openDialog("Kisan Baithak", heading, [
-        ["Objective", "[PLACEHOLDER]"],
-        ["Description", "[PLACEHOLDER]"],
-        ["Methodology", "[PLACEHOLDER]"],
-        ["Outcome", "[PLACEHOLDER]"],
-        ["Full text", "[Paste the full text of this article here.]"]
-      ], button);
+      const article = articleDetails[button.dataset.article];
+      if (!article) return;
+      openDialog("Kisan Baithak", article[0], article[1], button);
     });
   });
 
