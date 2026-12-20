@@ -312,35 +312,12 @@ function setupContactForm() {
 
 function setupSectionTracking() {
   const sections = [...document.querySelectorAll("[data-section]")];
-  const dots = [...document.querySelectorAll(".dot-navigation a")];
-  const navLinks = [...document.querySelectorAll(".nav-list a")];
   if (!sections.length) return;
-
-  sections.forEach((section) => {
-    const accent = getComputedStyle(section).getPropertyValue("--sec").trim();
-    const dot = dots.find((link) => link.hash === `#${section.id}`);
-    if (dot) dot.style.setProperty("--dot-sec", accent);
-  });
 
   function setCurrentSection(section) {
     if (!section) return;
     const accent = getComputedStyle(section).getPropertyValue("--sec").trim();
     document.documentElement.style.setProperty("--active-sec", accent);
-    dots.forEach((link) => {
-      if (link.hash === `#${section.id}`) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
-
-    const sectionIndex = sections.indexOf(section);
-    const nearestNavLink = navLinks
-      .map((link) => ({ link, index: sections.findIndex((item) => `#${item.id}` === link.hash) }))
-      .filter((entry) => entry.index >= 0 && entry.index <= sectionIndex)
-      .sort((a, b) => b.index - a.index)[0]?.link;
-
-    navLinks.forEach((link) => {
-      if (link === nearestNavLink) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    });
   }
 
   function updateFromScroll() {

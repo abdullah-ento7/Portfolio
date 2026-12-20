@@ -1,10 +1,18 @@
 # Abdullah [CONFIRM FULL NAME] — Agricultural Entomology Portfolio
 
-A responsive single-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes a research portfolio, career timeline, grouped certifications, filterable projects, native detail dialogs, an accessible Chart.js sample chart and a Formspree-ready contact form.
+A responsive multi-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes a research portfolio, career timeline, grouped certifications, filterable projects, native detail dialogs, an accessible Chart.js sample chart and a Formspree-ready contact form.
+
+## Pages
+
+- `index.html` — Home
+- `about.html` — About, research interests and skills
+- `portfolio.html` — Projects and articles
+- `career.html` — Experience and education
+- `more.html` — Honors, certifications, volunteering, recommendations and contact
 
 ## Run locally
 
-Open `index.html` in a browser, or start a static server from the project directory:
+Start a static server from the project directory so page-to-page navigation and local assets work consistently:
 
 ```sh
 npx serve .
@@ -15,9 +23,9 @@ There is no build step. Google Fonts, AOS, Lucide icons and Chart.js are loaded 
 ## Personalize before publishing
 
 - **Name, degree and location:** Confirm the full name and Multan location, then replace `[CONFIRM FULL NAME]`, `[CONFIRM]` and `[ADD FIELD]`.
-- **Portrait:** Replace `assets/profile-placeholder.svg` with a personal photograph and update both image alt texts in `index.html`.
-- **CV and recommendation letters:** Add the PDFs under `assets/` and replace the bracketed filenames in `index.html`.
-- **Contact and social profiles:** Replace `[EMAIL]`, `[LINKEDIN_USERNAME]`, and the other profile URL placeholders with working destinations.
+- **Portrait:** Replace `assets/profile-placeholder.svg` with a personal photograph and update the image alt text in `index.html`.
+- **CV and recommendation letters:** Add the PDFs under `assets/` and update their links on the relevant page.
+- **Contact and social profiles:** Update the contact links on `more.html` with the correct destinations.
 - **Projects and timeline:** Add the marked project tools/details and the Jugnoo Foods & Beverages internship description. The other experience and project facts are based on the supplied information.
 - **Articles:** Add the newspaper name, publication date and original article URLs.
 - **Certifications:** The 86 supplied credential records, award dates and available verification links are in `assets/portfolio-certifications.js`. Update those records when certificates change; only use real verification URLs.
