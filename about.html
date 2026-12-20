@@ -5,14 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Abdullah's About page: agricultural entomology, applied research, apiculture, and sustainable farming.">
   <title>Abdullah | About | Agricultural Entomology</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abdullah | About | Agricultural Entomology">
+  <meta property="og:description" content="Education, honors, languages, and a background in agricultural entomology and applied research.">
+  <meta property="og:url" content="https://abdullahento.vercel.app/about.html">
+  <meta property="og:image" content="https://abdullahento.vercel.app/assets/profile-picture.webp">
+  <meta property="og:image:alt" content="Portrait of Abdullah">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
-  <script src="assets/portfolio-certifications.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -35,19 +40,20 @@
   </header>
 
   <main id="main">
+    <h1 class="visually-hidden">About Abdullah</h1>
     <section class="section section-muted" id="about" data-section="about" aria-labelledby="about-title">
       <div class="container" data-aos="fade-up">
         <p class="eyebrow">01 / About</p>
         <h2 id="about-title">A closer look at agriculture and insects</h2>
         <div class="about-grid">
           <div class="prose">
-            <p>Agriculture graduate specialising in entomology, with hands-on experience in insect-based waste management, apiculture and sustainable farming. Worked on bee venom (apitoxin) collection at the Honeybee Research Institute, NARC, and on Black Soldier Fly waste bioconversion at BZU, achieving 60–80% waste volume reduction.</p>
-            <p>Founded Agri-Connect to empower 50+ farmers. Top 5% of Aspire Leaders Program alumni. Now an agriculture extension intern in Lodhran.</p>
+            <p>Agriculture graduate specialising in entomology, with hands-on experience in insect-based waste management, apiculture and sustainable farming. Researched bee-venom (apitoxin) collection at the Honeybee Research Institute, NARC, and Black Soldier Fly waste bioconversion at BZU, producing protein and fertiliser while reducing waste volume by 60–80%.</p>
+            <p>Founded and consulted for Agri-Connect, empowering 50+ farmers with digital tools and improving crop-yield efficiency by 20%. Now an intern with the Department of Agriculture (Extension) in Lodhran, working in Makhdoom Aali circle, Tehsil Dunyapur. Also ranked among the top 5% of Aspire Leaders Program alumni.</p>
           </div>
           <div class="stat-grid" aria-label="Portfolio highlights">
-            <div class="stat"><strong>80+</strong><span>Certifications</span></div>
-            <div class="stat"><strong>50+</strong><span>Farmers empowered</span></div>
-            <div class="stat"><strong>60–80%</strong><span>Waste reduced</span></div>
+            <div class="stat"><strong data-counter="86">86</strong><span>Certifications</span></div>
+            <div class="stat"><strong data-counter="50" data-counter-suffix="+">50+</strong><span>Farmers empowered</span></div>
+            <div class="stat"><strong data-counter="60" data-counter-end="80" data-counter-suffix="%">60–80%</strong><span>Waste reduced</span></div>
           </div>
         </div>
       </div>
@@ -69,7 +75,7 @@
                   <h3>B.Sc. (Hons) Agriculture</h3>
                   <p class="education-institution">Major in Entomology · Bahauddin Zakariya University (BZU), Multan, Pakistan</p>
                 </div>
-                <span class="education-mark" aria-hidden="true"><img src="assets/images/bzu%20logo.png" alt=""></span>
+                <span class="education-mark" aria-hidden="true"><img src="assets/images/bzu%20logo.png" alt="" loading="lazy" decoding="async"></span>
               </div>
               <p>Research in insect-based waste management, bee health and apitoxin productivity, with plant-health studies and practical insect collection, mass-rearing and community campaigns.</p>
               <div class="education-actions">
@@ -102,7 +108,7 @@
                   <h3>Aspire Leaders Program &amp; AI-Integrated Leadership Program</h3>
                   <p class="education-institution">Aspire Institute · Online · 2025</p>
                 </div>
-                <span class="education-mark" aria-hidden="true"><img src="assets/images/aspire%20logo.png" alt=""></span>
+                <span class="education-mark" aria-hidden="true"><img src="assets/images/aspire%20logo.png" alt="" loading="lazy" decoding="async"></span>
               </div>
               <p>Global leadership projects and youth-led collaboration; recognised among the <strong>top 5% of alumni</strong>.</p>
               <div class="education-actions">
@@ -117,7 +123,7 @@
                   <h3>Pre-Career Fellowship</h3>
                   <p class="education-institution">Amal Academy · Lahore</p>
                 </div>
-                <span class="education-mark" aria-hidden="true"><img src="assets/images/amal%20academy.png" alt=""></span>
+                <span class="education-mark" aria-hidden="true"><img src="assets/images/amal%20academy.png" alt="" loading="lazy" decoding="async"></span>
               </div>
               <p>Selected from <strong>3,000+ applicants</strong> and completed <strong>150+ hours</strong> of practical professional-skills training.</p>
               <div class="education-actions">
@@ -161,6 +167,7 @@
       <div class="footer-inner">
         <p>Abdullah · Agricultural Entomology</p>
         <a href="#main">Back to top ↑</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">Dark mode</button>
       </div>
     </div>
   </footer>

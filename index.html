@@ -5,14 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Abdullah's Home page: agricultural entomology, applied research, apiculture, and sustainable farming.">
   <title>Abdullah | Home | Agricultural Entomology</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abdullah | Home | Agricultural Entomology">
+  <meta property="og:description" content="Agricultural entomology, applied research, apiculture, and sustainable farming.">
+  <meta property="og:url" content="https://abdullahento.vercel.app/">
+  <meta property="og:image" content="https://abdullahento.vercel.app/assets/profile-picture.webp">
+  <meta property="og:image:alt" content="Portrait of Abdullah">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
   <script src="https://unpkg.com/aos@2.3.4/dist/aos.js" defer></script>
-  <script src="assets/portfolio-certifications.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 <body>
@@ -40,7 +45,7 @@
         <div class="hero-content" data-aos="fade-up">
           <p class="eyebrow">01 / Agricultural Entomology</p>
           <h1 id="hero-title">Field insight.<br>Scientific purpose.</h1>
-          <p class="typed-line" aria-label="Agricultural Entomologist; Bee Venom and Apiculture Researcher; Insect-Based Waste Innovator; Agriculture Extension Graduate Intern">
+          <p class="typed-line" aria-label="Agricultural Entomologist; Bee Venom and Apiculture Researcher; Insect-Based Waste Innovator; Agriculture Extension Intern">
             <span id="typedText">Agricultural Entomologist</span><span class="cursor" aria-hidden="true">|</span>
           </p>
           <p class="hero-intro">I study insects to solve real agricultural problems—from healthier pollinators and stronger pest management to circular waste systems that support farming communities.</p>
@@ -55,7 +60,7 @@
           </div>
         </div>
         <div class="hero-portrait" data-aos="fade-up" data-aos-delay="120">
-          <img src="assets/profile-picture.png" alt="Portrait of Abdullah">
+          <img src="assets/profile-picture.webp" alt="Portrait of Abdullah" loading="eager" fetchpriority="high" decoding="async">
           <span class="float-chip float-chip-one">50+ Farmers empowered</span>
           <span class="float-chip float-chip-two">60–80% Waste reduced</span>
           <span class="float-chip float-chip-three">Circular Research</span>
@@ -74,9 +79,9 @@
             <a class="button button-outline" href="about.html#about">More about me</a>
           </div>
           <div class="stat-grid" aria-label="Portfolio highlights">
-            <div class="stat"><strong>80+</strong><span>Certifications</span></div>
-            <div class="stat"><strong>50+</strong><span>Farmers empowered</span></div>
-            <div class="stat"><strong>60–80%</strong><span>Waste reduced</span></div>
+            <div class="stat"><strong data-counter="86">86</strong><span>Certifications</span></div>
+            <div class="stat"><strong data-counter="50" data-counter-suffix="+">50+</strong><span>Farmers empowered</span></div>
+            <div class="stat"><strong data-counter="60" data-counter-end="80" data-counter-suffix="%">60–80%</strong><span>Waste reduced</span></div>
           </div>
         </div>
       </div>
@@ -88,14 +93,14 @@
         <h2 id="featured-project-title">Bee venom research</h2>
         <article class="project-card project-featured" data-project-category="research">
           <div class="project-card-top">
-            <p class="eyebrow">NARC, Islamabad · 2024</p>
+            <p class="eyebrow">Honeybee Research Institute, NARC, Islamabad · Summer 2024</p>
             <h3>Bee Venom: Collection and Effect on Honeybees</h3>
-            <p>Investigated venom collection intervals, bee behaviour, and colony welfare, advancing electric stimulation as a more efficient and humane alternative to manual extraction.</p>
-            <div class="badge-row"><span>0.15 mg</span><span>45 min</span><span>5–15 bees</span></div>
+            <p>Optimised an electric-stimulation collection interval for high venom yield and low bee mortality, with recommendations for honeybee health monitoring and apitoxin commercialisation.</p>
+            <div class="badge-row"><span>0.15 mg peak yield</span><span>45 min interval</span><span>5–15 bees lost</span></div>
             <button class="text-button project-open" type="button" data-project="bee">View project details</button>
             <a class="text-button" href="research-work.html#projects">Explore research and work</a>
           </div>
-          <img class="project-card-media" src="assets/images/beevenom-project.jpg" alt="Bee venom research at NARC">
+          <img class="project-card-media" src="assets/images/beevenom-project.jpg" alt="Bee venom research at NARC" loading="lazy" decoding="async">
         </article>
       </div>
     </section>
@@ -122,6 +127,7 @@
       <div class="footer-inner">
         <p>Abdullah · Agricultural Entomology</p>
         <a href="#main">Back to top ↑</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false">Dark mode</button>
       </div>
     </div>
   </footer>

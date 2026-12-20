@@ -4,37 +4,39 @@ const roleLines = [
   "Agricultural Entomologist",
   "Bee Venom and Apiculture Researcher",
   "Insect-Based Waste Innovator",
-  "Agriculture Extension Graduate Intern"
+  "Agriculture Extension Intern"
 ];
 
 const projectDetails = {
   bee: {
-    eyebrow: "NARC, Islamabad · 2024",
-    title: "Bee Venom: Their Collection and Uses",
+    eyebrow: "Honeybee Research Institute, NARC, Islamabad · Summer 2024",
+    title: "Bee Venom: Collection and Effect on Honeybees",
     body: [
-      ["Objectives", "Determine optimal bee-venom collection intervals for high yield and low mortality, while studying honeybee behavioural responses to improve collection methods."],
-      ["Methodological Advancement", "Moved from traditional manual extraction to electric stimulation, reducing harm to bees and improving venom harvesting efficiency."],
-      ["Ethical Considerations", "Balance increased venom production with colony welfare and respond to concerns about bee population decline and honeybee health."],
-      ["Outcomes", "Established an electric-stimulation protocol with maximum observed yield of 0.15 mg at 45-minute intervals and 5–15 bees lost."],
-      ["Sustainable Practice", "Promote humane harvesting that protects bee health while supporting the growing therapeutic and cosmetic demand for apitoxin."],
-      ["Research Contribution", "Improve understanding of the physiological effects of venom collection and provide a foundation for future extraction studies that preserve colony vitality."]
+      ["Objectives", "Identify a collection interval that delivers high venom yield with low bee mortality, and study honeybee behaviour during collection to improve methods."],
+      ["Innovation", "Replaced traditional manual extraction with electric stimulation, a more efficient and less harmful method that balances venom output with colony welfare amid concerns about bee decline."],
+      ["Outcomes", "Established an electric-stimulation protocol with a peak yield of 0.15 mg at 45-minute intervals and only 5–15 bees lost."],
+      ["Honeybee health", "Developed recommendations for monitoring honeybee health during venom collection."],
+      ["Commercialisation", "Drafted strategies for apitoxin applications in therapeutic and cosmetic industries."],
+      ["Tools and methods", "Electric stimulation collector, Apis mellifera colonies, bee-venom apparatus, and safety tools."]
     ]
   },
   waste: {
-    eyebrow: "BZU · Nov 2024–Jun 2025",
-    title: "Domestic Waste Management, Protein and Fertilizer Production",
+    eyebrow: "BZU Insect Ecology Lab · Nov 2024–Jul 2025",
+    title: "Domestic Waste Management, Protein and Fertiliser Production",
     body: [
-      ["Method", "Black Soldier Fly waste bioconversion."],
-      ["Outcome", "60–80% waste volume reduction."]
+      ["Objective", "Convert domestic organic waste into useful products using Black Soldier Fly (Hermetia illucens)."],
+      ["Method", "Processed 5–10 kg of household waste daily through insect-based bioconversion."],
+      ["Results", "Reduced waste volume by 60–80% and produced sustainable insect protein and organic fertiliser for agriculture."],
+      ["Tools", "Black Soldier Fly colony, rearing units, and safety apparatus."]
     ]
   },
   agri: {
-    eyebrow: "2024–25",
+    eyebrow: "Founder and Consultant · Sep 2024–Mar 2025",
     title: "Agri-Connect: Empowering the Farmers of Pakistan",
     body: [
-      ["Leadership", "Led 8+ team members."],
-      ["Reach", "50+ farmers given digital tools."],
-      ["Outcome", "20% better yield efficiency."]
+      ["Objective", "Help small farmers access markets and share ideas and challenges."],
+      ["Method", "Founded and consulted on the initiative, leading a team of 8+ members to provide farmers with digital tools for sustainable practices."],
+      ["Results", "Empowered 50+ farmers and improved crop-yield efficiency by 20%."]
     ]
   },
   "bsf-forum": {
@@ -42,7 +44,7 @@ const projectDetails = {
     title: "Black Soldier Fly Bioconversion",
     body: [
       ["Presentation", "Shared applied research on insect-based domestic waste management."],
-      ["Focus", "Organic waste reduction, protein recovery, and insect-derived fertilizer."],
+      ["Focus", "Organic waste reduction, protein recovery, and insect-derived fertiliser."],
       ["Impact", "Highlighted a circular approach to waste management and sustainable agriculture."]
     ]
   }
@@ -54,7 +56,7 @@ const articleDetails = {
     [
       ["Objective", "Explore how digital technologies are transforming agriculture, making farming practices more efficient, sustainable, and adaptive to modern challenges."],
       ["Description", "The article highlights the role of digital tools and technologies in contemporary agriculture, including precision farming, IoT-based monitoring systems, data analytics, drones, AI, and sensors."],
-      ["Methodology", "Examines recent advances in digital agriculture; analyzes case studies where digital tools improved productivity and reduced costs; and reviews technology adoption challenges and solutions for small and large farms."],
+      ["Methodology", "Examines recent advances in digital agriculture; analyses case studies where digital tools improved productivity and reduced costs; and reviews technology adoption challenges and solutions for small and large farms."],
       ["Outcome", "Increases awareness of digital farming tools, supporting improved yields, reduced waste, and more sustainable, efficient crop management."]
     ]
   ],
@@ -77,8 +79,6 @@ const articleDetails = {
     ]
   ]
 };
-
-let venomChart = null;
 
 function startTyping() {
   const target = document.querySelector("#typedText");
@@ -113,22 +113,97 @@ function startTyping() {
   window.setTimeout(type, 1700);
 }
 
+function setupCounters() {
+  const counters = [...document.querySelectorAll("[data-counter]")];
+  if (!counters.length) return;
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const duration = 1100;
+
+  const render = (counter, progress) => {
+    const start = Number(counter.dataset.counter);
+    const end = Number(counter.dataset.counterEnd);
+    const suffix = counter.dataset.counterSuffix || "";
+    const primary = Math.floor(start * progress);
+    const range = Number.isFinite(end) ? `–${Math.floor(end * progress)}` : "";
+    counter.textContent = `${primary}${range}${suffix}`;
+  };
+
+  const animate = (counter) => {
+    if (counter.dataset.counterAnimated === "true") return;
+    counter.dataset.counterAnimated = "true";
+    if (reducedMotion) return;
+
+    let startedAt;
+    const frame = (now) => {
+      startedAt ??= now;
+      const progress = Math.min((now - startedAt) / duration, 1);
+      render(counter, 1 - (1 - progress) ** 3);
+      if (progress < 1) window.requestAnimationFrame(frame);
+    };
+    window.requestAnimationFrame(frame);
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        animate(entry.target);
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.35 });
+    counters.forEach((counter) => observer.observe(counter));
+  } else {
+    counters.forEach(animate);
+  }
+}
+
 function setupNavigation() {
   const toggle = document.querySelector(".menu-toggle");
   const nav = document.querySelector("#primaryNav");
-  if (!toggle || !nav) return;
+  const navContainer = toggle?.closest("nav");
+  if (!toggle || !nav || !navContainer) return;
+
+  const menuLinks = [...nav.querySelectorAll("a[href]")];
+  const isMobile = () => window.matchMedia("(max-width: 760px)").matches;
+  const setOpen = (open, restoreFocus = false) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "Close" : "Menu";
+    nav.classList.toggle("is-open", open);
+    if (open) menuLinks[0]?.focus();
+    else if (restoreFocus) toggle.focus();
+  };
 
   toggle.addEventListener("click", () => {
-    const isOpen = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!isOpen));
-    nav.classList.toggle("is-open", !isOpen);
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
   });
-
   nav.addEventListener("click", (event) => {
     if (event.target instanceof HTMLAnchorElement) {
-      toggle.setAttribute("aria-expanded", "false");
-      nav.classList.remove("is-open");
+      setOpen(false);
     }
+  });
+  navContainer.addEventListener("keydown", (event) => {
+    if (toggle.getAttribute("aria-expanded") !== "true" || !isMobile()) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false, true);
+      return;
+    }
+    if (event.key !== "Tab") return;
+
+    const focusable = [toggle, ...menuLinks];
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (!isMobile() && toggle.getAttribute("aria-expanded") === "true") setOpen(false);
   });
 }
 
@@ -153,7 +228,13 @@ function setupProjectFilters() {
 function setupCertificationFilters() {
   const buttons = document.querySelectorAll("[data-cert-filter]");
   const list = document.querySelector(".cert-list");
-  const certificationsData = [...(window.portfolioCertifications || [])].sort((a, b) => {
+  if (!buttons.length) return;
+  if (!list) throw new Error("Certification filters need a certification list.");
+  if (!Array.isArray(window.portfolioCertifications)) {
+    throw new Error("Certification data did not load.");
+  }
+
+  const certificationsData = [...window.portfolioCertifications].sort((a, b) => {
     const dateA = Date.parse(a.startedOn);
     const dateB = Date.parse(b.startedOn);
     return (Number.isNaN(dateB) ? 0 : dateB) - (Number.isNaN(dateA) ? 0 : dateA);
@@ -228,20 +309,49 @@ function setupCertificationFilters() {
     });
   }
 
-  const certifications = document.querySelectorAll(".cert-list [data-cert-category]");
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.dataset.certFilter;
-      buttons.forEach((item) => {
-        const selected = item === button;
-        item.classList.toggle("is-active", selected);
-        item.setAttribute("aria-pressed", String(selected));
-      });
-      certifications.forEach((certification) => {
-        certification.hidden = filter !== "all" && certification.dataset.certCategory !== filter;
-      });
+  const certifications = [...list.querySelectorAll("[data-cert-category]")];
+  const activateTab = (button) => {
+    const filter = button.dataset.certFilter;
+    buttons.forEach((item) => {
+      const selected = item === button;
+      item.classList.toggle("is-active", selected);
+      item.setAttribute("aria-selected", String(selected));
+      item.tabIndex = selected ? 0 : -1;
+    });
+    list.setAttribute("aria-labelledby", button.id);
+    certifications.forEach((certification) => {
+      certification.hidden = filter !== "all" && certification.dataset.certCategory !== filter;
+    });
+  };
+
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => activateTab(button));
+    button.addEventListener("keydown", (event) => {
+      let nextIndex;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % buttons.length;
+      else if (event.key === "ArrowLeft") nextIndex = (index - 1 + buttons.length) % buttons.length;
+      else if (event.key === "Home") nextIndex = 0;
+      else if (event.key === "End") nextIndex = buttons.length - 1;
+      else return;
+      event.preventDefault();
+      buttons[nextIndex].focus();
+      buttons[nextIndex].click();
     });
   });
+}
+
+function appendScientificText(target, text) {
+  const scientificName = /\b(Apis mellifera|Hermetia illucens)\b/g;
+  let start = 0;
+  let match;
+  while ((match = scientificName.exec(text)) !== null) {
+    target.append(document.createTextNode(text.slice(start, match.index)));
+    const emphasis = document.createElement("em");
+    emphasis.textContent = match[0];
+    target.append(emphasis);
+    start = match.index + match[0].length;
+  }
+  target.append(document.createTextNode(text.slice(start)));
 }
 
 function setupDialogs() {
@@ -267,7 +377,7 @@ function setupDialogs() {
       const subheading = document.createElement("h3");
       const paragraph = document.createElement("p");
       subheading.textContent = sectionTitle;
-      paragraph.textContent = content;
+      appendScientificText(paragraph, content);
       section.append(subheading, paragraph);
       body.append(section);
     });
@@ -363,72 +473,104 @@ function setupSectionTracking() {
   updateFromScroll();
 }
 
+function setupThemeToggle() {
+  const buttons = document.querySelectorAll(".theme-toggle");
+  if (!buttons.length) return;
+
+  const applyTheme = (theme) => {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    buttons.forEach((button) => button.setAttribute("aria-pressed", String(isDark)));
+    window.dispatchEvent(new Event("themechange"));
+  };
+
+  applyTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const isDark = document.documentElement.dataset.theme === "dark";
+      applyTheme(isDark ? "light" : "dark");
+    });
+  });
+}
+
+function setupResearchChart() {
+  const canvas = document.querySelector("#venomChart");
+  if (!canvas) return;
+
+  const status = document.querySelector("#chartStatus");
+  if (typeof Chart === "undefined") {
+    if (status) status.textContent = "The interactive chart could not load. The measured peak was 0.15 mg at a 45-minute interval.";
+    return;
+  }
+
+  const getColor = (property) => getComputedStyle(document.documentElement).getPropertyValue(property).trim();
+  const chart = new Chart(canvas, {
+    type: "bar",
+    data: {
+      labels: ["45-minute interval"],
+      datasets: [{
+        label: "Peak venom yield",
+        data: [0.15],
+        backgroundColor: getColor("--projects-sec"),
+        borderColor: getColor("--projects-sec"),
+        borderWidth: 1,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? false : { duration: 400 },
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: (context) => `${context.parsed.y.toFixed(2)} mg` } }
+      },
+      scales: {
+        x: {
+          ticks: { color: getColor("--muted") },
+          grid: { display: false }
+        },
+        y: {
+          beginAtZero: true,
+          max: 0.2,
+          title: { display: true, text: "Yield (mg)", color: getColor("--ink") },
+          ticks: {
+            stepSize: 0.05,
+            color: getColor("--muted"),
+            callback: (value) => `${Number(value).toFixed(2)} mg`
+          },
+          grid: { color: getColor("--chart-grid") }
+        }
+      }
+    }
+  });
+
+  const updateChartColors = () => {
+    chart.data.datasets[0].backgroundColor = getColor("--projects-sec");
+    chart.data.datasets[0].borderColor = getColor("--projects-sec");
+    chart.options.scales.x.ticks.color = getColor("--muted");
+    chart.options.scales.y.title.color = getColor("--ink");
+    chart.options.scales.y.ticks.color = getColor("--muted");
+    chart.options.scales.y.grid.color = getColor("--chart-grid");
+    chart.update("none");
+  };
+  window.addEventListener("themechange", updateChartColors);
+}
+
 function setupAos() {
   if (!window.AOS || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.documentElement.classList.add("aos-enabled");
   window.AOS.init({ once: true, duration: 700, offset: 70, easing: "ease-out-cubic" });
 }
 
-function updateChartColors() {
-  if (!venomChart) return;
-  const section = document.querySelector("#venomChart")?.closest("[data-section]");
-  if (!section) return;
-  const styles = getComputedStyle(section);
-  const accent = styles.getPropertyValue("--sec").trim();
-  const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
-
-  venomChart.data.datasets[0].backgroundColor = accent;
-  venomChart.data.datasets[0].borderColor = accent;
-  venomChart.options.plugins.legend.labels.color = ink;
-  venomChart.options.scales.x.ticks.color = ink;
-  venomChart.options.scales.x.title.color = ink;
-  venomChart.options.scales.y.ticks.color = ink;
-  venomChart.options.scales.y.title.color = ink;
-  venomChart.update("none");
-}
-
-function setupChart() {
-  const canvas = document.querySelector("#venomChart");
-  if (!(canvas instanceof HTMLCanvasElement) || typeof window.Chart !== "function") return;
-  const section = canvas.closest("[data-section]");
-  if (!section) return;
-  const styles = getComputedStyle(section);
-  const accent = styles.getPropertyValue("--sec").trim();
-  const ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
-
-  venomChart = new window.Chart(canvas, {
-    type: "bar",
-    data: {
-      labels: ["Sample 1", "Sample 2", "Sample 3", "Sample 4"],
-      datasets: [{
-        label: "Sample venom yield (mg) — replace with real data",
-        data: [0.06, 0.11, 0.15, 0.09],
-        backgroundColor: accent,
-        borderColor: accent,
-        borderWidth: 1
-      }]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: true,
-      plugins: {
-        legend: { display: true, labels: { color: ink } },
-        tooltip: { callbacks: { label: (context) => `${context.parsed.y} mg (sample data)` } }
-      },
-      scales: {
-        x: { title: { display: true, text: "Sample", color: ink }, ticks: { color: ink } },
-        y: { beginAtZero: true, title: { display: true, text: "Yield (mg)", color: ink }, ticks: { color: ink } }
-      }
-    }
-  });
-}
-
 startTyping();
+setupCounters();
 setupNavigation();
 setupProjectFilters();
 setupCertificationFilters();
 setupDialogs();
 setupContactForm();
-setupChart();
 setupSectionTracking();
+setupThemeToggle();
+setupResearchChart();
 setupAos();
