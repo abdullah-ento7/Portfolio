@@ -42,6 +42,15 @@ const projectDetails = {
       ["Design", "Nine cultivars tested in a randomized complete block design."],
       ["Outcome", "Significant varietal differences found."]
     ]
+  },
+  "bsf-forum": {
+    eyebrow: "Royal Entomological Society · Virtual Student Forum · 1 Dec 2026",
+    title: "Black Soldier Fly Bioconversion",
+    body: [
+      ["Presentation", "Shared applied research on insect-based domestic waste management."],
+      ["Focus", "Organic waste reduction, protein recovery, and insect-derived fertilizer."],
+      ["Impact", "Highlighted a circular approach to waste management and sustainable agriculture."]
+    ]
   }
 };
 
