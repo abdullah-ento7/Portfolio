@@ -4,7 +4,7 @@ const roleLines = [
   "Agricultural Entomologist",
   "Bee Venom and Apiculture Researcher",
   "Insect-Based Waste Innovator",
-  "Agriculture Extension Intern"
+  "Agriculture Extension Graduate Intern"
 ];
 
 const projectDetails = {
@@ -18,7 +18,7 @@ const projectDetails = {
     ]
   },
   waste: {
-    eyebrow: "BZU · Nov 2024–Jul 2025",
+    eyebrow: "BZU · Nov 2024–Jun 2025",
     title: "Domestic Waste Management, Protein and Fertilizer Production",
     body: [
       ["Method", "Black Soldier Fly waste bioconversion."],
@@ -127,22 +127,43 @@ function setupCertificationFilters() {
   const buttons = document.querySelectorAll("[data-cert-filter]");
   const list = document.querySelector(".cert-list");
   const certificationsData = window.portfolioCertifications || [];
-  const broadCategory = {
-    digital: "agriculture",
-    entomology: "agriculture",
-    conferences: "agriculture",
-    research: "research",
-    microsoft: "technology",
-    ai: "technology",
-    "project-data": "development",
-    leadership: "development"
+  const classifyCertification = (certification) => {
+    const title = certification.title.toLowerCase();
+    const sourceCategory = certification.category;
+
+    if (sourceCategory === "conferences") return "conferences";
+    if (sourceCategory === "leadership") {
+      if (/ai integrated leadership|fellowship|resilience|compassion|professional emails/i.test(certification.title)) return "leadership";
+      return "leadership";
+    }
+    if (sourceCategory === "research") return "research";
+
+    if (/cloud computing|microsoft entra|azure|microsoft 365|power platform|power bi|copilot|microsoft word|microsoft excel|microsoft powerpoint/i.test(title)) {
+      return /build|deploy|add chat|bot|app|teams tab|teams toolkit/i.test(title) ? "development" : "technology";
+    }
+    if (/build|deploy|app|software|code in place|generative ai application/i.test(title)) return "development";
+    if (/artificial intelligence| ai |ai for|explore ai|probability for ai|job search with ai/i.test(title)) return "technology";
+
+    if (/project|agile|product management/i.test(title)) return "development";
+    if (/data|research|statistics|statistical|inquiry|web of science/i.test(title)) return "research";
+
+    if (/plant|agricultur|crop|pest|pesticide|insect|bee|biology|biodiversity|ecology|evolution|dengue|disease|farming|fao|parc|regenerative|land management/i.test(title)) return "agriculture";
+
+    if (/fellowship|career|resilience|professional|leadership|youth|english for/i.test(title)) return "leadership";
+    if (/seo|freelancing|creative writing|digital/i.test(title)) return "development";
+    if (sourceCategory === "entomology") return "agriculture";
+    if (sourceCategory === "project-data") return "research";
+    if (sourceCategory === "ai") return "technology";
+    if (sourceCategory === "microsoft") return "technology";
+    if (sourceCategory === "digital") return "development";
+    return "technology";
   };
 
   if (list) {
     list.replaceChildren();
     certificationsData.forEach((certification) => {
       const item = document.createElement("li");
-      const category = broadCategory[certification.category] || "technology";
+      const category = classifyCertification(certification);
       item.dataset.certCategory = category;
 
       const title = certification.url
