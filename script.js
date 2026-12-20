@@ -37,15 +37,6 @@ const projectDetails = {
       ["Outcome", "20% better yield efficiency."]
     ]
   },
-  mango: {
-    eyebrow: "Field study · Tandojam",
-    title: "Mango Leaf Miner Resistance Screening",
-    body: [
-      ["Study", "Screening mango cultivars for resistance to mango leaf miner."],
-      ["Design", "Nine cultivars tested in a randomized complete block design."],
-      ["Outcome", "Significant varietal differences found."]
-    ]
-  },
   "bsf-forum": {
     eyebrow: "Royal Entomological Society · Virtual Student Forum · 1 Dec 2026",
     title: "Black Soldier Fly Bioconversion",

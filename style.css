@@ -15,8 +15,6 @@
   --skills-tint: #E5F5F4;
   --projects-sec: #C84E35;
   --projects-tint: #FFF0EA;
-  --publication-sec: #A14B78;
-  --publication-tint: #FAEDF4;
   --articles-sec: #A34F2D;
   --articles-tint: #FBEDE4;
   --experience-sec: #5C7A21;
@@ -93,8 +91,7 @@ button { cursor: pointer; }
 [data-section="about"] { --sec: var(--about-sec); --sec-tint: var(--about-tint); --divider-bg: var(--paper); }
 [data-section="research"] { --sec: var(--research-sec); --sec-tint: var(--research-tint); --divider-bg: var(--skills-tint); }
 [data-section="skills"] { --sec: var(--skills-sec); --sec-tint: var(--skills-tint); --divider-bg: var(--paper); }
-[data-section="projects"] { --sec: var(--projects-sec); --sec-tint: var(--projects-tint); --divider-bg: var(--publication-tint); }
-[data-section="publication"] { --sec: var(--publication-sec); --sec-tint: var(--publication-tint); --divider-bg: var(--paper); }
+[data-section="projects"] { --sec: var(--projects-sec); --sec-tint: var(--projects-tint); --divider-bg: var(--articles-tint); }
 [data-section="articles"] { --sec: var(--articles-sec); --sec-tint: var(--articles-tint); --divider-bg: var(--experience-tint); }
 [data-section="experience"] { --sec: var(--experience-sec); --sec-tint: var(--experience-tint); --divider-bg: var(--paper); }
 [data-section="education"] { --sec: var(--education-sec); --sec-tint: var(--education-tint); --divider-bg: var(--honors-tint); }
@@ -152,11 +149,11 @@ p { color: var(--ink); }
 .filter-button, .cert-filter { border: 1px solid var(--sec); border-radius: 999px; padding: .5rem .9rem; background: var(--paper); color: var(--sec); font-size: .85rem; font-weight: 650; }
 .filter-button:hover, .cert-filter:hover, .filter-button.is-active, .cert-filter.is-active { background: var(--sec); color: var(--on-accent); }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: stretch; }
-.project-card, .article-card, .info-card, .publication-card { border: 1px solid var(--sec); border-top: 4px solid var(--sec); border-radius: 8px; padding: 1.35rem; background: var(--paper); transition: transform .2s ease, box-shadow .2s ease; }
-.project-card:hover, .article-card:hover, .info-card:hover, .publication-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px color-mix(in srgb, var(--ink) 10%, transparent); }
+.project-card, .article-card, .info-card { border: 1px solid var(--sec); border-top: 4px solid var(--sec); border-radius: 8px; padding: 1.35rem; background: var(--paper); transition: transform .2s ease, box-shadow .2s ease; }
+.project-card:hover, .article-card:hover, .info-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px color-mix(in srgb, var(--ink) 10%, transparent); }
 .project-card[hidden] { display: none; }
-.project-card h3, .article-card h3, .info-card h3, .publication-card h3 { margin: .25rem 0 .7rem; font-size: 1.3rem; }
-.project-card p:not(.eyebrow), .article-card p:not(.eyebrow), .info-card p, .publication-card p { color: var(--ink); }
+.project-card h3, .article-card h3, .info-card h3 { margin: .25rem 0 .7rem; font-size: 1.3rem; }
+.project-card p:not(.eyebrow), .article-card p:not(.eyebrow), .info-card p { color: var(--ink); }
 .project-card > .eyebrow, .project-card-top .eyebrow, .article-card .eyebrow { font-size: .65rem; }
 .project-featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.05fr .95fr; gap: 1.5rem; }
 .project-card-media { width: 100%; height: 220px; margin: 1rem 0 .25rem; border-radius: 6px; object-fit: cover; object-position: center; }
@@ -167,7 +164,6 @@ p { color: var(--ink); }
 .chart-title { margin: 0 0 .6rem; font-weight: 700; }
 .chart-wrap canvas { max-height: 230px; }
 .placeholder-note { color: var(--ink); font: 500 .78rem/1.6 var(--font-mono); }
-.publication-card { padding: 1.5rem; }
 .article-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .article-card { display: flex; min-height: 215px; flex-direction: column; align-items: flex-start; }
 .article-card h3 { flex: 1; }
@@ -220,7 +216,6 @@ p { color: var(--ink); }
 .dot-navigation a::before { width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; background: var(--paper); content: ""; transition: width .2s ease, height .2s ease, background-color .2s ease; }
 .dot-navigation a:hover::before, .dot-navigation a[aria-current="location"]::before { width: 12px; height: 12px; background: currentColor; }
 .dot-navigation a:focus-visible { outline-color: var(--dot-sec); }
-.publication-card i, .dialog-inner i { font-family: var(--font-mono); }
 
 #recommendations [data-aos],
 #contact [data-aos],

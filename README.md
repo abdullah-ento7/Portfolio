@@ -1,6 +1,6 @@
 # Abdullah [CONFIRM FULL NAME] — Agricultural Entomology Portfolio
 
-A responsive single-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes a research portfolio, publication details, career timeline, grouped certifications, in-memory dark-mode toggle, filterable projects, native detail dialogs, an accessible Chart.js sample chart and a Formspree-ready contact form.
+A responsive single-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes a research portfolio, career timeline, grouped certifications, filterable projects, native detail dialogs, an accessible Chart.js sample chart and a Formspree-ready contact form.
 
 ## Run locally
 
@@ -19,7 +19,6 @@ There is no build step. Google Fonts, AOS, Lucide icons and Chart.js are loaded 
 - **CV and recommendation letters:** Add the PDFs under `assets/` and replace the bracketed filenames in `index.html`.
 - **Contact and social profiles:** Replace `[EMAIL]`, `[LINKEDIN_USERNAME]`, and the other profile URL placeholders with working destinations.
 - **Projects and timeline:** Add the marked project tools/details and the Jugnoo Foods & Beverages internship description. The other experience and project facts are based on the supplied information.
-- **Publication:** Add the co-author names. The paper link is the supplied publication URL.
 - **Articles:** Add the newspaper name, publication date and original article URLs.
 - **Certifications:** The 86 supplied credential records, award dates and available verification links are in `assets/portfolio-certifications.js`. Update those records when certificates change; only use real verification URLs.
 - **Chart:** Values are explicitly sample data. Replace the labels and dataset in `initChart()` with real measurements and remove the sample-data note only after verification.
