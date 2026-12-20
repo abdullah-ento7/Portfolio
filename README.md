@@ -1,4 +1,4 @@
-# Abdullah [CONFIRM FULL NAME] — Agricultural Entomology Portfolio
+# Abdullah: Agricultural Entomology Portfolio
 
 A responsive multi-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes research and project case studies, a career timeline, grouped certification tabs, filterable projects, native detail dialogs, a light-only theme and a contact form that prepares an email in the visitor's email app.
 
