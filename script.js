@@ -301,12 +301,24 @@ function setupContactForm() {
   if (!(form instanceof HTMLFormElement) || !status) return;
 
   form.addEventListener("submit", (event) => {
-    if (form.action.includes("[PLACEHOLDER]")) {
-      event.preventDefault();
-      status.textContent = "Formspree endpoint is a placeholder. Replace it before submitting.";
-    } else {
-      status.textContent = "Submitting your message.";
+    const action = form.getAttribute("action") || "";
+    if (!action.toLowerCase().startsWith("mailto:")) return;
+
+    event.preventDefault();
+    const recipient = action.slice("mailto:".length).trim();
+    if (!recipient) {
+      status.textContent = "The contact email address is not configured.";
+      return;
     }
+
+    const values = new FormData(form);
+    const name = String(values.get("name") || "").trim();
+    const email = String(values.get("email") || "").trim();
+    const message = String(values.get("message") || "").trim();
+    const subject = `Portfolio message from ${name}`;
+    const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    status.textContent = "Your email app should open with the message ready to send.";
   });
 }
 
