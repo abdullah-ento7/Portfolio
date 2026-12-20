@@ -1,0 +1,19 @@
+{
+  "redirects": [
+    {
+      "source": "/portfolio.html",
+      "destination": "/research-work.html",
+      "permanent": true
+    },
+    {
+      "source": "/career.html",
+      "destination": "/experience-growth.html",
+      "permanent": true
+    },
+    {
+      "source": "/more.html",
+      "destination": "/contact.html",
+      "permanent": true
+    }
+  ]
+}
