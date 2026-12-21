@@ -223,6 +223,7 @@ a:active { opacity: .75; }
 .contact-form input:focus, .contact-form textarea:focus, button:focus-visible, a:focus-visible { outline: 3px solid var(--sec, var(--hero-sec)); outline-offset: 3px; }
 .contact-form textarea { resize: vertical; }
 .contact-form .button { justify-self: start; margin-top: .5rem; }
+.contact-form .h-captcha { margin-top: .5rem; }
 .form-note, .form-status { min-height: 1.4em; margin: .1rem 0; font-size: .8rem; }
 .site-footer { padding: 2rem 0; }
 .footer-inner { gap: 1rem; }

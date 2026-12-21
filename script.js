@@ -406,26 +406,45 @@ function setupDialogs() {
 }
 
 function setupContactForm() {
-  const form = document.querySelector(".contact-form");
+  const form = document.querySelector("#form");
   const status = document.querySelector("#formStatus");
-  if (!(form instanceof HTMLFormElement) || !status) return;
+  const submitBtn = form?.querySelector('button[type="submit"]');
+  if (!(form instanceof HTMLFormElement) || !status || !(submitBtn instanceof HTMLButtonElement)) return;
 
-  form.addEventListener("submit", (event) => {
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    const recipient = form.dataset.recipient?.trim() || "";
-    if (!recipient) {
-      status.textContent = "The contact email address is not configured.";
+    const formData = new FormData(form);
+    if (!formData.get("h-captcha-response")) {
+      status.textContent = "Please complete the human verification before sending.";
       return;
     }
 
-    const values = new FormData(form);
-    const name = String(values.get("name") || "").trim();
-    const email = String(values.get("email") || "").trim();
-    const message = String(values.get("message") || "").trim();
-    const subject = `Portfolio message from ${name}`;
-    const body = `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
-    window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = "Your email app should open with the message ready to send.";
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = "Sending...";
+    submitBtn.disabled = true;
+    status.textContent = "";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: formData
+      });
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        status.textContent = data.message || "Your message could not be sent. Please try again.";
+        return;
+      }
+
+      form.reset();
+      window.hcaptcha?.reset();
+      status.textContent = "Success! Your message has been sent.";
+    } catch (error) {
+      status.textContent = "Something went wrong while sending your message. Please try again.";
+    } finally {
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
   });
 }
 

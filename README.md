@@ -1,6 +1,6 @@
 # Abdullah: Agricultural Entomology Portfolio
 
-A responsive multi-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes research and project case studies, a career timeline, grouped certification tabs, filterable projects, native detail dialogs, a light-only theme and a contact form that prepares an email in the visitor's email app.
+A responsive multi-page portfolio built with semantic HTML, CSS and vanilla JavaScript. It includes research and project case studies, a career timeline, grouped certification tabs, filterable projects, native detail dialogs, a light-only theme and a Web3Forms contact form protected by hCaptcha.
 
 ## Pages
 
@@ -25,11 +25,11 @@ There is no build step. Google Fonts and AOS are loaded from CDNs. Content remai
 - **Name, degree and location:** Confirm the full name and Multan location, then replace `[CONFIRM FULL NAME]`, `[CONFIRM]` and `[ADD FIELD]`.
 - **Portrait:** Replace `assets/profile-picture.webp` with a personal photograph and update its alt text and Open Graph image references in the HTML pages.
 - **CV and recommendation letters:** Add the PDFs under `assets/` and update their links on the relevant page.
-- **Contact and social profiles:** Update the contact links and the form's `data-recipient` on `contact.html` with the correct destinations.
+- **Contact and social profiles:** Update the contact links on `contact.html` with the correct destinations. The contact form uses the Web3Forms access key configured in its hidden `access_key` field.
 - **Projects and timeline:** Keep the details in `research-work.html` and `experience-growth.html` current.
 - **Articles:** Add the newspaper name, publication date and original article URLs.
 - **Certifications:** The 86 supplied credential records, award dates and available verification links are in `assets/portfolio-certifications.js`. Update those records when certificates change; only use real verification URLs.
-- **Contact form:** The form validates fields in the browser and prepares a message in the visitor's default email app using the configured recipient. The website does not receive or send the message; visitors must review and send it from their email app. Automatic delivery requires a server-side form service.
+- **Contact form:** Messages are submitted to Web3Forms and delivered to the email address configured for the access key. hCaptcha is included; enable hCaptcha for the form in the Web3Forms dashboard. The access key is intended for use in public-facing forms, but can be regenerated from the dashboard if needed.
 - **Open Graph / social sharing:** Update the absolute site URL in the Open Graph metadata in all five HTML pages if the deployment domain changes. The current URL is `https://abdullahento.vercel.app`.
 
 ## Theme
