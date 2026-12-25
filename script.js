@@ -171,7 +171,6 @@ function setupNavigation() {
   const isMobile = () => window.matchMedia("(max-width: 760px)").matches;
   const setOpen = (open, restoreFocus = false) => {
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Close" : "Explore";
     toggle.setAttribute("aria-label", open ? "Close site navigation" : "Open site navigation");
     nav.classList.toggle("is-open", open);
     if (open) menuLinks[0]?.focus();
