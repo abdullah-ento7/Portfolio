@@ -468,8 +468,34 @@ function setupContactForm() {
   });
 }
 
+function setupEmptySections() {
+  document.querySelectorAll("main > section").forEach((section) => {
+    const container = section.querySelector(".container");
+    if (!container) {
+      section.hidden = true;
+      return;
+    }
+
+    const textWalker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+    let hasContent = false;
+    while (textWalker.nextNode()) {
+      const textNode = textWalker.currentNode;
+      if (textNode.parentElement?.closest(".eyebrow, h1, h2, h3, h4, .filter-row")) continue;
+      if (textNode.textContent.trim()) {
+        hasContent = true;
+        break;
+      }
+    }
+    if (!hasContent) {
+      hasContent = [...container.querySelectorAll("img, input:not([type='hidden']), textarea, select, iframe, video")]
+        .some((element) => element.tagName !== "IMG" || Boolean(element.getAttribute("alt")?.trim()));
+    }
+    section.hidden = !hasContent;
+  });
+}
+
 function setupSectionTracking() {
-  const sections = [...document.querySelectorAll("[data-section]")];
+  const sections = [...document.querySelectorAll("[data-section]:not([hidden])")];
   if (!sections.length) return;
 
   function setCurrentSection(section) {
@@ -522,5 +548,6 @@ setupProjectFilters();
 setupCertificationFilters();
 setupDialogs();
 setupContactForm();
+setupEmptySections();
 setupSectionTracking();
 setupAos();

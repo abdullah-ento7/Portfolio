@@ -82,6 +82,7 @@ button, input, textarea { font: inherit; }
 .menu-toggle:hover { color: var(--active-sec, var(--hero-sec)); }
 .menu-toggle[aria-expanded="true"]::before { border-block-color: transparent; background: linear-gradient(45deg, transparent 46%, currentColor 47% 53%, transparent 54%), linear-gradient(-45deg, transparent 46%, currentColor 47% 53%, transparent 54%); transform: rotate(90deg); }
 .section, .site-footer { position: relative; isolation: isolate; overflow: clip; }
+.section[hidden] { display: none !important; }
 :root:not(.aos-enabled) [data-aos] { transform: none !important; opacity: 1 !important; }
 .section { padding: clamp(4.5rem, 9vw, 7.5rem) 0; background: var(--paper); }
 .section-muted { background: var(--sec-tint); }
@@ -261,6 +262,10 @@ a:active { opacity: .75; }
   .float-chip-one { left: -1.5rem; }
   .float-chip-two { right: -1.4rem; }
 }
+@media (max-width: 900px) {
+  .article-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+}
 @media (max-width: 760px) {
   .header-inner { position: relative; }
   .menu-toggle { display: inline-block; }
@@ -268,7 +273,7 @@ a:active { opacity: .75; }
   .nav-list.is-open { visibility: visible; opacity: 1; pointer-events: auto; transform: translateY(0); }
   .nav-list a { padding: .65rem .15rem; font-size: .9rem; }
   .nav-list a::after { bottom: .35rem; right: auto; width: 2rem; }
-  .hero-layout, .about-grid, .contact-grid, .project-featured { grid-template-columns: 1fr; }
+  .hero-layout, .about-grid, .project-featured { grid-template-columns: 1fr; }
   .hero { min-height: 0; padding-block: 3.5rem 5rem; }
   .hero-portrait { width: min(75%, 350px); }
   .hero-portrait img { aspect-ratio: 4 / 4.5; }
@@ -294,7 +299,7 @@ a:active { opacity: .75; }
   .education-card-heading { gap: .65rem; }
   .education-card-heading h3 { font-size: 1.28rem; }
   .education-mark { width: 48px; height: 48px; }
-  .project-grid, .simple-grid, .cert-list { grid-template-columns: 1fr; }
+  .project-grid, .simple-grid, .cert-list, .article-grid { grid-template-columns: 1fr; }
   .project-featured { grid-column: auto; }
   .hero-portrait { width: min(78%, 300px); }
   .float-chip { padding: .45rem .65rem; font-size: .67rem; }
