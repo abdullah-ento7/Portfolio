@@ -508,10 +508,6 @@ function setupSectionTracking() {
     const marker = (document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0) + 32;
     const current = sections.filter((section) => section.getBoundingClientRect().top <= marker).at(-1);
     setCurrentSection(current || sections[0]);
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
-    const progressBar = document.querySelector("#scrollProgress");
-    if (progressBar) progressBar.style.width = `${progress * 100}%`;
   }
 
   if ("IntersectionObserver" in window) {
@@ -535,6 +531,13 @@ function setupSectionTracking() {
   updateFromScroll();
 }
 
+function setupFooter() {
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll("[data-current-year]").forEach((element) => {
+    element.textContent = year;
+  });
+}
+
 function setupAos() {
   if (!window.AOS || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   document.documentElement.classList.add("aos-enabled");
@@ -550,4 +553,5 @@ setupDialogs();
 setupContactForm();
 setupEmptySections();
 setupSectionTracking();
+setupFooter();
 setupAos();
