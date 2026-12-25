@@ -4,7 +4,7 @@ window.portfolioCertifications = [
     "url": "https://digiskills.pk/verify",
     "authority": "Virtual University",
     "startedOn": "Mar 2023",
-    "finishedOn": "Dec 2033",
+    "finishedOn": "",
     "licenseNumber": "FZS6YZGMK",
     "category": "digital"
   },
@@ -13,7 +13,7 @@ window.portfolioCertifications = [
     "url": "https://digiskills.pk/verify",
     "authority": "Virtual University",
     "startedOn": "Sep 2023",
-    "finishedOn": "Dec 2033",
+    "finishedOn": "",
     "licenseNumber": "6YPJCCMK5",
     "category": "digital"
   },
@@ -22,7 +22,7 @@ window.portfolioCertifications = [
     "url": "https://coursera.org/verify/4RJWTJMV472Q",
     "authority": "Coursera",
     "startedOn": "Jul 2023",
-    "finishedOn": "Dec 2033",
+    "finishedOn": "",
     "category": "digital"
   },
   {

@@ -132,7 +132,10 @@ function setupCounters() {
   const animate = (counter) => {
     if (counter.dataset.counterAnimated === "true") return;
     counter.dataset.counterAnimated = "true";
-    if (reducedMotion) return;
+    if (reducedMotion) {
+      render(counter, 1);
+      return;
+    }
 
     let startedAt;
     const frame = (now) => {
@@ -168,7 +171,8 @@ function setupNavigation() {
   const isMobile = () => window.matchMedia("(max-width: 760px)").matches;
   const setOpen = (open, restoreFocus = false) => {
     toggle.setAttribute("aria-expanded", String(open));
-    toggle.textContent = open ? "Close" : "Menu";
+    toggle.textContent = open ? "Close" : "Explore";
+    toggle.setAttribute("aria-label", open ? "Close site navigation" : "Open site navigation");
     nav.classList.toggle("is-open", open);
     if (open) menuLinks[0]?.focus();
     else if (restoreFocus) toggle.focus();
@@ -181,6 +185,10 @@ function setupNavigation() {
     if (event.target instanceof HTMLAnchorElement) {
       setOpen(false);
     }
+  });
+  document.addEventListener("click", (event) => {
+    if (!isMobile() || toggle.getAttribute("aria-expanded") !== "true") return;
+    if (!navContainer.contains(event.target)) setOpen(false);
   });
   navContainer.addEventListener("keydown", (event) => {
     if (toggle.getAttribute("aria-expanded") !== "true" || !isMobile()) return;
@@ -229,15 +237,22 @@ function setupCertificationFilters() {
   const buttons = document.querySelectorAll("[data-cert-filter]");
   const list = document.querySelector(".cert-list");
   if (!buttons.length) return;
-  if (!list) throw new Error("Certification filters need a certification list.");
+  if (!list) return;
   if (!Array.isArray(window.portfolioCertifications)) {
-    throw new Error("Certification data did not load.");
+    list.textContent = "Certification data could not be loaded.";
+    list.setAttribute("role", "status");
+    return;
   }
 
   const certificationsData = [...window.portfolioCertifications].sort((a, b) => {
     const dateA = Date.parse(a.startedOn);
     const dateB = Date.parse(b.startedOn);
-    return (Number.isNaN(dateB) ? 0 : dateB) - (Number.isNaN(dateA) ? 0 : dateA);
+    const timestampA = Number.isNaN(dateA) ? 0 : dateA;
+    const timestampB = Number.isNaN(dateB) ? 0 : dateB;
+    if (timestampA === timestampB) {
+      return String(a.title || "").localeCompare(String(b.title || ""));
+    }
+    return timestampB - timestampA;
   });
   const classifyCertification = (certification) => {
     const title = certification.title.toLowerCase();
@@ -414,7 +429,8 @@ function setupContactForm() {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     const formData = new FormData(form);
-    if (!formData.get("h-captcha-response")) {
+    const captchaResponse = formData.get("h-captcha-response");
+    if (typeof captchaResponse !== "string" || !captchaResponse.trim()) {
       status.textContent = "Please complete the human verification before sending.";
       return;
     }
@@ -429,10 +445,15 @@ function setupContactForm() {
         method: "POST",
         body: formData
       });
-      const data = await response.json();
+      let data;
+      try {
+        data = await response.json();
+      } catch {
+        data = null;
+      }
 
-      if (!response.ok || !data.success) {
-        status.textContent = data.message || "Your message could not be sent. Please try again.";
+      if (!response.ok || !data?.success) {
+        status.textContent = data?.message || "Your message could not be sent. Please try again.";
         return;
       }
 
